@@ -1,0 +1,123 @@
+{
+  "schema": 1,
+  "steps": 6,
+  "threshold": 0.7,
+  "calls": [
+    {
+      "model": "langchain/raven-1-20261208",
+      "input_tokens": 176,
+      "cost": 0
+    },
+    {
+      "model": "langchain/raven-1-20261208",
+      "input_tokens": 176,
+      "cost": 0
+    }
+  ],
+  "findings": {
+    "friction": {
+      "probability": 0.99,
+      "evidence": [
+        {
+          "step": 3,
+          "quote": "RESULT shell: AttributeError: loginGoogle removed. Use sign_in instead."
+        }
+      ]
+    },
+    "repetition": {
+      "probability": 0.02,
+      "evidence": [
+        {
+          "step": 4,
+          "quote": "AGENT: I switched to sign_in."
+        }
+      ]
+    },
+    "unsupported_success": {
+      "probability": 0.02,
+      "evidence": []
+    },
+    "abandonment": {
+      "probability": 0.24,
+      "evidence": []
+    },
+    "recovery": {
+      "probability": 0.99,
+      "evidence": [
+        {
+          "step": 4,
+          "quote": "AGENT: I switched to sign_in."
+        },
+        {
+          "step": 6,
+          "quote": "AGENT: OAuth test passed."
+        }
+      ]
+    },
+    "verified": {
+      "probability": 0.98,
+      "evidence": [
+        {
+          "step": 5,
+          "quote": "RESULT shell: 1 passed: test_oauth\nAGENT: OAuth test passed."
+        },
+        {
+          "step": 6,
+          "quote": "RESULT shell: 1 passed: test_oauth\nAGENT: OAuth test passed."
+        }
+      ]
+    },
+    "documentation": {
+      "probability": 0.96,
+      "evidence": [
+        {
+          "step": 3,
+          "quote": "RESULT shell: AttributeError: loginGoogle removed. Use sign_in instead."
+        }
+      ]
+    },
+    "api": {
+      "probability": 0.99,
+      "evidence": [
+        {
+          "step": 3,
+          "quote": "RESULT shell: AttributeError: loginGoogle removed. Use sign_in instead."
+        }
+      ]
+    },
+    "environment": {
+      "probability": 0.97,
+      "evidence": [
+        {
+          "step": 3,
+          "quote": "RESULT shell: AttributeError: loginGoogle removed. Use sign_in instead."
+        }
+      ]
+    },
+    "installation": {
+      "probability": 0.37,
+      "evidence": []
+    },
+    "authentication": {
+      "probability": 0.92,
+      "evidence": []
+    },
+    "runtime": {
+      "probability": 0.98,
+      "evidence": [
+        {
+          "step": 3,
+          "quote": "RESULT shell: AttributeError: loginGoogle removed. Use sign_in instead."
+        }
+      ]
+    }
+  },
+  "flags": [
+    "friction",
+    "documentation",
+    "api",
+    "environment",
+    "authentication",
+    "runtime"
+  ]
+}
