@@ -473,3 +473,30 @@ fetch("./intervention.json")
       (el("sqlRows").textContent =
         "Download the paired runs to inspect the data."),
   );
+
+const hero = document.querySelector(".hero");
+for (let i = 0; i < 12; i++) {
+  const loop = node("span", "");
+  loop.style.setProperty("--i", i);
+  el("orbits").append(loop);
+}
+if (
+  matchMedia("(pointer:fine) and (prefers-reduced-motion:no-preference)")
+    .matches
+) {
+  hero.addEventListener("pointermove", (e) => {
+    const box = hero.getBoundingClientRect();
+    hero.style.setProperty(
+      "--dx",
+      ((e.clientX - box.left) / box.width - 0.5) * 20 + "px",
+    );
+    hero.style.setProperty(
+      "--dy",
+      ((e.clientY - box.top) / box.height - 0.5) * 14 + "px",
+    );
+  });
+  hero.addEventListener("pointerleave", () => {
+    hero.style.setProperty("--dx", "0px");
+    hero.style.setProperty("--dy", "0px");
+  });
+}

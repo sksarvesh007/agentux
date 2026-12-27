@@ -26,3 +26,5 @@
 | Real raven photograph by Juan Lacruz | Generated hero illustration | Use an attributable photo in keeping with the requested visual direction. |
 | Matched outcome analysis with explicit regressions | Aggregate leaderboard | Task-level flips can be obscured by a one-task net difference. |
 | Offline tool audit alongside Raven | Requiring remote inference for every check | Expose directly measurable errors locally, reserve model inference for interpretation. |
+| Racing helmet and mechanical raven with orbital lines | Wildlife photograph, ink illustration | The later Voyc brief calls for opposing subjects, restrained motion and a high-energy AgentUX identity. |
+| Single annotation per benchmark group | Pool all runs into a global accuracy | Public outcomes, live classifier responses and a partial retry pilot measure different quantities. |

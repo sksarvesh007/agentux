@@ -11,7 +11,7 @@
     <link rel="icon" href="mark.svg" />
     <meta
       property="og:image"
-      content="https://sksarvesh007.github.io/agentux/corvus.jpg"
+      content="https://sksarvesh007.github.io/agentux/flight.webp"
     />
     <link rel="stylesheet" href="style.css" />
     <script defer src="app.js"></script>
@@ -44,27 +44,22 @@
     </header>
     <main id="main">
       <section class="hero wrap">
-        <div class="art">
-          <img
-            src="corvus.jpg"
-            width="1024"
-            height="1024"
-            alt="A raven in flight against a clear blue sky."
+        <div id="orbits" aria-hidden="true"></div>
+        <div class="art" aria-hidden="true">
+          <img src="rider.webp" fetchpriority="high" alt="" /><img
+            src="flight.webp"
             fetchpriority="high"
+            alt=""
           />
         </div>
         <div class="intro">
           <a class="release" href="https://pypi.org/project/agentux-raven/"
-            ><span></span> Install from PyPI</a
+            ><span></span> v0.2.0 · Python</a
           >
-          <h1>
-            See where<br />
-            agents get stuck.
-          </h1>
+          <h1>Find the <em>friction.</em><br />Prove the <em>fix.</em></h1>
           <p>
-            Turn coding sessions into evidence. AgentUX uses Raven-1 to spot
-            repeated mistakes, failed tool calls and claims the logs don’t
-            support.
+            Inspect coding agents with Raven-1.<br />Compare what changed, task
+            by task.
           </p>
           <div class="actions">
             <a class="primary" href="#report">Explore a run</a
@@ -86,10 +81,6 @@
               </svg>
             </button>
           </div>
-          <small
-            >Python 3.10+ &nbsp; · &nbsp; CLI and library &nbsp; · &nbsp;
-            OpenRouter API</small
-          >
         </div>
       </section>
       <div class="proof wrap" aria-label="Recorded benchmark highlights">
@@ -111,7 +102,7 @@
         <div class="heading">
           <div>
             <span class="eyebrow">SWE-bench Verified · 500 paired issues</span>
-            <h2>One more solve.<br />65 different outcomes.</h2>
+            <h2>One more <em>solve.</em><br />65 different outcomes.</h2>
           </div>
           <p>
             Claude Opus 4.6 solved 378 issues. Gemini 3 Flash (high) solved 379.
@@ -221,7 +212,7 @@
         <div class="heading">
           <div>
             <span class="eyebrow">01 &nbsp; / &nbsp; Interactive explorer</span>
-            <h2>Follow the evidence.</h2>
+            <h2>Follow the <em>evidence.</em></h2>
           </div>
           <p>
             Select a signal to see the steps Raven-1 cited. This example uses a
@@ -288,7 +279,7 @@
         <div class="heading">
           <div>
             <span class="eyebrow">02 &nbsp; / &nbsp; Benchmark lab</span>
-            <h2>Test the evaluator.</h2>
+            <h2>Test the <em>evaluator.</em></h2>
           </div>
           <p>
             We ran six scripted scenarios on each of three pinned Python
@@ -380,7 +371,7 @@
         <div class="heading">
           <div>
             <span class="eyebrow">03 &nbsp; / &nbsp; Quickstart</span>
-            <h2>Run it locally.</h2>
+            <h2>Run it <em>locally.</em></h2>
           </div>
           <p>
             Install from
@@ -412,7 +403,7 @@ agentux-raven</code></pre>
       <section id="faq" class="block wrap">
         <div>
           <span class="eyebrow">04 &nbsp; / &nbsp; FAQ</span>
-          <h2>Good to know.</h2>
+          <h2>Good to <em>know.</em></h2>
         </div>
         <div>
           <details open>
@@ -468,14 +459,10 @@ agentux-raven</code></pre>
         </div>
       </section>
     </main>
-    <div class="wrap note">
-      Photograph
-      <a href="https://commons.wikimedia.org/wiki/File:Corvus_corax.jpg"
-        >Corvus corax by Juan Lacruz</a
-      >
-      ·
-      <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>
-    </div>
+    <section class="closing">
+      <h2>What changed in<br />your <em>last run?</em></h2>
+      <a class="primary" href="#start">Start with your project</a>
+    </section>
     <footer class="wrap">
       <a class="brand" href="#"
         ><img src="mark.svg" width="32" alt="" />AgentUX</a

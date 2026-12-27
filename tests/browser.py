@@ -10,6 +10,12 @@ with sync_playwright() as p:
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.goto(sys.argv[1])
+    assert page.locator(".hero img").count() == 2, (
+        "Both sides of the hero should be present"
+    )
+    assert page.evaluate(
+        "Array.from(document.querySelectorAll('.hero img')).every(i=>i.naturalWidth>0)"
+    )
     expect(page.locator("#total")).to_contain_text("70 / 72")
     expect(page.locator("#case")).to_contain_text("Miss")
     expect(page.locator(".policyRow")).to_have_count(4)
