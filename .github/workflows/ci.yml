@@ -19,3 +19,17 @@ jobs:
       - run: python -m unittest discover -v
       - run: agentux-raven preview examples/oauth.json
       - run: python -m build && twine check dist/*
+  integrations:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install . click==8.2.1 jinja2==3.1.6
+      - name: Run pinned source integrations without model credentials
+        run: |
+          git clone --depth=1 -b 8.2.1 https://github.com/pallets/click "$RUNNER_TEMP/click"
+          git clone --depth=1 -b 3.1.6 https://github.com/pallets/jinja "$RUNNER_TEMP/jinja"
+          git clone --depth=1 -b 0.28.1 https://github.com/encode/httpx "$RUNNER_TEMP/httpx"
+          python benchmarks/run.py "$RUNNER_TEMP"
