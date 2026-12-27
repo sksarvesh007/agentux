@@ -105,25 +105,35 @@
         <small>03 &nbsp; / &nbsp; QUICKSTART</small>
         <h2>Try your own trace.</h2>
         <p>
-          Use Python 3.10+ and a JSON or JSONL export from Codex, Claude Code,
-          OpenCode or an OpenAI-style conversation.
+          Run the Python CLI in your project. It finds local Codex and Claude
+          Code sessions automatically. No export needed.
         </p>
         <article>
           <b>01 &nbsp; Install and preview locally</b>
           <pre><code>python -m pip install git+https://github.com/sksarvesh007/agentux.git
-agentux-raven preview session.jsonl</code></pre>
+cd your-project
+agentux-raven</code></pre>
         </article>
         <article>
           <b>02 &nbsp; Evaluate with Raven-1</b>
           <p>
             Set <code>OPENROUTER_API_KEY</code> in your environment. Check the
-            preview for private data first. Analysis sends the normalized trace
-            to OpenRouter and its provider. Redaction is best effort.
+            session list and choose a run. Type <code>p</code> for the full
+            preview, then <code>send</code> to evaluate. Analysis sends the
+            normalized trace to OpenRouter and its provider. Redaction is best
+            effort.
           </p>
-          <pre><code>agentux-raven analyze session.jsonl > report.json</code></pre>
+          <p>
+            A standalone report opens locally. OpenCode and other formats also
+            support explicit JSON or JSONL exports.
+          </p>
         </article>
         <article>
           <b>03 &nbsp; Compare after a fix</b>
+          <p>
+            Use the two report paths printed in your terminal to compare runs of
+            the same task.
+          </p>
           <pre><code>agentux-raven compare report.json after.json --fail-on friction</code></pre>
         </article>
         <a class="button" href="https://github.com/sksarvesh007/agentux#python"

@@ -12,19 +12,27 @@ Python 3.10 or newer and Git.
 
 ```sh
 python -m pip install git+https://github.com/sksarvesh007/agentux.git
-agentux-raven --help
+cd your-project
+agentux-raven
 ```
 
 The distribution is agentux-raven. The separate PyPI distribution named agentux is unrelated.
 
+## No export needed
+
+Run **agentux-raven** from the directory where you started Codex or Claude Code. Pick a session (Enter chooses the newest), type **p** for the full preview, then **send** to evaluate. Enter at the preview cancels. The picker writes a standalone HTML report and JSON to a private temporary folder and opens the HTML in your browser. Reports contain excerpts. Move them if you need to keep them and delete them when finished. Use --no-open on remote machines.
+
+Discovery reads local JSONL headers under ~/.codex/sessions and ~/.claude/projects, respecting CODEX_HOME and CLAUDE_CONFIG_DIR. It matches the recorded initial working directory exactly. Use agentux-raven sessions --project /path/to/project for local listing. Sessions without metadata in the first 32 lines, archives, subagent folders and database-only histories can be missed. Use explicit exports for OpenCode and other formats. Set OPENROUTER_API_KEY before sending.
+
 ## Python
 
 ```python
-from agentux_raven import analyze, compare, matrix, normalize, summarize
-from pathlib import Path
+from agentux_raven import analyze, discover, matrix
 
-raw = Path("session.jsonl").read_text()
-messages = normalize(raw)  # local only
+sessions = discover()
+if not sessions:
+    raise SystemExit("No matching local sessions")
+messages = sessions[0].read()  # local only
 print(messages)  # inspect for sensitive content before continuing
 ```
 
@@ -56,7 +64,7 @@ agentux-raven compare docs/oauth.report.json run.json --fail-on friction,api
 
 Preview, summary and compare work offline. Compare runs of the same task using identical questions and thresholds. Exit 1 means a selected risk was flagged (newly flagged for compare), 2 means command failure. A skipped follow-up is reported under not_retested. A newly observed flag may come from a newly asked question.
 
-Supported inputs include OpenAI messages arrays, Codex response_item JSONL, Claude Code message records and OpenCode messages with info and parts. Exports vary. Metadata, reasoning and unsupported records are omitted. Check previews for lost context. No automatic session discovery or splitting.
+Supported inputs include OpenAI messages arrays, Codex response_item JSONL, Claude Code message records and OpenCode messages with info and parts. Exports vary. Metadata, reasoning and unsupported records are omitted. Check previews for lost context. Long sessions are not automatically split.
 
 ## Evaluation
 
