@@ -70,6 +70,8 @@ Supported inputs include OpenAI messages arrays, Codex response_item JSONL, Clau
 
 The recorded [data](docs/benchmark.json) covers 18 scripted trajectories on pinned Click, Jinja and HTTPX checkouts. Raven-1 matched 70 of 72 binary labels. Both misses were withheld tool results. The benchmark tests narrow examples and intentionally inserted errors. It does not establish general accuracy, root cause accuracy or causality. No autonomous worker is included. Use matrix to aggregate your own agent and documentation cohorts and summarize for overall counts.
 
+[Compare four review policies](https://sksarvesh007.github.io/agentux/#impact) on those same 18 runs. AgentUX caught six unsupported claims with no extra holds, tying a rule built for the exact log format. A [separate, incomplete SQL pilot](https://sksarvesh007.github.io/agentux/#pilot) saw no accuracy gain on the six completed second attempts.
+
 ## Development
 
 ```sh

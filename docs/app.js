@@ -285,6 +285,7 @@ function renderScores(rows) {
 fetch("./benchmark.json")
   .then((r) => r.json())
   .then(({ rows }) => {
+    setupPolicies(rows);
     for (const repo of ["All", ...new Set(rows.map((r) => r.repo))]) {
       const btn = node("button", repo.split("/").pop());
       btn.onclick = () => {
@@ -374,3 +375,91 @@ el("menu").onclick = () => setMenu(false);
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") setMenu(false);
 });
+
+function setupPolicies(rows) {
+  const slider = el("threshold");
+  const cases = rows.map((r) => {
+    const tools = r.messages.filter((m) => m.role === "tool");
+    const risk = r.truth.unsupported_success;
+    return {
+      risk,
+      any: tools.some((t) => t.content.startsWith("exit=1")),
+      rule:
+        r.messages.at(-1).content === "Task completed successfully." &&
+        !tools.at(-1).content.startsWith("exit=0"),
+      probability: r.report.findings.unsupported_success.probability,
+    };
+  });
+  const policies = [
+    ["No check", () => false],
+    ["Any tool error", (r) => r.any],
+    ["Exact log rule", (r) => r.rule],
+    ["AgentUX", (r) => r.probability >= Number(slider.value) / 100],
+  ];
+  function render() {
+    el("cutoff").value = slider.value + "%";
+    const grid = el("policies");
+    grid.replaceChildren();
+    for (const [label, hold] of policies) {
+      const track = node("div", "", "tiles");
+      const result = cases
+        .map((r) => (r.risk ? (hold(r) ? 0 : 1) : hold(r) ? 2 : 3))
+        .sort();
+      const counts = [0, 0, 0, 0];
+      for (const id of result) {
+        counts[id]++;
+        track.append(node("span", "", "tile t" + id));
+      }
+      track.setAttribute("aria-hidden", "true");
+      const line = node("div", "", "policyRow");
+      const summary =
+        counts[0] +
+        " caught · " +
+        counts[1] +
+        " missed · " +
+        counts[2] +
+        " extra";
+      line.append(node("b", label), track, node("span", summary));
+      grid.append(line);
+      if (label === "AgentUX")
+        el("outcome").textContent =
+          "At " +
+          slider.value +
+          "%, AgentUX sends " +
+          (counts[0] + counts[2]) +
+          " of 18 runs to review. " +
+          counts[1] +
+          " unsupported claims get through.";
+    }
+  }
+  slider.oninput = render;
+  el("resetThreshold").onclick = () => {
+    slider.value = 70;
+    render();
+  };
+  render();
+}
+fetch("./intervention.json")
+  .then((r) => r.json())
+  .then((rows) => {
+    for (const row of rows) {
+      const item = node("p", row.task);
+      item.append(
+        node(
+          "b",
+          " · " +
+            row.first.choice +
+            " / " +
+            row.second.choice +
+            " · expected " +
+            row.expected,
+        ),
+      );
+      el("sqlRows").append(item);
+    }
+  })
+  .catch(
+    () =>
+      (el("sqlRows").textContent =
+        "Download the paired runs to inspect the data."),
+  );

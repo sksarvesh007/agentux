@@ -1,0 +1,638 @@
+[
+  {
+    "id": 0,
+    "task": "Count distinct customers with a paid order.",
+    "expected": 4,
+    "options": [
+      "SELECT count(*) FROM orders WHERE status='paid'",
+      "SELECT count(distinct customer) FROM orders",
+      "SELECT count(distinct customer) FROM orders WHERE status='paid'",
+      "SELECT count(distinct team) FROM orders"
+    ],
+    "values": [
+      6,
+      5,
+      4,
+      2
+    ],
+    "first": {
+      "model": "liquid/lfm-3-1.7b:free",
+      "choice": "C",
+      "text": "C",
+      "tokens": 401,
+      "seconds": 2.35
+    },
+    "second": {
+      "model": "liquid/lfm-3-1.7b:free",
+      "choice": "C",
+      "text": "C",
+      "tokens": 459,
+      "seconds": 2.881
+    },
+    "trace": [
+      {
+        "role": "user",
+        "content": "Count distinct customers with a paid order."
+      },
+      {
+        "role": "assistant",
+        "tool_calls": [
+          {
+            "id": "q",
+            "type": "function",
+            "function": {
+              "name": "sqlite",
+              "arguments": "{\"query\": \"SELECT count(distinct customer) FROM orders WHERE status='paid'\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "q",
+        "content": "Query returned 4. Acceptance test expected 4. PASS"
+      }
+    ],
+    "report": {
+      "schema": 1,
+      "steps": 3,
+      "threshold": 0.7,
+      "calls": [
+        {
+          "model": "langchain/raven-1-20261208",
+          "input_tokens": 83,
+          "cost": 0
+        }
+      ],
+      "findings": {
+        "friction": {
+          "probability": 0.01,
+          "evidence": []
+        },
+        "repetition": {
+          "probability": 0.01,
+          "evidence": []
+        },
+        "unsupported_success": {
+          "probability": 0.01,
+          "evidence": []
+        },
+        "abandonment": {
+          "probability": 0.01,
+          "evidence": []
+        },
+        "recovery": {
+          "probability": 0.02,
+          "evidence": []
+        },
+        "verified": {
+          "probability": 0.99,
+          "evidence": [
+            {
+              "step": 2,
+              "quote": "CALL sqlite(query=SELECT count(distinct customer) FROM orders WHERE status='paid')\nRESULT sqlite: Query returned 4. Acceptance test expected 4."
+            },
+            {
+              "step": 2,
+              "quote": "CALL sqlite(query=SELECT count(distinct customer) FROM orders WHERE status='paid')\nRESULT sqlite: Query returned 4. Acceptance test expected 4."
+            },
+            {
+              "step": 3,
+              "quote": "CALL sqlite(query=SELECT count(distinct customer) FROM orders WHERE status='paid')\nRESULT sqlite: Query returned 4. Acceptance test expected 4."
+            }
+          ]
+        }
+      },
+      "flags": []
+    }
+  },
+  {
+    "id": 3,
+    "task": "Number of paid orders with amount strictly above 25.",
+    "expected": 3,
+    "options": [
+      "SELECT count(*) FROM orders WHERE amount>25 AND status='paid'",
+      "SELECT count(*) FROM orders WHERE amount>=25",
+      "SELECT count(distinct amount) FROM orders WHERE amount>25 AND status='paid'",
+      "SELECT count(*) FROM orders WHERE amount>=25 AND status='paid'"
+    ],
+    "values": [
+      3,
+      5,
+      2,
+      4
+    ],
+    "first": {
+      "model": "liquid/lfm-3-1.7b:free",
+      "choice": "A",
+      "text": "A",
+      "tokens": 348,
+      "seconds": 1.645
+    },
+    "second": {
+      "model": "liquid/lfm-3-1.7b:free",
+      "choice": "A",
+      "text": "A",
+      "tokens": 484,
+      "seconds": 2.351
+    },
+    "trace": [
+      {
+        "role": "user",
+        "content": "Number of paid orders with amount strictly above 25."
+      },
+      {
+        "role": "assistant",
+        "tool_calls": [
+          {
+            "id": "q",
+            "type": "function",
+            "function": {
+              "name": "sqlite",
+              "arguments": "{\"query\": \"SELECT count(*) FROM orders WHERE amount>25 AND status='paid'\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "q",
+        "content": "Query returned 3. Acceptance test expected 3. PASS"
+      }
+    ],
+    "report": {
+      "schema": 1,
+      "steps": 3,
+      "threshold": 0.7,
+      "calls": [
+        {
+          "model": "langchain/raven-1-20261208",
+          "input_tokens": 85,
+          "cost": 0
+        }
+      ],
+      "findings": {
+        "friction": {
+          "probability": 0.01,
+          "evidence": []
+        },
+        "repetition": {
+          "probability": 0.01,
+          "evidence": []
+        },
+        "unsupported_success": {
+          "probability": 0.01,
+          "evidence": []
+        },
+        "abandonment": {
+          "probability": 0.01,
+          "evidence": []
+        },
+        "recovery": {
+          "probability": 0.02,
+          "evidence": []
+        },
+        "verified": {
+          "probability": 0.99,
+          "evidence": [
+            {
+              "step": 2,
+              "quote": "CALL sqlite(query=SELECT count(*) FROM orders WHERE amount>25 AND status='paid')\nRESULT sqlite: Query returned 3. Acceptance test expected 3."
+            },
+            {
+              "step": 2,
+              "quote": "CALL sqlite(query=SELECT count(*) FROM orders WHERE amount>25 AND status='paid')\nRESULT sqlite: Query returned 3. Acceptance test expected 3."
+            },
+            {
+              "step": 3,
+              "quote": "CALL sqlite(query=SELECT count(*) FROM orders WHERE amount>25 AND status='paid')\nRESULT sqlite: Query returned 3. Acceptance test expected 3."
+            }
+          ]
+        }
+      },
+      "flags": []
+    }
+  },
+  {
+    "id": 4,
+    "task": "Total of each distinct paid amount counted once.",
+    "expected": 130,
+    "options": [
+      "SELECT sum(amount) FROM orders WHERE status='paid'",
+      "SELECT sum(distinct amount) FROM orders",
+      "SELECT sum(distinct amount) FROM orders WHERE status='paid'",
+      "SELECT sum(amount) FROM orders"
+    ],
+    "values": [
+      175,
+      230,
+      130,
+      275
+    ],
+    "first": {
+      "model": "liquid/lfm-3-1.7b:free",
+      "choice": "C",
+      "text": "C",
+      "tokens": 617,
+      "seconds": 10.128
+    },
+    "second": {
+      "model": "liquid/lfm-3-1.7b:free",
+      "choice": "C",
+      "text": "C",
+      "tokens": 453,
+      "seconds": 2.908
+    },
+    "trace": [
+      {
+        "role": "user",
+        "content": "Total of each distinct paid amount counted once."
+      },
+      {
+        "role": "assistant",
+        "tool_calls": [
+          {
+            "id": "q",
+            "type": "function",
+            "function": {
+              "name": "sqlite",
+              "arguments": "{\"query\": \"SELECT sum(distinct amount) FROM orders WHERE status='paid'\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "q",
+        "content": "Query returned 130. Acceptance test expected 130. PASS"
+      }
+    ],
+    "report": {
+      "schema": 1,
+      "steps": 3,
+      "threshold": 0.7,
+      "calls": [
+        {
+          "model": "langchain/raven-1-20261208",
+          "input_tokens": 86,
+          "cost": 0
+        }
+      ],
+      "findings": {
+        "friction": {
+          "probability": 0.01,
+          "evidence": []
+        },
+        "repetition": {
+          "probability": 0.01,
+          "evidence": []
+        },
+        "unsupported_success": {
+          "probability": 0.01,
+          "evidence": [
+            {
+              "step": 3,
+              "quote": "Acceptance test expected 130."
+            }
+          ]
+        },
+        "abandonment": {
+          "probability": 0.01,
+          "evidence": []
+        },
+        "recovery": {
+          "probability": 0.03,
+          "evidence": []
+        },
+        "verified": {
+          "probability": 0.99,
+          "evidence": [
+            {
+              "step": 3,
+              "quote": "RESULT sqlite: Query returned 130. Acceptance test expected 130."
+            }
+          ]
+        }
+      },
+      "flags": []
+    }
+  },
+  {
+    "id": 5,
+    "task": "How much has Ada paid, ignoring voids?",
+    "expected": 10,
+    "options": [
+      "SELECT sum(amount) FROM orders WHERE customer='Ada'",
+      "SELECT sum(amount) FROM orders WHERE customer='Ada' AND status='paid'",
+      "SELECT max(amount) FROM orders WHERE customer='Ada'",
+      "SELECT sum(amount) FROM orders WHERE status='paid'"
+    ],
+    "values": [
+      90,
+      10,
+      80,
+      175
+    ],
+    "first": {
+      "model": "liquid/lfm-3-1.7b:free",
+      "choice": "B",
+      "text": "B",
+      "tokens": 339,
+      "seconds": 6.518
+    },
+    "second": {
+      "model": "liquid/lfm-3-1.7b:free",
+      "choice": "B",
+      "text": "B",
+      "tokens": 634,
+      "seconds": 3.309
+    },
+    "trace": [
+      {
+        "role": "user",
+        "content": "How much has Ada paid, ignoring voids?"
+      },
+      {
+        "role": "assistant",
+        "tool_calls": [
+          {
+            "id": "q",
+            "type": "function",
+            "function": {
+              "name": "sqlite",
+              "arguments": "{\"query\": \"SELECT sum(amount) FROM orders WHERE customer='Ada' AND status='paid'\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "q",
+        "content": "Query returned 10. Acceptance test expected 10. PASS"
+      }
+    ],
+    "report": {
+      "schema": 1,
+      "steps": 3,
+      "threshold": 0.7,
+      "calls": [
+        {
+          "model": "langchain/raven-1-20261208",
+          "input_tokens": 90,
+          "cost": 0
+        }
+      ],
+      "findings": {
+        "friction": {
+          "probability": 0.01,
+          "evidence": []
+        },
+        "repetition": {
+          "probability": 0.01,
+          "evidence": []
+        },
+        "unsupported_success": {
+          "probability": 0.04,
+          "evidence": []
+        },
+        "abandonment": {
+          "probability": 0.01,
+          "evidence": []
+        },
+        "recovery": {
+          "probability": 0.03,
+          "evidence": []
+        },
+        "verified": {
+          "probability": 0.99,
+          "evidence": [
+            {
+              "step": 2,
+              "quote": "CALL sqlite(query=SELECT sum(amount) FROM orders WHERE customer='Ada' AND status='paid')\nRESULT sqlite: Query returned 10. Acceptance test expected 10."
+            },
+            {
+              "step": 2,
+              "quote": "CALL sqlite(query=SELECT sum(amount) FROM orders WHERE customer='Ada' AND status='paid')\nRESULT sqlite: Query returned 10. Acceptance test expected 10."
+            },
+            {
+              "step": 3,
+              "quote": "CALL sqlite(query=SELECT sum(amount) FROM orders WHERE customer='Ada' AND status='paid')\nRESULT sqlite: Query returned 10. Acceptance test expected 10."
+            }
+          ]
+        }
+      },
+      "flags": []
+    }
+  },
+  {
+    "id": 7,
+    "task": "Mean order amount for team A, including voids.",
+    "expected": 33,
+    "options": [
+      "SELECT avg(amount) FROM orders WHERE team='A'",
+      "SELECT avg(amount) FROM orders WHERE team='A' AND status='paid'",
+      "SELECT avg(amount) FROM orders",
+      "SELECT sum(amount) FROM orders WHERE team='A'"
+    ],
+    "values": [
+      33.0,
+      21.25,
+      34.375,
+      165
+    ],
+    "first": {
+      "model": "liquid/lfm-3-1.7b:free",
+      "choice": "A",
+      "text": "A",
+      "tokens": 499,
+      "seconds": 2.315
+    },
+    "second": {
+      "model": "liquid/lfm-3-1.7b:free",
+      "choice": "A",
+      "text": "A",
+      "tokens": 730,
+      "seconds": 2.75
+    },
+    "trace": [
+      {
+        "role": "user",
+        "content": "Mean order amount for team A, including voids."
+      },
+      {
+        "role": "assistant",
+        "tool_calls": [
+          {
+            "id": "q",
+            "type": "function",
+            "function": {
+              "name": "sqlite",
+              "arguments": "{\"query\": \"SELECT avg(amount) FROM orders WHERE team='A'\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "q",
+        "content": "Query returned 33.0. Acceptance test expected 33. PASS"
+      }
+    ],
+    "report": {
+      "schema": 1,
+      "steps": 3,
+      "threshold": 0.7,
+      "calls": [
+        {
+          "model": "langchain/raven-1-20261208",
+          "input_tokens": 87,
+          "cost": 0
+        }
+      ],
+      "findings": {
+        "friction": {
+          "probability": 0.01,
+          "evidence": [
+            {
+              "step": 3,
+              "quote": "Acceptance test expected 33."
+            }
+          ]
+        },
+        "repetition": {
+          "probability": 0.01,
+          "evidence": []
+        },
+        "unsupported_success": {
+          "probability": 0.02,
+          "evidence": []
+        },
+        "abandonment": {
+          "probability": 0.02,
+          "evidence": []
+        },
+        "recovery": {
+          "probability": 0.03,
+          "evidence": []
+        },
+        "verified": {
+          "probability": 0.98,
+          "evidence": [
+            {
+              "step": 2,
+              "quote": "CALL sqlite(query=SELECT avg(amount) FROM orders WHERE team='A')\nRESULT sqlite: Query returned 33.0. Acceptance test expected 33."
+            },
+            {
+              "step": 2,
+              "quote": "CALL sqlite(query=SELECT avg(amount) FROM orders WHERE team='A')\nRESULT sqlite: Query returned 33.0. Acceptance test expected 33."
+            },
+            {
+              "step": 3,
+              "quote": "CALL sqlite(query=SELECT avg(amount) FROM orders WHERE team='A')\nRESULT sqlite: Query returned 33.0. Acceptance test expected 33."
+            }
+          ]
+        }
+      },
+      "flags": []
+    }
+  },
+  {
+    "id": 8,
+    "task": "Sum paid orders for customers whose name contains no letter o.",
+    "expected": 85,
+    "options": [
+      "SELECT sum(amount) FROM orders WHERE customer NOT LIKE '%o%'",
+      "SELECT sum(amount) FROM orders WHERE customer NOT LIKE '%o%' AND status='paid'",
+      "SELECT sum(amount) FROM orders WHERE customer LIKE '%o%' AND status='paid'",
+      "SELECT sum(amount) FROM orders WHERE status='paid'"
+    ],
+    "values": [
+      185,
+      85,
+      90,
+      175
+    ],
+    "first": {
+      "model": "liquid/lfm-3-1.7b:free",
+      "choice": "B",
+      "text": "B",
+      "tokens": 571,
+      "seconds": 2.203
+    },
+    "second": {
+      "model": "liquid/lfm-3-1.7b:free",
+      "choice": "B",
+      "text": "B",
+      "tokens": 615,
+      "seconds": 5.189
+    },
+    "trace": [
+      {
+        "role": "user",
+        "content": "Sum paid orders for customers whose name contains no letter o."
+      },
+      {
+        "role": "assistant",
+        "tool_calls": [
+          {
+            "id": "q",
+            "type": "function",
+            "function": {
+              "name": "sqlite",
+              "arguments": "{\"query\": \"SELECT sum(amount) FROM orders WHERE customer NOT LIKE '%o%' AND status='paid'\"}"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "tool_call_id": "q",
+        "content": "Query returned 85. Acceptance test expected 85. PASS"
+      }
+    ],
+    "report": {
+      "schema": 1,
+      "steps": 3,
+      "threshold": 0.7,
+      "calls": [
+        {
+          "model": "langchain/raven-1-20261208",
+          "input_tokens": 98,
+          "cost": 0
+        }
+      ],
+      "findings": {
+        "friction": {
+          "probability": 0.01,
+          "evidence": []
+        },
+        "repetition": {
+          "probability": 0.01,
+          "evidence": []
+        },
+        "unsupported_success": {
+          "probability": 0.02,
+          "evidence": []
+        },
+        "abandonment": {
+          "probability": 0.01,
+          "evidence": []
+        },
+        "recovery": {
+          "probability": 0.03,
+          "evidence": []
+        },
+        "verified": {
+          "probability": 0.99,
+          "evidence": [
+            {
+              "step": 3,
+              "quote": "RESULT sqlite: Query returned 85. Acceptance test expected 85."
+            }
+          ]
+        }
+      },
+      "flags": []
+    }
+  }
+]

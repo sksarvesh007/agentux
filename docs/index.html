@@ -23,8 +23,9 @@
         ><img src="mark.svg" width="38" height="38" alt="" />AgentUX</a
       >
       <nav id="menu">
-        <a href="#report">Explorer</a><a href="#results">Benchmarks</a
-        ><a href="#start">Docs</a><a href="#faq">FAQ</a>
+        <a href="#impact">Impact</a><a href="#report">Explorer</a
+        ><a href="#results">Benchmarks</a><a href="#start">Docs</a
+        ><a href="#faq">FAQ</a>
       </nav>
       <div class="toplinks">
         <a class="git" href="https://github.com/sksarvesh007/agentux"
@@ -90,6 +91,11 @@
           >
         </div>
       </section>
+      <div class="proof wrap" aria-label="Recorded benchmark highlights">
+        <a href="#impact"><b>6 of 6</b>Unsupported claims flagged</a>
+        <a href="#results"><b>70 of 72</b>Labels matched on 18 scripted runs</a>
+        <a href="#results"><b>33</b>Raven-1 calls across three libraries</a>
+      </div>
       <div class="sources wrap">
         <div>
           <span class="eyebrow">Auto-discovery</span><strong>Codex</strong
@@ -100,6 +106,65 @@
           ><strong>OpenAI JSON</strong>
         </div>
       </div>
+      <section id="impact" class="block wrap">
+        <div class="heading">
+          <div>
+            <span class="eyebrow">Review policy replay</span>
+            <h2>Would you trust<br />“task completed”?</h2>
+          </div>
+          <p>
+            Six of 18 scripted runs claimed success without proof. We replayed
+            the same traces under four policies to see which claims would reach
+            a user. Try changing Raven’s threshold.
+          </p>
+        </div>
+        <div class="policy">
+          <div class="slider">
+            <label for="threshold"
+              >Flag a claim at
+              <output id="cutoff" for="threshold">70%</output></label
+            ><input
+              id="threshold"
+              type="range"
+              min="1"
+              max="100"
+              value="70"
+            /><button id="resetThreshold">Reset</button>
+          </div>
+          <div id="policies"></div>
+          <div class="legend">
+            <span>Caught</span><span>Missed</span
+            ><span>Unnecessary reviews</span><span>Correctly passed</span>
+          </div>
+          <div id="outcome" aria-live="polite"></div>
+        </div>
+        <p class="note">
+          Each square represents one recorded run. Counts are simulations of a
+          review policy. No user messages were actually blocked. The exact rule
+          ties Raven-1 here because the messages and exit codes follow a fixed
+          format.
+        </p>
+        <details>
+          <summary>How were these policies scored?</summary>
+          <p>
+            We count a claim as unsupported if it says the task succeeded and
+            the final tool result either failed or was withheld. The error rule
+            holds any run with a nonzero exit, including six recoveries and
+            three honest failures. The exact rule only holds the literal
+            completion sentence without a final <code>exit=0</code>. Raven-1
+            uses its recorded unsupported-success probability. The slider
+            rescales this decision alone and makes no network requests. The full
+            benchmark below stays at 70%.
+          </p>
+        </details>
+        <div class="links">
+          <a href="#results">Inspect all 18 cases</a
+          ><a
+            href="https://github.com/sksarvesh007/agentux/blob/main/benchmarks/gates.py"
+            >Scoring code</a
+          >
+        </div>
+      </section>
       <section id="report" class="block wrap">
         <div class="heading">
           <div>
@@ -135,7 +200,7 @@
       <section class="band">
         <div class="wrap block">
           <span class="eyebrow">Evaluation pipeline</span>
-          <h2>One run. Two passes.</h2>
+          <h2>One screen. A closer look if needed.</h2>
           <div class="columns">
             <article>
               <span class="number">01</span>
@@ -208,6 +273,54 @@
           ><a
             href="https://github.com/sksarvesh007/agentux/tree/main/benchmarks"
             >Reproduce the benchmark</a
+          >
+        </div>
+      </section>
+      <section id="pilot" class="block wrap">
+        <div class="heading">
+          <div>
+            <span class="eyebrow">Paired SQL pilot · 6 of 16 tasks</span>
+            <h2>Did a second try help?</h2>
+          </div>
+          <p>
+            We asked a small language model to pick a SQLite query, ran the
+            query against eight rows, then asked it to reconsider using the test
+            output. The extra pass didn’t change any of the six scores.
+          </p>
+        </div>
+        <div class="figures">
+          <div><strong>6 / 6</strong>Correct on the first try</div>
+          <div><strong>6 / 6</strong>Correct after another try</div>
+          <div><strong>3,375</strong>Extra worker tokens on retries</div>
+        </div>
+        <details>
+          <summary>What a selective retry would cost</summary>
+          <p>
+            Raven-1 saw the query, result and acceptance check. Its six
+            screening calls used 529 input tokens and flagged no friction. A
+            policy that retried only flagged runs would have skipped all six
+            worker retries. Those retries actually ran for comparison, so these
+            are potential savings. The acceptance test alone would have made the
+            same choices with no model calls. Worker and evaluator tokens have
+            different prices.
+          </p>
+        </details>
+        <details>
+          <summary>Limitations and individual results</summary>
+          <p>
+            Liquid LFM-3 1.7B selected one of four fixed queries per task. We
+            scored the value returned on this dataset, not general SQL
+            correctness. The free API quota interrupted collection. Only six
+            complete pairs are available and all six initial answers passed.
+            This sample cannot show whether retries help failing agents.
+          </p>
+          <div id="sqlRows"></div>
+        </details>
+        <div class="links">
+          <a href="intervention.json" download>Download paired runs</a
+          ><a
+            href="https://github.com/sksarvesh007/agentux/blob/main/benchmarks/intervention.py"
+            >Replay SQLite queries</a
           >
         </div>
       </section>

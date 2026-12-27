@@ -21,3 +21,5 @@
 | Local DM Sans and Space Grotesk | Remote web fonts, Arial | Consistent typography without third-party font requests. |
 | Portfolio print switcher | Automatic carousel, separate gallery | Let visitors choose a tribute, enlarge it or create their own landscape. |
 | Highlighted transcript steps in examples | Quote-only cards | Show what immediately preceded or followed an error. |
+| Review policy replay with adjustable cutoff | Marketing percentage alone | Inspect misses and extra reviews against the same traces, including a deterministic tie. |
+| Partial SQL pilot reported separately | Pool scripted and worker data | Six completed pairs cannot prove that the workflow raises task success. |

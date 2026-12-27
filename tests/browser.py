@@ -12,6 +12,15 @@ with sync_playwright() as p:
     page.goto(sys.argv[1])
     expect(page.locator("#total")).to_contain_text("70 / 72")
     expect(page.locator("#case")).to_contain_text("Miss")
+    expect(page.locator(".policyRow")).to_have_count(4)
+    expect(page.locator(".policyRow").last).to_contain_text(
+        "6 caught · 0 missed · 0 extra"
+    )
+    page.locator("#threshold").press("End")
+    expect(page.locator(".policyRow").last).to_contain_text("0 caught · 6 missed")
+    page.locator("#resetThreshold").click()
+    expect(page.locator("#cutoff")).to_contain_text("70%")
+    expect(page.locator("#sqlRows p")).to_have_count(6)
     for width in [320, 390, 768, 1024, 1440]:
         page.set_viewport_size({"width": width, "height": 820})
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"), width
