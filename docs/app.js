@@ -118,3 +118,139 @@ el("file").onchange = (e) => {
 };
 el("reset").onclick = () => load();
 load();
+
+function renderScores(rows) {
+  const keys = Object.keys(rows[0].truth);
+  const counts = keys.map((key) => {
+    let correct = 0,
+      positive = 0,
+      detected = 0,
+      flagged = 0;
+    for (const { truth, report } of rows) {
+      const yes = report.findings[key].probability >= report.threshold;
+      correct += Number(yes === truth[key]);
+      positive += Number(truth[key]);
+      detected += Number(yes && truth[key]);
+      flagged += Number(yes);
+    }
+    return {
+      key,
+      correct,
+      precision: flagged ? detected / flagged : null,
+      recall: positive ? detected / positive : null,
+    };
+  });
+  const total = counts.reduce((s, c) => s + c.correct, 0);
+  const pct = (x) => (x === null ? "—" : (100 * x).toFixed(1) + "%");
+  el("total").replaceChildren(
+    node("strong", pct(total / (keys.length * rows.length))),
+    node(
+      "span",
+      total +
+        " / " +
+        keys.length * rows.length +
+        " correct labels across " +
+        rows.length +
+        " runs",
+    ),
+  );
+  const table = el("scores");
+  table.replaceChildren();
+  for (const label of ["Signal", "Correct", "Precision", "Recall"])
+    table.append(node("b", label));
+  for (const c of counts) {
+    const title = node("span", c.key.replaceAll("_", " "));
+    const track = node("div", "", "track");
+    track.style.width = pct(c.correct / rows.length);
+    title.append(track);
+    table.append(
+      title,
+      node("span", c.correct + "/" + rows.length),
+      node("span", pct(c.precision)),
+      node("span", pct(c.recall)),
+    );
+  }
+  const pair = ["repeated", "clean"].map((mode) =>
+    rows
+      .filter((r) => r.mode === mode)
+      .reduce(
+        (sum, r) => sum + r.messages.filter((m) => m.role === "tool").length,
+        0,
+      ),
+  );
+  el("delta").textContent =
+    pair[0] +
+    " → " +
+    pair[1] +
+    " tool calls · " +
+    Math.round(100 * (1 - pair[1] / pair[0])) +
+    "% fewer";
+  const picker = el("scenario");
+  picker.replaceChildren();
+  rows = [...rows].sort(
+    (a, b) => Number(b.mode === "unverified") - Number(a.mode === "unverified"),
+  );
+  rows.forEach((r, i) => picker.add(new Option(r.repo + " / " + r.mode, i)));
+  picker.onchange = () => {
+    const r = rows[picker.value],
+      box = el("case");
+    box.replaceChildren();
+    for (const [k, y] of Object.entries(r.truth)) {
+      const p = r.report.findings[k].probability;
+      const ok = y === p >= r.report.threshold;
+      box.append(
+        node(
+          "div",
+          (ok ? "✓ " : "Miss · ") +
+            k.replaceAll("_", " ") +
+            " · expected " +
+            (y ? "yes" : "no") +
+            " · model " +
+            pct(p),
+          ok ? "" : "miss",
+        ),
+      );
+    }
+    const link = node("a", "View pinned source ↗");
+    link.href = "https://github.com/" + r.repo + "/tree/" + r.commit;
+    const btn = node("button", "Explore this report ↑");
+    btn.onclick = () => {
+      show(r.report, r.repo + " / " + r.mode);
+      location.hash = "report";
+    };
+    const actions = node("div", "", "links");
+    actions.append(btn, link);
+    const trace = node(
+      "pre",
+      r.messages
+        .map(
+          (m) =>
+            m.role +
+            "  " +
+            (m.content ||
+              JSON.parse(m.tool_calls[0].function.arguments).expression),
+        )
+        .join("\n"),
+    );
+    box.append(trace, actions);
+  };
+  picker.onchange();
+}
+fetch("./benchmark.json")
+  .then((r) => r.json())
+  .then(({ rows }) => {
+    for (const repo of ["All", ...new Set(rows.map((r) => r.repo))]) {
+      const btn = node("button", repo.split("/").pop());
+      btn.onclick = () => {
+        for (const b of el("filters").children)
+          b.setAttribute("aria-pressed", String(b === btn));
+        renderScores(rows.filter((r) => repo === "All" || r.repo === repo));
+      };
+      el("filters").append(btn);
+    }
+    el("filters").firstChild.click();
+  })
+  .catch(() => {
+    el("total").textContent =
+      "Unable to load the benchmark. Download the raw data below.";
+  });

@@ -1,0 +1,35 @@
+"""Run against a local docs server or deployed Pages URL."""
+
+import sys
+
+from playwright.sync_api import expect, sync_playwright
+
+with sync_playwright() as p:
+    browser = p.chromium.launch(channel="chrome")
+    page = browser.new_page(reduced_motion="reduce")
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.goto(sys.argv[1])
+    expect(page.locator("#total")).to_contain_text("70 / 72")
+    expect(page.locator("#case")).to_contain_text("Miss")
+    for width in [320, 390, 768, 1024, 1440]:
+        page.set_viewport_size({"width": width, "height": 820})
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"), width
+        page.locator("#filters button").last.click()
+        expect(page.locator("#total")).to_contain_text("24 correct")
+        page.locator("#scenario").select_option(index=1)
+        page.locator("#case button").click()
+        expect(page.locator("#meta")).to_contain_text("httpx")
+        page.locator("#filters button").first.click()
+    page.locator("#reset").click()
+    expect(page.locator("#meta")).to_contain_text("oauth.json")
+    page.locator("#list button").nth(4).click()
+    expect(page.locator("#detail")).to_contain_text("recovery")
+    page.locator("#file").set_input_files("docs/oauth.report.json")
+    expect(page.locator("#meta")).to_contain_text("oauth.report")
+    page.locator("#file").set_input_files(
+        {"name": "bad.json", "mimeType": "application/json", "buffer": b"{}"}
+    )
+    expect(page.locator("#meta")).to_contain_text("Unable")
+    assert not errors, errors
+    browser.close()

@@ -33,3 +33,14 @@ jobs:
           git clone --depth=1 -b 3.1.6 https://github.com/pallets/jinja "$RUNNER_TEMP/jinja"
           git clone --depth=1 -b 0.28.1 https://github.com/encode/httpx "$RUNNER_TEMP/httpx"
           python benchmarks/run.py "$RUNNER_TEMP"
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install playwright
+      - run: |
+          python -m http.server 8721 --bind 127.0.0.1 -d docs &
+          python tests/browser.py http://127.0.0.1:8721/

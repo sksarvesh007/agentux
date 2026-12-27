@@ -22,7 +22,7 @@
         >AgentUX</a
       >
       <nav>
-        <a href="#report">Explorer</a><a href="#start">Quickstart</a
+        <a href="#results">Results</a><a href="#start">Quickstart</a
         ><a href="https://github.com/sksarvesh007/agentux">GitHub ↗</a>
       </nav>
     </header>
@@ -61,8 +61,48 @@
           inspect it locally in this tab.
         </p>
       </section>
+      <section id="results">
+        <small>02 &nbsp; / &nbsp; PUBLIC REPOSITORY BENCHMARK</small>
+        <h2>Check the evidence.</h2>
+        <p>
+          Six scripted scenarios per repository. We ran real Python calls
+          against pinned source checkouts, then compared Raven-1 with labels
+          based on the visible tool results.
+        </p>
+        <div id="filters" role="group" aria-label="Filter by repository"></div>
+        <div class="panel">
+          <div id="total" aria-live="polite"></div>
+          <div id="scores"></div>
+          <div class="pair">
+            <h3>What changed after the fix?</h3>
+            <div id="delta"></div>
+            <p class="note">
+              Paired replay of a removed or invalid method versus a valid call.
+              We supplied the fix. This measures the effect of correcting the
+              call, not an improvement caused by AgentUX.
+            </p>
+          </div>
+        </div>
+        <div class="bar">
+          <h3>Inspect a case</h3>
+          <select aria-label="Benchmark scenario" id="scenario"></select>
+        </div>
+        <div id="case"></div>
+        <p class="note">
+          Threshold 0.70 · A withheld result counts as friction. Short scripted
+          cases share templates and are not independent production samples.
+          Rates describe only these runs.
+        </p>
+        <div class="links">
+          <a href="./benchmark.json" download>Raw data ↓</a
+          ><a
+            href="https://github.com/sksarvesh007/agentux/tree/main/benchmarks"
+            >Reproduce ↗</a
+          >
+        </div>
+      </section>
       <section id="start">
-        <small>02 &nbsp; / &nbsp; QUICKSTART</small>
+        <small>03 &nbsp; / &nbsp; QUICKSTART</small>
         <h2>Try your own trace.</h2>
         <p>
           Use Python 3.10+ and a JSON or JSONL export from Codex, Claude Code,
