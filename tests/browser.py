@@ -21,8 +21,12 @@ with sync_playwright() as p:
         page.locator("#case button").click()
         expect(page.locator("#meta")).to_contain_text("httpx")
         page.locator("#filters button").first.click()
+    page.locator("#recipes button").nth(1).click()
+    expect(page.locator("#snippet")).to_contain_text("discover()")
     page.locator("#reset").click()
     expect(page.locator("#meta")).to_contain_text("oauth.json")
+    expect(page.locator("#trace .step")).to_have_count(6)
+    expect(page.locator("#trace .cited").first).to_contain_text("loginGoogle")
     page.locator("#list button").nth(4).click()
     expect(page.locator("#detail")).to_contain_text("recovery")
     page.locator("#file").set_input_files("docs/oauth.report.json")
@@ -31,5 +35,10 @@ with sync_playwright() as p:
         {"name": "bad.json", "mimeType": "application/json", "buffer": b"{}"}
     )
     expect(page.locator("#meta")).to_contain_text("Unable")
+    expect(page.locator("#list button")).to_have_count(0)
+    page.set_viewport_size({"width": 390, "height": 844})
+    page.locator("#burger").click()
+    page.locator("#menu a").nth(1).click()
+    expect(page.locator("#burger")).to_have_attribute("aria-expanded", "false")
     assert not errors, errors
     browser.close()

@@ -9,7 +9,7 @@
 | 0.70 adjustable threshold with raw evidence | Fixed letter grade, opaque composite | Confidence can be misleading. Readers can challenge findings. |
 | Automatic project discovery, explicit send | Manual exports, silent background uploads | Users choose what leaves their machine. |
 | Static Pages and local report viewer | Hosted dashboard, browser API key entry | No account or server-side transcript storage. |
-| Cobalt contour lines on cool paper | Dark console, gradient glass cards | The terrain suggests friction while leaving the headline clear. |
+| Original raven and stairway print with dark type on white | Contour lines, terminal screenshot | The thread connects the product name to tracing a failed step. |
 | Interactive recorded run | Fabricated charts, live paid demo | Make real output inspectable without credentials. |
 | Typed results and explicit skipped signals | Generic dicts, treat skipped as resolved | A skipped diagnosis does not demonstrate recovery. |
 | Pinned public sources with scripted histories | Uncontrolled live workers, synthetic output only | Reproduce outcomes cheaply and inspect mistakes. |
@@ -17,3 +17,7 @@
 | Independent portfolio with ink landscapes and warm type | Terminal, animated bento grid | A personal, repeatable print with the projects readable without interaction. |
 | GitHub Trusted Publishing | Permanent upload token, manual uploads | Restrict publishing to the release workflow without storing a PyPI token. |
 | Standalone HTML after analysis | Hosted reports, mandatory JSON import | Avoid a second manual step and keep evidence local. |
+| Named product links and verbs | Arrow glyphs on every link | Describe the action in text and leave space for the artwork. |
+| Local DM Sans and Space Grotesk | Remote web fonts, Arial | Consistent typography without third-party font requests. |
+| Portfolio print switcher | Automatic carousel, separate gallery | Let visitors choose a tribute, enlarge it or create their own landscape. |
+| Highlighted transcript steps in examples | Quote-only cards | Show what immediately preceded or followed an error. |

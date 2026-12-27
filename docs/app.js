@@ -1,47 +1,59 @@
 const el = (id) => document.getElementById(id);
-const canvas = document.querySelector("canvas");
-function draw() {
-  const w = canvas.clientWidth,
-    h = canvas.clientHeight,
-    d = Math.min(devicePixelRatio, 2);
-  canvas.width = w * d;
-  canvas.height = h * d;
-  const c = canvas.getContext("2d");
-  c.scale(d, d);
-  c.lineWidth = 0.85;
-  for (let i = 0; i < 105; i++) {
-    c.beginPath();
-    for (let x = 0; x <= w + 4; x += 4) {
-      const u = x / w,
-        t = i / 105;
-      const peak = (at, b) => Math.exp(-(((u - at) / b) ** 2));
-      const y =
-        h *
-        (0.83 +
-          t * 0.36 -
-          0.07 * Math.sin(u * 7 + 3 * t) -
-          0.045 * Math.cos(u * 14 - t * 6) -
-          (w < 730 ? 0.08 : 0.34) *
-            (peak(0.03 + t * 0.08, 0.132) + peak(0.97 - t * 0.08, 0.123)) *
-            (1 - t));
-      c.lineTo(x, y);
-    }
-    c.strokeStyle = "rgba(36,74,244," + (0.36 + i * 0.004) + ")";
-    c.stroke();
-  }
-}
-new ResizeObserver(draw).observe(canvas);
 function node(tag, text, cls = "") {
   const n = document.createElement(tag);
   n.textContent = text;
   n.className = cls;
   return n;
 }
-function show(report, name) {
+let requestId = 0;
+const meanings = {
+  friction: "Did an obstacle interrupt the task?",
+  repetition:
+    "Did the agent retry an unsuccessful approach without new information?",
+  unsupported_success:
+    "Did the agent claim a result without adequate verification?",
+  abandonment: "Did the agent abandon the requested SDK or workflow?",
+  recovery: "Did the agent recover after a failure?",
+  verified: "Does a tool result support completion?",
+  documentation: "Did unclear or outdated instructions contribute?",
+  api: "Did the agent use an invalid or retired API?",
+  environment:
+    "Did credentials, dependencies or configuration cause an obstacle?",
+  installation: "Did installing the product create friction?",
+  authentication: "Was authentication or authorization an obstacle?",
+  runtime: "Did unexpected runtime behaviour cause an obstacle?",
+};
+function displayTrace(messages, evidence) {
+  const area = el("trace");
+  area.replaceChildren();
+  if (!messages) return;
+  const cited = new Set(evidence.map((e) => e.step));
+  area.append(node("div", "Session transcript", "label"));
+  messages.forEach((message, index) => {
+    const args = (message.tool_calls || []).map(
+      (call) => call.function.name + " " + call.function.arguments,
+    );
+    const line = node(
+      "div",
+      "",
+      "step" + (cited.has(index + 1) ? " cited" : ""),
+    );
+    line.append(
+      node("b", String(index + 1).padStart(2, "0") + " " + message.role),
+      node("span", [message.content, ...args].filter(Boolean).join("\n")),
+    );
+    area.append(line);
+  });
+}
+function show(report, name, messages) {
   const { steps, findings, flags, calls } = report;
   if (
     report.schema !== 1 ||
     !Number.isInteger(steps) ||
+    steps < 1 ||
+    !Number.isFinite(report.threshold) ||
+    report.threshold <= 0 ||
+    report.threshold > 1 ||
     !Array.isArray(flags) ||
     !Array.isArray(calls) ||
     !findings?.friction
@@ -55,11 +67,26 @@ function show(report, name) {
       v.probability > 1 ||
       !Array.isArray(v.evidence) ||
       v.evidence.some(
-        (e) => !Number.isInteger(e.step) || typeof e.quote !== "string",
+        (e) =>
+          !Number.isInteger(e.step) ||
+          e.step < 1 ||
+          e.step > steps ||
+          typeof e.quote !== "string",
       )
     )
       throw Error();
   }
+  const expected = new Set(
+    rows
+      .filter(
+        ([key, v]) =>
+          !["recovery", "verified"].includes(key) &&
+          v.probability >= report.threshold,
+      )
+      .map(([k]) => k),
+  );
+  if (flags.length !== expected.size || flags.some((k) => !expected.delete(k)))
+    throw Error();
   el("meta").textContent = [
     name,
     steps + " steps",
@@ -69,6 +96,7 @@ function show(report, name) {
   const list = el("list"),
     detail = el("detail");
   list.replaceChildren();
+  list.scrollTop = 0;
   for (const [key, value] of rows) {
     const title = key.replaceAll("_", " "),
       percent = Math.round(value.probability * 100) + "%";
@@ -84,7 +112,18 @@ function show(report, name) {
           "label",
         ),
         node("h3", title + " · " + percent),
+        node(
+          "p",
+          (Object.hasOwn(meanings, key)
+            ? meanings[key]
+            : "Custom risk question") +
+            " · Threshold " +
+            Math.round(report.threshold * 100) +
+            "%",
+        ),
       );
+      displayTrace(messages, value.evidence);
+      detail.parentElement.scrollTop = 0;
       if (!value.evidence.length)
         detail.append(node("p", "No evidence returned for this signal."));
       for (const e of value.evidence)
@@ -98,15 +137,21 @@ function show(report, name) {
   list.firstChild.click();
 }
 async function load(file) {
+  const current = ++requestId;
   try {
     if (file?.size > 5000000) throw Error();
-    show(
-      file
-        ? JSON.parse(await file.text())
-        : await (await fetch("./oauth.report.json")).json(),
-      file?.name || "oauth.json",
-    );
+    const [report, messages] = file
+      ? [JSON.parse(await file.text()), null]
+      : await Promise.all(
+          ["oauth.report.json", "oauth.json"].map(async (path) =>
+            (await fetch(path)).json(),
+          ),
+        );
+    if (current !== requestId) return;
+    show(report, file?.name || "oauth.json", messages);
   } catch {
+    if (current !== requestId) return;
+    for (const id of ["list", "detail", "trace"]) el(id).replaceChildren();
     el("meta").textContent =
       "Unable to read report. Use AgentUX JSON under 5 MB.";
   }
@@ -180,7 +225,7 @@ function renderScores(rows) {
   );
   el("delta").textContent =
     pair[0] +
-    " → " +
+    " to " +
     pair[1] +
     " tool calls · " +
     Math.round(100 * (1 - pair[1] / pair[0])) +
@@ -211,11 +256,12 @@ function renderScores(rows) {
         ),
       );
     }
-    const link = node("a", "View pinned source ↗");
+    const link = node("a", "View pinned source");
     link.href = "https://github.com/" + r.repo + "/tree/" + r.commit;
-    const btn = node("button", "Explore this report ↑");
+    const btn = node("button", "Explore this report");
     btn.onclick = () => {
-      show(r.report, r.repo + " / " + r.mode);
+      ++requestId;
+      show(r.report, r.repo + " / " + r.mode, r.messages);
       location.hash = "report";
     };
     const actions = node("div", "", "links");
@@ -254,3 +300,77 @@ fetch("./benchmark.json")
     el("total").textContent =
       "Unable to load the benchmark. Download the raw data below.";
   });
+const recipes = [
+  [
+    "Shell",
+    "python -m pip install agentux-raven\nagentux-raven",
+    "In the directory where you started Codex or Claude Code, choose a session. Type p for a full preview, then send to evaluate. The CLI opens a standalone HTML report and prints the path to its JSON file.",
+  ],
+  [
+    "Python",
+    `from agentux_raven import analyze, discover
+
+sessions = discover()
+if not sessions:
+    raise SystemExit("No sessions in this directory")
+messages = sessions[0].read()
+print(messages)
+if input("Send to OpenRouter? [y/N] ") == "y":
+    report = analyze(messages, questions={
+        "stale_docs": "Did outdated examples mislead the agent?"
+    })
+    print(report["findings"]["stale_docs"])`,
+    "The first session is the most recently modified. Review the normalized messages before sharing them. Custom questions should describe risks, since high probabilities become flags.",
+  ],
+  [
+    "Shell",
+    `agentux-raven preview session.jsonl
+# After checking the preview for private content
+agentux-raven analyze session.jsonl > report.json`,
+    "Use JSON or JSONL from Codex, Claude Code, OpenCode or OpenAI-style conversations. Review the preview before running the second command. Open the resulting report in the explorer above.",
+  ],
+  [
+    "Shell",
+    `agentux-raven compare before.json after.json --fail-on friction,api
+agentux-raven summary before.json after.json`,
+    "Use matching tasks, thresholds and questions. The comparison exits with code 1 for a newly flagged selected risk and 2 on error. A skipped diagnosis is listed separately.",
+  ],
+];
+const recipeButtons = el("recipes").querySelectorAll("button");
+recipeButtons.forEach(
+  (button, index) =>
+    (button.onclick = () => {
+      for (const other of recipeButtons)
+        other.setAttribute("aria-pressed", String(button === other));
+      const [language, code, guide] = recipes[index];
+      el("language").textContent = language;
+      el("snippet").textContent = code;
+      el("guidance").textContent = guide;
+    }),
+);
+recipeButtons[0].click();
+let notice;
+async function copyCode(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    el("notice").textContent = "Copied to clipboard";
+  } catch {
+    el("notice").textContent =
+      "Clipboard unavailable. Select the code to copy.";
+  }
+  clearTimeout(notice);
+  notice = setTimeout(() => (el("notice").textContent = ""), 2200);
+}
+el("copyCode").onclick = () => copyCode(el("snippet").textContent);
+const install = document.querySelector(".install");
+install.onclick = () => copyCode(install.dataset.copy);
+function setMenu(value) {
+  el("menu").classList.toggle("visible", value);
+  el("burger").setAttribute("aria-expanded", String(value));
+  el("burger").textContent = value ? "Close" : "Menu";
+}
+el("burger").onclick = () => setMenu(!el("menu").classList.contains("visible"));
+el("menu").onclick = () => setMenu(false);
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") setMenu(false);
+});

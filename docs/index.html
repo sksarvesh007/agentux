@@ -3,72 +3,182 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>AgentUX — How agents experience your software</title>
+    <title>AgentUX | Find friction in coding agent sessions</title>
     <meta
       name="description"
-      content="Trace friction in coding agent sessions with Raven-1. A Python library and interactive local report reader."
+      content="Evaluate coding agent sessions with Raven-1. Inspect tool calls, find unsupported claims and compare behaviour after a fix. Available as a Python library and CLI."
+    />
+    <link rel="icon" href="mark.svg" />
+    <meta
+      property="og:image"
+      content="https://sksarvesh007.github.io/agentux/raven.webp"
     />
     <link rel="stylesheet" href="style.css" />
     <script defer src="app.js"></script>
   </head>
   <body>
-    <header>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="wrap">
       <a class="brand" href="./"
-        ><svg viewBox="0 0 40 34" width="34" aria-hidden="true">
-          <path
-            fill="#234bfe"
-            d="M0 32 16 2h8L8 32zm13 0L26 8l4 8-9 16zm13 0 6-11 6 11z"
-          /></svg
-        >AgentUX</a
+        ><img src="mark.svg" width="38" height="38" alt="" />AgentUX</a
       >
-      <nav>
-        <a href="#results">Results</a><a href="#start">Quickstart</a
-        ><a href="https://github.com/sksarvesh007/agentux">GitHub ↗</a>
+      <nav id="menu">
+        <a href="#report">Explorer</a><a href="#results">Benchmarks</a
+        ><a href="#start">Docs</a><a href="#faq">FAQ</a>
       </nav>
+      <div class="toplinks">
+        <a class="git" href="https://github.com/sksarvesh007/agentux"
+          ><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true">
+            <path
+              fill="currentColor"
+              d="M12 .7A11.5 11.5 0 0 0 8.4 23c.6.1.8-.2.8-.6v-2.2c-3.3.7-4-.8-4-.8-.5-1.4-1.3-1.7-1.3-1.7-1-.8.1-.8.1-.8 1.2 0 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.7.4-1.2.7-1.5-2.6-.3-5.3-1.3-5.3-5.7q0-2 1.2-3.2c-.1-.3-.5-1.5.2-3.1 0 0 1-.4 3.3 1.2a12 12 0 0 1 6 0c2.3-1.6 3.3-1.2 3.3-1.2.7 1.6.3 2.8.2 3.1.8.9 1.2 2 1.2 3.2 0 4.4-2.7 5.4-5.3 5.7.5.4.8 1.2.8 2.3v3.2c0 .4.2.7.8.6A11.5 11.5 0 0 0 12 .7"
+            /></svg
+          >GitHub</a
+        ><a class="primary" href="#start">Get started</a
+        ><button id="burger" aria-controls="menu" aria-expanded="false">
+          Menu
+        </button>
+      </div>
     </header>
-    <main>
-      <section class="hero">
-        <canvas aria-hidden="true"></canvas>
+    <main id="main">
+      <section class="hero wrap">
+        <div class="art">
+          <img
+            src="raven.webp"
+            width="1024"
+            height="1024"
+            alt="A raven follows a vermilion thread through a maze of painted stairways."
+            fetchpriority="high"
+          />
+        </div>
         <div class="intro">
-          <small><i></i> PYTHON LIBRARY &nbsp; / &nbsp; RAVEN-1</small>
-          <h1>Where do agents<br /><em>get stuck?</em></h1>
+          <a class="release" href="https://pypi.org/project/agentux-raven/"
+            ><span></span> v0.1.0 on PyPI</a
+          >
+          <h1>
+            See where<br />
+            agents get stuck.
+          </h1>
           <p>
-            Find the steps where coding agents struggle with your SDK. See the
-            tool calls, inspect the evidence and test your fix.
+            Turn coding sessions into evidence. AgentUX uses Raven-1 to spot
+            repeated mistakes, failed tool calls and claims the logs don’t
+            support.
           </p>
           <div class="actions">
-            <a class="button" href="#start">Get started ↗</a
-            ><a href="#report">Explore a run ↓</a>
+            <a class="primary" href="#report">Explore a run</a
+            ><button class="install" data-copy="pip install agentux-raven">
+              <code>pip install agentux-raven</code
+              ><svg
+                width="17"
+                height="17"
+                viewBox="0 0 20 20"
+                stroke="currentColor"
+                stroke-width="1.5"
+                fill="none"
+                aria-hidden="true"
+              >
+                <rect x="7" y="7" width="11" height="11" rx="2" />
+                <path
+                  d="M4 13H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v1"
+                />
+              </svg>
+            </button>
+          </div>
+          <small
+            >Python 3.10+ &nbsp; · &nbsp; CLI and library &nbsp; · &nbsp;
+            OpenRouter API</small
+          >
+        </div>
+      </section>
+      <div class="sources wrap">
+        <div>
+          <span class="eyebrow">Auto-discovery</span><strong>Codex</strong
+          ><strong>Claude Code</strong>
+        </div>
+        <div>
+          <span class="eyebrow">File imports</span><strong>OpenCode</strong
+          ><strong>OpenAI JSON</strong>
+        </div>
+      </div>
+      <section id="report" class="block wrap">
+        <div class="heading">
+          <div>
+            <span class="eyebrow">01 &nbsp; / &nbsp; Interactive explorer</span>
+            <h2>Follow the evidence.</h2>
+          </div>
+          <p>
+            Select a signal to see the steps Raven-1 cited. This example uses a
+            synthetic OAuth session evaluated by the live model.
+          </p>
+        </div>
+        <div class="console">
+          <div class="bar">
+            <p id="meta" aria-live="polite">Loading recorded example…</p>
+            <button id="reset">Example</button
+            ><button id="open">Open report</button
+            ><input hidden id="file" type="file" accept=".json" />
+          </div>
+          <div class="viewer">
+            <div id="list" aria-label="Model signals"></div>
+            <div class="inspect">
+              <div id="detail" aria-live="polite"></div>
+              <div id="trace"></div>
+            </div>
+          </div>
+        </div>
+        <p class="note">
+          Open a saved AgentUX report to inspect it in this tab. Your file stays
+          on your device. Saved reports include excerpts, while the examples
+          here also include the full scripted trace.
+        </p>
+      </section>
+      <section class="band">
+        <div class="wrap block">
+          <span class="eyebrow">Evaluation pipeline</span>
+          <h2>One run. Two passes.</h2>
+          <div class="columns">
+            <article>
+              <span class="number">01</span>
+              <h3>Find the session</h3>
+              <p>
+                Launch the CLI in your project. It finds matching Codex and
+                Claude Code sessions and masks common secrets. Check the preview
+                before you send anything.
+              </p>
+            </article>
+            <article>
+              <span class="number">02</span>
+              <h3>Screen for friction</h3>
+              <p>
+                Raven-1 answers six questions about obstacles, repetition,
+                unsupported success, abandonment, recovery and verification. Add
+                up to four risk questions of your own.
+              </p>
+            </article>
+            <article>
+              <span class="number">03</span>
+              <h3>Investigate a flag</h3>
+              <p>
+                When a risk in the built-in screen reaches your threshold, a
+                second pass checks six possible causes, from setup to API
+                misuse. Inspect the quotes before deciding what to change.
+              </p>
+            </article>
           </div>
         </div>
       </section>
-      <section id="report">
-        <small>01 &nbsp; / &nbsp; REPORT EXPLORER</small>
-        <h2>Read the run.</h2>
-        <div class="bar">
-          <p id="meta" aria-live="polite">Loading recorded example…</p>
-          <button id="reset">Example</button
-          ><button id="open">Open report ↑</button
-          ><input hidden id="file" type="file" accept=".json" />
+      <section id="results" class="block wrap">
+        <div class="heading">
+          <div>
+            <span class="eyebrow">02 &nbsp; / &nbsp; Benchmark lab</span>
+            <h2>Test the evaluator.</h2>
+          </div>
+          <p>
+            We ran six scripted scenarios on each of three pinned Python
+            repositories. Filter the results and inspect the two labels Raven-1
+            got wrong.
+          </p>
         </div>
-        <div class="viewer">
-          <div id="list"></div>
-          <div id="detail" aria-live="polite"></div>
-        </div>
-        <p class="note">
-          Example from a real Raven-1 evaluation of a synthetic OAuth trace.
-          Probabilities are model estimates. Open an AgentUX JSON report to
-          inspect it locally in this tab.
-        </p>
-      </section>
-      <section id="results">
-        <small>02 &nbsp; / &nbsp; PUBLIC REPOSITORY BENCHMARK</small>
-        <h2>Check the evidence.</h2>
-        <p>
-          Six scripted scenarios per repository. We ran real Python calls
-          against pinned source checkouts, then compared Raven-1 with labels
-          based on the visible tool results.
-        </p>
         <div id="filters" role="group" aria-label="Filter by repository"></div>
         <div class="panel">
           <div id="total" aria-live="polite"></div>
@@ -94,56 +204,110 @@
           Rates describe only these runs.
         </p>
         <div class="links">
-          <a href="./benchmark.json" download>Raw data ↓</a
+          <a href="./benchmark.json" download>Download results</a
           ><a
             href="https://github.com/sksarvesh007/agentux/tree/main/benchmarks"
-            >Reproduce ↗</a
+            >Reproduce the benchmark</a
           >
         </div>
       </section>
-      <section id="start">
-        <small>03 &nbsp; / &nbsp; QUICKSTART</small>
-        <h2>Try your own trace.</h2>
-        <p>
-          Run the Python CLI in your project. It finds local Codex and Claude
-          Code sessions automatically. No export needed.
-        </p>
-        <article>
-          <b>01 &nbsp; Install and preview locally</b>
-          <pre><code>python -m pip install git+https://github.com/sksarvesh007/agentux.git
-cd your-project
+      <section id="start" class="block wrap">
+        <div class="heading">
+          <div>
+            <span class="eyebrow">03 &nbsp; / &nbsp; Quickstart</span>
+            <h2>Run it locally.</h2>
+          </div>
+          <p>
+            Install from
+            <a href="https://pypi.org/project/agentux-raven/">PyPI</a> with
+            Python 3.10 or newer. Set <code>OPENROUTER_API_KEY</code> in your
+            environment for analysis. Discovery and comparison work offline.
+          </p>
+        </div>
+        <div class="guide">
+          <div id="recipes" role="group" aria-label="Code examples">
+            <button aria-pressed="true">Current project</button
+            ><button aria-pressed="false">Python API</button
+            ><button aria-pressed="false">Exported file</button
+            ><button aria-pressed="false">CI comparison</button>
+          </div>
+          <div>
+            <div class="codebar">
+              <span id="language">Shell</span
+              ><button id="copyCode">Copy</button>
+            </div>
+            <pre><code id="snippet">python -m pip install agentux-raven
 agentux-raven</code></pre>
-        </article>
-        <article>
-          <b>02 &nbsp; Evaluate with Raven-1</b>
-          <p>
-            Set <code>OPENROUTER_API_KEY</code> in your environment. Check the
-            session list and choose a run. Type <code>p</code> for the full
-            preview, then <code>send</code> to evaluate. Analysis sends the
-            normalized trace to OpenRouter and its provider. Redaction is best
-            effort.
-          </p>
-          <p>
-            A standalone report opens locally. OpenCode and other formats also
-            support explicit JSON or JSONL exports.
-          </p>
-        </article>
-        <article>
-          <b>03 &nbsp; Compare after a fix</b>
-          <p>
-            Use the two report paths printed in your terminal to compare runs of
-            the same task.
-          </p>
-          <pre><code>agentux-raven compare report.json after.json --fail-on friction</code></pre>
-        </article>
-        <a class="button" href="https://github.com/sksarvesh007/agentux#python"
-          >Python API ↗</a
-        >
+            <p id="guidance"></p>
+          </div>
+        </div>
+      </section>
+      <section id="faq" class="block wrap">
+        <div>
+          <span class="eyebrow">04 &nbsp; / &nbsp; FAQ</span>
+          <h2>Good to know.</h2>
+        </div>
+        <div>
+          <details open>
+            <summary>What leaves my machine?</summary>
+            <p>
+              Discovery and preview stay local. Typing <code>send</code> shares
+              the normalized session and evaluation questions with OpenRouter
+              and the model provider. Explicit file analysis and the Python API
+              send directly. Masking is best effort. Review code, paths,
+              arguments and logs before sending. Reports may contain sensitive
+              quotes.
+            </p>
+          </details>
+          <details>
+            <summary>Why can’t I see my session?</summary>
+            <p>
+              Run the CLI in the original working directory or use
+              <code>agentux-raven --project /path/to/project</code>. Discovery
+              checks JSONL metadata under Codex sessions and Claude Code
+              projects. Database-only histories, archived files and subagent
+              logs may require an export.
+            </p>
+          </details>
+          <details>
+            <summary>What does a 99% flag mean?</summary>
+            <p>
+              It’s the probability Raven-1 assigned to a yes answer. It doesn’t
+              establish the cause of a failure. Compare the cited steps with
+              real tests and application state. The default threshold is 70%.
+              Recovery and verification are positive observations.
+            </p>
+          </details>
+          <details>
+            <summary>Does it run my code or fix issues?</summary>
+            <p>
+              AgentUX evaluates recorded messages and tool results. You run your
+              own tests, make a change and compare a second session. A skipped
+              follow-up appears as <code>not_retested</code> so it can’t count
+              as a resolution.
+            </p>
+          </details>
+          <details>
+            <summary>What does an evaluation cost?</summary>
+            <p>
+              Each session uses one or two requests to
+              <a href="https://openrouter.ai/langchain/raven-1:free"
+                >Raven-1 on OpenRouter</a
+              >. Our recorded benchmark was billed at $0. Check current
+              availability and rate limits before a batch run. The report
+              includes per-call usage when available.
+            </p>
+          </details>
+        </div>
       </section>
     </main>
-    <footer>
-      <a href="https://sksarvesh007.github.io/">By Sarvesh Khodwe ↗</a
-      ><a href="#">Back to top ↑</a>
+    <footer class="wrap">
+      <a class="brand" href="#"
+        ><img src="mark.svg" width="32" alt="" />AgentUX</a
+      ><a href="https://sksarvesh007.github.io/">Sarvesh Khodwe</a
+      ><a href="https://github.com/sksarvesh007/agentux">GitHub</a
+      ><a href="https://pypi.org/project/agentux-raven/">PyPI</a>
     </footer>
+    <div id="notice" role="status"></div>
   </body>
 </html>

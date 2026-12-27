@@ -8,10 +8,10 @@ Find where a coding agent struggled with an SDK, what evidence supports the diag
 
 ## Install
 
-Python 3.10 or newer and Git.
+Python 3.10 or newer. [Install from PyPI](https://pypi.org/project/agentux-raven/).
 
 ```sh
-python -m pip install git+https://github.com/sksarvesh007/agentux.git
+python -m pip install agentux-raven
 cd your-project
 agentux-raven
 ```
