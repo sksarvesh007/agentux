@@ -11,10 +11,11 @@
     <link rel="icon" href="mark.svg" />
     <meta
       property="og:image"
-      content="https://sksarvesh007.github.io/agentux/raven.webp"
+      content="https://sksarvesh007.github.io/agentux/corvus.jpg"
     />
     <link rel="stylesheet" href="style.css" />
     <script defer src="app.js"></script>
+    <script defer src="paired.js"></script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -23,9 +24,9 @@
         ><img src="mark.svg" width="38" height="38" alt="" />AgentUX</a
       >
       <nav id="menu">
-        <a href="#impact">Impact</a><a href="#report">Explorer</a
-        ><a href="#results">Benchmarks</a><a href="#start">Docs</a
-        ><a href="#faq">FAQ</a>
+        <a href="#paired">Compare</a><a href="#impact">Impact</a
+        ><a href="#report">Explorer</a><a href="#results">Benchmarks</a
+        ><a href="#start">Docs</a><a href="#faq">FAQ</a>
       </nav>
       <div class="toplinks">
         <a class="git" href="https://github.com/sksarvesh007/agentux"
@@ -45,16 +46,16 @@
       <section class="hero wrap">
         <div class="art">
           <img
-            src="raven.webp"
+            src="corvus.jpg"
             width="1024"
             height="1024"
-            alt="A raven follows a vermilion thread through a maze of painted stairways."
+            alt="A raven in flight against a clear blue sky."
             fetchpriority="high"
           />
         </div>
         <div class="intro">
           <a class="release" href="https://pypi.org/project/agentux-raven/"
-            ><span></span> v0.1.0 on PyPI</a
+            ><span></span> Install from PyPI</a
           >
           <h1>
             See where<br />
@@ -106,6 +107,57 @@
           ><strong>OpenAI JSON</strong>
         </div>
       </div>
+      <section class="wrap block" id="paired">
+        <div class="heading">
+          <div>
+            <span class="eyebrow">SWE-bench Verified · 500 paired issues</span>
+            <h2>One more solve.<br />65 different outcomes.</h2>
+          </div>
+          <p>
+            Claude Opus 4.6 solved 378 issues. Gemini 3 Flash (high) solved 379.
+            A switch would lose 32 solved issues and gain 33. Use the filters to
+            find the individual cases behind that difference.
+          </p>
+        </div>
+        <div class="workbench">
+          <div class="paircontrols">
+            <label
+              >Repository<select id="project">
+                <option value="">All repositories</option>
+              </select></label
+            >
+            <label
+              >Outcome<select id="category">
+                <option value="all">All outcomes</option>
+                <option value="different">Changed only</option>
+                <option value="1">Claude only</option>
+                <option value="2">Gemini only</option>
+                <option value="3">Both solved</option>
+                <option value="0">Neither solved</option>
+              </select></label
+            >
+            <button id="downloadPairs">Export selection</button>
+          </div>
+          <div id="pairSummary" aria-live="polite"></div>
+          <div class="issueMap" id="issueMap" aria-hidden="true"></div>
+          <div id="selection"></div>
+          <div class="bar paging">
+            <button id="prev">Previous</button><span id="pageNumber"></span
+            ><button id="next">Next</button>
+          </div>
+        </div>
+        <p class="note">
+          Each square is one issue. AgentUX matched two published mini-SWE-agent
+          2.0.0 submissions by task ID. We used their recorded outcomes and
+          costs. This comparison is independent of Raven-1 and does not measure
+          an improvement caused by AgentUX.
+        </p>
+        <div class="links">
+          <a id="claudeSource">Claude source</a
+          ><a id="geminiSource">Gemini source</a
+          ><a href="paired.json">Paired dataset</a>
+        </div>
+      </section>
       <section id="impact" class="block wrap">
         <div class="heading">
           <div>
@@ -342,7 +394,9 @@
             <button aria-pressed="true">Current project</button
             ><button aria-pressed="false">Python API</button
             ><button aria-pressed="false">Exported file</button
-            ><button aria-pressed="false">CI comparison</button>
+            ><button aria-pressed="false">CI comparison</button
+            ><button aria-pressed="false">Offline audit</button
+            ><button aria-pressed="false">Paired outcomes</button>
           </div>
           <div>
             <div class="codebar">
@@ -414,6 +468,14 @@ agentux-raven</code></pre>
         </div>
       </section>
     </main>
+    <div class="wrap note">
+      Photograph
+      <a href="https://commons.wikimedia.org/wiki/File:Corvus_corax.jpg"
+        >Corvus corax by Juan Lacruz</a
+      >
+      ·
+      <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>
+    </div>
     <footer class="wrap">
       <a class="brand" href="#"
         ><img src="mark.svg" width="32" alt="" />AgentUX</a

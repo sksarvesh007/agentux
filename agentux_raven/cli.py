@@ -6,7 +6,7 @@ from pathlib import Path
 
 import httpx
 
-from . import analyze, compare, normalize, summarize
+from . import analyze, audit, compare, normalize, paired, summarize
 from .discovery import discover
 from .local import interactive
 
@@ -17,7 +17,16 @@ def main():
         "action",
         nargs="?",
         default="pick",
-        choices=["pick", "sessions", "preview", "analyze", "compare", "summary"],
+        choices=[
+            "audit",
+            "paired",
+            "pick",
+            "sessions",
+            "preview",
+            "analyze",
+            "compare",
+            "summary",
+        ],
     )
     parser.add_argument("files", nargs="*", type=Path)
     parser.add_argument("--threshold", type=float, default=0.7)
@@ -49,19 +58,28 @@ def main():
             parser.error(str(exc))
     if args.project or args.no_open:
         parser.error("Use --project or --no-open with the picker")
+    if args.action == "audit" and not args.files:
+        sessions = discover()
+        if not sessions:
+            parser.error("No matching local sessions")
+        args.files = [sessions[0].path]
     if not args.files:
         parser.error("Missing input")
 
     if args.action != "summary" and len(args.files) != (
-        2 if args.action == "compare" else 1
+        2 if args.action in ("compare", "paired") else 1
     ):
         parser.error(
-            "Expected two reports for compare or one transcript for preview/analyze"
+            "Expected two files for paired or compare, one for transcript operations"
         )
     try:
         result: object
         data = [f.read_text(encoding="utf8") for f in args.files]
-        if args.action == "preview":
+        if args.action == "audit":
+            result = audit(data[0])
+        elif args.action == "paired":
+            result = paired(*map(json.loads, data))
+        elif args.action == "preview":
             result = normalize(data[0])
         elif args.action == "analyze":
             result = analyze(data[0], threshold=args.threshold)

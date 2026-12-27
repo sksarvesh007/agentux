@@ -336,6 +336,16 @@ agentux-raven analyze session.jsonl > report.json`,
 agentux-raven summary before.json after.json`,
     "Use matching tasks, thresholds and questions. The comparison exits with code 1 for a newly flagged selected risk and 2 on error. A skipped diagnosis is listed separately.",
   ],
+  [
+    "Shell",
+    "agentux-raven audit\nagentux-raven audit session.jsonl --fail-on tool_error,repeated_call",
+    "Inspect the newest matching session or a specific file offline. Audit counts explicit exit codes and adjacent identical calls. Missing statuses stay unknown.",
+  ],
+  [
+    "Shell",
+    "agentux-raven paired baseline.json candidate.json --fail-on regression",
+    "Give each file the same task IDs, each with resolved (boolean), cost (number) and api_calls (integer). The command lists gained and lost tasks. It exits 1 if any previously solved task is lost.",
+  ],
 ];
 const recipeButtons = el("recipes").querySelectorAll("button");
 recipeButtons.forEach(

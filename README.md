@@ -18,6 +18,27 @@ agentux-raven
 
 The distribution is agentux-raven. The separate PyPI distribution named agentux is unrelated.
 
+## Check a session without a key
+
+```sh
+agentux-raven audit
+agentux-raven audit session.jsonl --fail-on tool_error,repeated_call
+```
+
+Audit reads the newest matching session or an explicit file locally. It counts tool calls, links explicit numeric exits to call steps, and identifies adjacent identical calls within a user turn. It prints tool names and counts without arguments or message text. Missing exit codes remain unknown. Repeated calls can be intentional and tool output can be misleading. Use Raven-1 for contextual review.
+
+## Compare actual outcomes
+
+```python
+from agentux_raven import paired
+
+old = {"task-1": {"resolved": True, "cost": 0.17, "api_calls": 3}}
+new = {"task-1": {"resolved": False, "cost": 0.12, "api_calls": 2}}
+print(paired(old, new)["lost"])
+```
+
+Use matching task IDs and costs in the same currency. The offline command `agentux-raven paired old.json new.json --fail-on regression` exits 1 if even one previously solved task is lost. Mismatched task sets are rejected. [Explore 500 published outcome pairs](https://sksarvesh007.github.io/agentux/#paired). AgentUX uses recorded outcomes here. It does not infer task success from text.
+
 ## No export needed
 
 Run **agentux-raven** from the directory where you started Codex or Claude Code. Pick a session (Enter chooses the newest), type **p** for the full preview, then **send** to evaluate. Enter at the preview cancels. The picker writes a standalone HTML report and JSON to a private temporary folder and opens the HTML in your browser. Reports contain excerpts. Move them if you need to keep them and delete them when finished. Use --no-open on remote machines.

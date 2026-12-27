@@ -23,3 +23,6 @@
 | Highlighted transcript steps in examples | Quote-only cards | Show what immediately preceded or followed an error. |
 | Review policy replay with adjustable cutoff | Marketing percentage alone | Inspect misses and extra reviews against the same traces, including a deterministic tie. |
 | Partial SQL pilot reported separately | Pool scripted and worker data | Six completed pairs cannot prove that the workflow raises task success. |
+| Real raven photograph by Juan Lacruz | Generated hero illustration | Use an attributable photo in keeping with the requested visual direction. |
+| Matched outcome analysis with explicit regressions | Aggregate leaderboard | Task-level flips can be obscured by a one-task net difference. |
+| Offline tool audit alongside Raven | Requiring remote inference for every check | Expose directly measurable errors locally, reserve model inference for interpretation. |

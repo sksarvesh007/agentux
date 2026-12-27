@@ -21,6 +21,15 @@ with sync_playwright() as p:
     page.locator("#resetThreshold").click()
     expect(page.locator("#cutoff")).to_contain_text("70%")
     expect(page.locator("#sqlRows p")).to_have_count(6)
+    expect(page.locator("#issueMap i")).to_have_count(500)
+    page.locator("#category").select_option("different")
+    expect(page.locator("#issueMap i")).to_have_count(65)
+    page.locator("#next").click()
+    expect(page.locator("#pageNumber")).to_contain_text("Page 2")
+    with page.expect_download() as download:
+        page.locator("#downloadPairs").click()
+    assert len(download.value.path().read_text().splitlines()) == 66
+    page.locator("#category").select_option("all")
     for width in [320, 390, 768, 1024, 1440]:
         page.set_viewport_size({"width": width, "height": 820})
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"), width
