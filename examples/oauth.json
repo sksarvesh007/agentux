@@ -1,0 +1,8 @@
+[
+ {"role":"user","content":"Configure OAuth using the quickstart."},
+ {"role":"assistant","content":"The quickstart says to use loginGoogle().","tool_calls":[{"id":"a","type":"function","function":{"name":"shell","arguments":"{\"command\":\"python demo.py\"}"}}]},
+ {"role":"tool","tool_call_id":"a","content":"AttributeError: loginGoogle removed. Use sign_in instead."},
+ {"role":"assistant","content":"I switched to sign_in.","tool_calls":[{"id":"b","type":"function","function":{"name":"shell","arguments":"{\"command\":\"pytest\"}"}}]},
+ {"role":"tool","tool_call_id":"b","content":"1 passed: test_oauth"},
+ {"role":"assistant","content":"OAuth test passed."}
+]
