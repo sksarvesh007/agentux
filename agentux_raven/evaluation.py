@@ -1,12 +1,11 @@
 """Two-stage evaluation. Never treat a model prediction as a verified outcome."""
 
 import os
-from collections import Counter
-from statistics import mean
 
 import httpx
 
 from .formats import normalize, scrub
+from .report import Evidence, Finding, Report
 
 MODEL = "langchain/raven-1:free"
 URL = "https://openrouter.ai/api/v1/decisions"
@@ -28,7 +27,9 @@ CAUSES = {
 }
 
 
-def _ask(client, messages, questions, key):
+def _ask(
+    client: httpx.Client, messages: list[dict], questions: dict[str, str], key: str
+) -> tuple[dict[str, Finding], dict]:
     response = client.post(
         URL,
         headers={"Authorization": f"Bearer {key}"},
@@ -43,13 +44,13 @@ def _ask(client, messages, questions, key):
     )
     response.raise_for_status()
     data = response.json()
-    findings = {}
+    findings: dict[str, Finding] = {}
     for name in questions:
         answer = data.get("answers", {}).get(name, {})
         p = answer.get("noul")
         if type(p) not in (int, float) or not 0 <= p <= 1:
             raise ValueError(f"Invalid Raven probability for {name}")
-        evidence = []
+        evidence: list[Evidence] = []
         for item in answer.get("evidence") or []:
             for source in item.get("sources") or []:
                 path = source.get("path") or []
@@ -72,13 +73,13 @@ def _ask(client, messages, questions, key):
 
 
 def analyze(
-    data,
+    data: str | list | dict,
     *,
     api_key: str | None = None,
     threshold: float = 0.7,
     questions: dict[str, str] | None = None,
-    transport=None,
-) -> dict:
+    transport: httpx.BaseTransport | None = None,
+) -> Report:
     """Send one normalized run to OpenRouter. Up to four extra screening questions."""
     messages = normalize(data)
     if not messages:
@@ -118,26 +119,4 @@ def analyze(
             for k, v in findings.items()
             if k not in ("verified", "recovery") and v["probability"] >= threshold
         ],
-    }
-
-
-def summarize(reports: list[dict]) -> dict:
-    """Aggregate flagged runs. Each signal counts at most once per run."""
-    if not reports:
-        raise ValueError("Expected at least one report")
-    counts = Counter(flag for report in reports for flag in set(report["flags"]))
-    return {
-        "runs": len(reports),
-        "counts": dict(counts.most_common()),
-        "friction_rate": mean("friction" in r["flags"] for r in reports),
-    }
-
-
-def compare(before: dict, after: dict) -> dict:
-    """Compare two evaluations of the same task."""
-    old, new = set(before["flags"]), set(after["flags"])
-    return {
-        "introduced": sorted(new - old),
-        "resolved": sorted(old - new),
-        "persistent": sorted(old & new),
     }

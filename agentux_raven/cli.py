@@ -23,6 +23,7 @@ def main():
             "Expected two reports for compare or one transcript for preview/analyze"
         )
     try:
+        result: object
         data = [f.read_text(encoding="utf8") for f in args.files]
         if args.action == "preview":
             result = normalize(data[0])
@@ -34,12 +35,12 @@ def main():
             result = summarize(list(map(json.loads, data)))
         print(json.dumps(result, indent=2, ensure_ascii=False))
         if args.fail_on:
-            flags = (
-                result.get("flags", result.get("introduced", result.get("counts", [])))
-                if isinstance(result, dict)
-                else []
-            )
-            if set(args.fail_on.split(",")) & set(flags):
+            flags: set[str] = set()
+            if isinstance(result, dict):
+                for field in ("flags", "introduced", "counts"):
+                    if field in result:
+                        flags.update(result[field])
+            if {name.strip() for name in args.fail_on.split(",")} & flags:
                 return 1
     except (
         OSError,

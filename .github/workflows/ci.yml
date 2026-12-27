@@ -13,8 +13,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
-      - run: pip install . ruff build twine
+      - run: pip install . ruff build twine mypy
       - run: ruff check . && ruff format --check .
+      - run: mypy --check-untyped-defs agentux_raven
       - run: python -m unittest discover -v
       - run: agentux-raven preview examples/oauth.json
       - run: python -m build && twine check dist/*

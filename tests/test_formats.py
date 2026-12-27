@@ -53,3 +53,25 @@ class Formats(unittest.TestCase):
             ),
             2,
         )
+
+    def test_claude_result_not_duplicated(self):
+        trace = normalize(
+            [
+                {
+                    "type": "user",
+                    "message": {
+                        "role": "user",
+                        "content": [
+                            {
+                                "type": "tool_result",
+                                "tool_use_id": "1",
+                                "content": "done",
+                            }
+                        ],
+                    },
+                }
+            ]
+        )
+        self.assertEqual(
+            trace, [{"role": "tool", "content": "done", "tool_call_id": "1"}]
+        )

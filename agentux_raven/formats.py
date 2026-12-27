@@ -63,7 +63,14 @@ def _text(value):
     if isinstance(value, list):
         return "\n".join(filter(None, map(_text, value)))
     if isinstance(value, dict):
-        if value.get("type") in {"thinking", "reasoning", "redacted_thinking"}:
+        if value.get("type") in {
+            "thinking",
+            "reasoning",
+            "redacted_thinking",
+            "tool_result",
+            "tool_use",
+            "tool",
+        }:
             return ""
         return _text(value.get("text", value.get("content", "")))
     return scrub(str(value)) if value is not None else ""
@@ -80,7 +87,7 @@ def normalize(data: str | list | dict) -> list[dict]:
         data = data.get("messages", [data])
     if not isinstance(data, list):
         raise ValueError("Expected a message list")
-    out = []
+    out: list[dict] = []
     for row in data:
         if not isinstance(row, dict):
             raise ValueError("Expected message objects")

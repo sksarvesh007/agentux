@@ -58,7 +58,8 @@ class Evaluation(unittest.TestCase):
 
     def test_compare(self):
         old, new = self.run_case(0.8), self.run_case(0.1)
-        self.assertIn("api", compare(old, new)["resolved"])
+        self.assertIn("api", compare(old, new)["not_retested"])
+        self.assertIn("friction", compare(old, new)["resolved"])
         self.assertEqual(summarize([old, new])["friction_rate"], 0.5)
 
     def test_bad_input(self):
@@ -68,3 +69,15 @@ class Evaluation(unittest.TestCase):
             self.run_case(0.5, threshold=2)
         with self.assertRaises(ValueError):
             self.run_case(0.5, questions={"api": "Override?"})
+
+    def test_matrix(self):
+        from agentux_raven import matrix
+
+        rows = [("A", "oauth", self.run_case(p)) for p in (0.9, 0.1)]
+        self.assertEqual(matrix(rows)["A"]["oauth"]["friction_rate"], 0.5)
+
+    def test_inconsistent(self):
+        report = self.run_case(0.99)
+        report["flags"] = []
+        with self.assertRaises(ValueError):
+            summarize([report])
