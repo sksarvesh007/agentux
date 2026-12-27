@@ -11,7 +11,7 @@
     <link rel="icon" href="mark.svg" />
     <meta
       property="og:image"
-      content="https://sksarvesh007.github.io/agentux/flight.webp"
+      content="https://sksarvesh007.github.io/agentux/corvus.jpg"
     />
     <link rel="stylesheet" href="style.css" />
     <script defer src="app.js"></script>
@@ -44,27 +44,32 @@
     </header>
     <main id="main">
       <section class="hero wrap">
-        <div id="orbits" aria-hidden="true"></div>
-        <div class="art" aria-hidden="true">
-          <img src="rider.webp" fetchpriority="high" alt="" /><img
-            src="flight.webp"
+        <div class="art">
+          <img
+            src="corvus.jpg"
+            width="1024"
+            height="1024"
+            alt="A raven in flight against a clear blue sky."
             fetchpriority="high"
-            alt=""
           />
         </div>
         <div class="intro">
-          <a class="release" href="https://pypi.org/project/agentux-raven/"
-            ><span></span> v0.2.0 · Python</a
+          <a class="release" href="https://pypi.org/project/agentux-kit/"
+            ><span></span> AgentUX Kit · PyPI</a
           >
-          <h1>Find the <em>friction.</em><br />Prove the <em>fix.</em></h1>
+          <h1>
+            See where<br />
+            agents get stuck.
+          </h1>
           <p>
-            Inspect coding agents with Raven-1.<br />Compare what changed, task
-            by task.
+            Turn coding sessions into evidence. AgentUX finds
+            repeated mistakes, failed tool calls and claims the logs don’t
+            support.
           </p>
           <div class="actions">
             <a class="primary" href="#report">Explore a run</a
-            ><button class="install" data-copy="pip install agentux-raven">
-              <code>pip install agentux-raven</code
+            ><button class="install" data-copy="pip install agentux-kit">
+              <code>pip install agentux-kit</code
               ><svg
                 width="17"
                 height="17"
@@ -81,6 +86,10 @@
               </svg>
             </button>
           </div>
+          <small
+            >Python 3.10+ &nbsp; · &nbsp; CLI and library &nbsp; · &nbsp;
+            OpenRouter API</small
+          >
         </div>
       </section>
       <div class="proof wrap" aria-label="Recorded benchmark highlights">
@@ -102,7 +111,7 @@
         <div class="heading">
           <div>
             <span class="eyebrow">SWE-bench Verified · 500 paired issues</span>
-            <h2>One more <em>solve.</em><br />65 different outcomes.</h2>
+            <h2>One more solve.<br />65 different outcomes.</h2>
           </div>
           <p>
             Claude Opus 4.6 solved 378 issues. Gemini 3 Flash (high) solved 379.
@@ -212,7 +221,7 @@
         <div class="heading">
           <div>
             <span class="eyebrow">01 &nbsp; / &nbsp; Interactive explorer</span>
-            <h2>Follow the <em>evidence.</em></h2>
+            <h2>Follow the evidence.</h2>
           </div>
           <p>
             Select a signal to see the steps Raven-1 cited. This example uses a
@@ -279,7 +288,7 @@
         <div class="heading">
           <div>
             <span class="eyebrow">02 &nbsp; / &nbsp; Benchmark lab</span>
-            <h2>Test the <em>evaluator.</em></h2>
+            <h2>Test the evaluator.</h2>
           </div>
           <p>
             We ran six scripted scenarios on each of three pinned Python
@@ -371,11 +380,11 @@
         <div class="heading">
           <div>
             <span class="eyebrow">03 &nbsp; / &nbsp; Quickstart</span>
-            <h2>Run it <em>locally.</em></h2>
+            <h2>Run it locally.</h2>
           </div>
           <p>
             Install from
-            <a href="https://pypi.org/project/agentux-raven/">PyPI</a> with
+            <a href="https://pypi.org/project/agentux-kit/">PyPI</a> with
             Python 3.10 or newer. Set <code>OPENROUTER_API_KEY</code> in your
             environment for analysis. Discovery and comparison work offline.
           </p>
@@ -394,8 +403,8 @@
               <span id="language">Shell</span
               ><button id="copyCode">Copy</button>
             </div>
-            <pre><code id="snippet">python -m pip install agentux-raven
-agentux-raven</code></pre>
+            <pre><code id="snippet">python -m pip install agentux-kit
+agentux-kit</code></pre>
             <p id="guidance"></p>
           </div>
         </div>
@@ -403,7 +412,7 @@ agentux-raven</code></pre>
       <section id="faq" class="block wrap">
         <div>
           <span class="eyebrow">04 &nbsp; / &nbsp; FAQ</span>
-          <h2>Good to <em>know.</em></h2>
+          <h2>Good to know.</h2>
         </div>
         <div>
           <details open>
@@ -421,7 +430,7 @@ agentux-raven</code></pre>
             <summary>Why can’t I see my session?</summary>
             <p>
               Run the CLI in the original working directory or use
-              <code>agentux-raven --project /path/to/project</code>. Discovery
+              <code>agentux-kit --project /path/to/project</code>. Discovery
               checks JSONL metadata under Codex sessions and Claude Code
               projects. Database-only histories, archived files and subagent
               logs may require an export.
@@ -459,16 +468,20 @@ agentux-raven</code></pre>
         </div>
       </section>
     </main>
-    <section class="closing">
-      <h2>What changed in<br />your <em>last run?</em></h2>
-      <a class="primary" href="#start">Start with your project</a>
-    </section>
+    <div class="wrap note">
+      Photograph
+      <a href="https://commons.wikimedia.org/wiki/File:Corvus_corax.jpg"
+        >Corvus corax by Juan Lacruz</a
+      >
+      ·
+      <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>
+    </div>
     <footer class="wrap">
       <a class="brand" href="#"
         ><img src="mark.svg" width="32" alt="" />AgentUX</a
       ><a href="https://sksarvesh007.github.io/">Sarvesh Khodwe</a
       ><a href="https://github.com/sksarvesh007/agentux">GitHub</a
-      ><a href="https://pypi.org/project/agentux-raven/">PyPI</a>
+      ><a href="https://pypi.org/project/agentux-kit/">PyPI</a>
     </footer>
     <div id="notice" role="status"></div>
   </body>

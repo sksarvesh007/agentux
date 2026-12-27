@@ -10,9 +10,9 @@ with sync_playwright() as p:
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.goto(sys.argv[1])
-    assert page.locator(".hero img").count() == 2, (
-        "Both sides of the hero should be present"
-    )
+    expect(page.locator(".hero img")).to_have_count(1)
+    expect(page.locator(".hero img")).to_have_attribute("src", "corvus.jpg")
+    expect(page.locator(".install")).to_contain_text("pip install agentux-kit")
     assert page.evaluate(
         "Array.from(document.querySelectorAll('.hero img')).every(i=>i.naturalWidth>0)"
     )

@@ -28,3 +28,5 @@
 | Offline tool audit alongside Raven | Requiring remote inference for every check | Expose directly measurable errors locally, reserve model inference for interpretation. |
 | Racing helmet and mechanical raven with orbital lines | Wildlife photograph, ink illustration | The later Voyc brief calls for opposing subjects, restrained motion and a high-energy AgentUX identity. |
 | Single annotation per benchmark group | Pool all runs into a global accuracy | Public outcomes, live classifier responses and a partial retry pilot measure different quantities. |
+| AgentUX Kit, agentux-kit and agentux_kit | Model-specific name or an unrelated new product name | The short PyPI name belongs to someone else. A model-independent package keeps the existing brand and repository address. |
+| Restore split hero with a credited real raven | Opposing generated racing figures | Keep the install command beside the photograph and retain the interactive research tools below. |

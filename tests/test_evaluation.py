@@ -3,7 +3,7 @@ import unittest
 
 import httpx
 
-from agentux_raven import analyze, compare, summarize
+from agentux_kit import analyze, compare, summarize
 
 TRACE = [{"role": "user", "content": "install"}]
 
@@ -71,7 +71,7 @@ class Evaluation(unittest.TestCase):
             self.run_case(0.5, questions={"api": "Override?"})
 
     def test_matrix(self):
-        from agentux_raven import matrix
+        from agentux_kit import matrix
 
         rows = [("A", "oauth", self.run_case(p)) for p in (0.9, 0.1)]
         self.assertEqual(matrix(rows)["A"]["oauth"]["friction_rate"], 0.5)

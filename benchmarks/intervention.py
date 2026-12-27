@@ -9,7 +9,7 @@ from pathlib import Path
 
 import httpx
 
-from agentux_raven import analyze
+from agentux_kit import analyze
 
 WORKER = "liquid/lfm-3-1.7b:free"
 DATA = [

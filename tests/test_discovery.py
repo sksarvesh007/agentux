@@ -6,8 +6,8 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from agentux_raven import discover
-from agentux_raven.local import interactive, render
+from agentux_kit import discover
+from agentux_kit.local import interactive, render
 
 
 class Discovery(unittest.TestCase):
@@ -56,7 +56,7 @@ class Discovery(unittest.TestCase):
             matches[0].read()
 
     @patch("sys.stdin.isatty", return_value=True)
-    @patch("agentux_raven.local.analyze")
+    @patch("agentux_kit.local.analyze")
     def test_cancel(self, analyze, _tty):
         with (
             patch("builtins.input", side_effect=["2", "p", ""]),
@@ -68,7 +68,7 @@ class Discovery(unittest.TestCase):
         analyze.assert_not_called()
 
     @patch("sys.stdin.isatty", return_value=True)
-    @patch("agentux_raven.local.analyze")
+    @patch("agentux_kit.local.analyze")
     def test_local(self, analyze, _tty):
         report = json.loads(Path("docs/oauth.report.json").read_text())
         report["findings"]["friction"]["evidence"][0]["quote"] = (

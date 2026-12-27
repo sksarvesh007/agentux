@@ -13,7 +13,7 @@ class CLI(unittest.TestCase):
             [
                 sys.executable,
                 "-c",
-                "from agentux_raven.cli import main; raise SystemExit(main())",
+                "from agentux_kit.cli import main; raise SystemExit(main())",
                 *args,
             ],
             capture_output=True,

@@ -1,6 +1,6 @@
 import unittest
 
-from agentux_raven import normalize
+from agentux_kit import normalize
 
 
 class Formats(unittest.TestCase):

@@ -5,7 +5,7 @@ from pathlib import Path
 
 import httpx
 
-from agentux_raven import paired
+from agentux_kit import paired
 
 BASE = "https://raw.githubusercontent.com/SWE-bench/experiments/40f164d5b8f1d249bf95a6df8b74b577fd8e519d/evaluation/verified/"
 FOLDERS = [

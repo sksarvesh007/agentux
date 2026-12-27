@@ -6,7 +6,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from agentux_raven import analyze
+from agentux_kit import analyze
 
 CASES = {
     "pallets/click": (

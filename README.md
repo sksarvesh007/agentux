@@ -1,4 +1,4 @@
-# AgentUX
+# AgentUX Kit
 
 [![Checks](https://github.com/sksarvesh007/agentux/actions/workflows/ci.yml/badge.svg)](https://github.com/sksarvesh007/agentux/actions/workflows/ci.yml)
 
@@ -8,21 +8,21 @@ Find where a coding agent struggled with an SDK, what evidence supports the diag
 
 ## Install
 
-Python 3.10 or newer. [Install from PyPI](https://pypi.org/project/agentux-raven/).
+Python 3.10 or newer. [Install from PyPI](https://pypi.org/project/agentux-kit/).
 
 ```sh
-python -m pip install agentux-raven
+python -m pip install agentux-kit
 cd your-project
-agentux-raven
+agentux-kit
 ```
 
-The distribution is agentux-raven. The separate PyPI distribution named agentux is unrelated.
+AgentUX Kit replaces the earlier model-specific package. Install agentux-kit separately and update imports to agentux_kit. Existing reports remain compatible. The separate PyPI distribution named agentux is unrelated.
 
 ## Check a session without a key
 
 ```sh
-agentux-raven audit
-agentux-raven audit session.jsonl --fail-on tool_error,repeated_call
+agentux-kit audit
+agentux-kit audit session.jsonl --fail-on tool_error,repeated_call
 ```
 
 Audit reads the newest matching session or an explicit file locally. It counts tool calls, links explicit numeric exits to call steps, and identifies adjacent identical calls within a user turn. It prints tool names and counts without arguments or message text. Missing exit codes remain unknown. Repeated calls can be intentional and tool output can be misleading. Use Raven-1 for contextual review.
@@ -30,25 +30,25 @@ Audit reads the newest matching session or an explicit file locally. It counts t
 ## Compare actual outcomes
 
 ```python
-from agentux_raven import paired
+from agentux_kit import paired
 
 old = {"task-1": {"resolved": True, "cost": 0.17, "api_calls": 3}}
 new = {"task-1": {"resolved": False, "cost": 0.12, "api_calls": 2}}
 print(paired(old, new)["lost"])
 ```
 
-Use matching task IDs and costs in the same currency. The offline command `agentux-raven paired old.json new.json --fail-on regression` exits 1 if even one previously solved task is lost. Mismatched task sets are rejected. [Explore 500 published outcome pairs](https://sksarvesh007.github.io/agentux/#paired). AgentUX uses recorded outcomes here. It does not infer task success from text.
+Use matching task IDs and costs in the same currency. The offline command `agentux-kit paired old.json new.json --fail-on regression` exits 1 if even one previously solved task is lost. Mismatched task sets are rejected. [Explore 500 published outcome pairs](https://sksarvesh007.github.io/agentux/#paired). AgentUX uses recorded outcomes here. It does not infer task success from text.
 
 ## No export needed
 
-Run **agentux-raven** from the directory where you started Codex or Claude Code. Pick a session (Enter chooses the newest), type **p** for the full preview, then **send** to evaluate. Enter at the preview cancels. The picker writes a standalone HTML report and JSON to a private temporary folder and opens the HTML in your browser. Reports contain excerpts. Move them if you need to keep them and delete them when finished. Use --no-open on remote machines.
+Run **agentux-kit** from the directory where you started Codex or Claude Code. Pick a session (Enter chooses the newest), type **p** for the full preview, then **send** to evaluate. Enter at the preview cancels. The picker writes a standalone HTML report and JSON to a private temporary folder and opens the HTML in your browser. Reports contain excerpts. Move them if you need to keep them and delete them when finished. Use --no-open on remote machines.
 
-Discovery reads local JSONL headers under ~/.codex/sessions and ~/.claude/projects, respecting CODEX_HOME and CLAUDE_CONFIG_DIR. It matches the recorded initial working directory exactly. Use agentux-raven sessions --project /path/to/project for local listing. Sessions without metadata in the first 32 lines, archives, subagent folders and database-only histories can be missed. Use explicit exports for OpenCode and other formats. Set OPENROUTER_API_KEY before sending.
+Discovery reads local JSONL headers under ~/.codex/sessions and ~/.claude/projects, respecting CODEX_HOME and CLAUDE_CONFIG_DIR. It matches the recorded initial working directory exactly. Use agentux-kit sessions --project /path/to/project for local listing. Sessions without metadata in the first 32 lines, archives, subagent folders and database-only histories can be missed. Use explicit exports for OpenCode and other formats. Set OPENROUTER_API_KEY before sending.
 
 ## Python
 
 ```python
-from agentux_raven import analyze, discover, matrix
+from agentux_kit import analyze, discover, matrix
 
 sessions = discover()
 if not sessions:
@@ -77,10 +77,10 @@ Reports include model IDs, usage, probabilities, flags and evidence linked to on
 From the repository root, preview the sample, evaluate it and inspect a report in the [local browser viewer](https://sksarvesh007.github.io/agentux/#report). The viewer reads report files in the tab. It never needs your API key.
 
 ```sh
-agentux-raven preview examples/oauth.json
-agentux-raven analyze examples/oauth.json --threshold 0.7 > run.json
-agentux-raven summary docs/oauth.report.json run.json
-agentux-raven compare docs/oauth.report.json run.json --fail-on friction,api
+agentux-kit preview examples/oauth.json
+agentux-kit analyze examples/oauth.json --threshold 0.7 > run.json
+agentux-kit summary docs/oauth.report.json run.json
+agentux-kit compare docs/oauth.report.json run.json --fail-on friction,api
 ```
 
 Preview, summary and compare work offline. Compare runs of the same task using identical questions and thresholds. Exit 1 means a selected risk was flagged (newly flagged for compare), 2 means command failure. A skipped follow-up is reported under not_retested. A newly observed flag may come from a newly asked question.
@@ -99,7 +99,7 @@ The recorded [data](docs/benchmark.json) covers 18 scripted trajectories on pinn
 python -m pip install -e . ruff mypy build twine playwright
 ruff check .
 ruff format --check .
-mypy --check-untyped-defs agentux_raven
+mypy --check-untyped-defs agentux_kit
 python -m unittest discover -v
 python -m build
 twine check dist/*

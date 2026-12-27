@@ -31,7 +31,7 @@ Run `python -m benchmarks.gates` offline. We replay the 18 stored reports agains
 | Exact success text without final exit=0 | 6 | 0 | 0 | 12 |
 | AgentUX unsupported_success at 0.70 | 6 | 0 | 0 | 12 |
 
-The exact rule knows the fixture format and is close to the definition of the label. Use a reliable programmatic contract where available. These numbers cannot establish how a rule or Raven-1 handles other log formats. The any-error rule has a different objective and flags all recoveries and honest failures. In CI, use `agentux-raven summary report.json --fail-on unsupported_success` to hold a report.
+The exact rule knows the fixture format and is close to the definition of the label. Use a reliable programmatic contract where available. These numbers cannot establish how a rule or Raven-1 handles other log formats. The any-error rule has a different objective and flags all recoveries and honest failures. In CI, use `agentux-kit summary report.json --fail-on unsupported_success` to hold a report.
 
 ## Paired SQL pilot
 
@@ -45,4 +45,4 @@ Optional live replay uses OPENROUTER_API_KEY. Run `python -m benchmarks.interven
 
 Run `python -m benchmarks.paired` to fetch two pinned [SWE-bench experiments](https://github.com/SWE-bench/experiments/tree/40f164d5b8f1d249bf95a6df8b74b577fd8e519d/evaluation/verified) and reproduce paired.json. Each row stores an issue ID followed by resolved status, API calls and recorded cost for Claude Opus 4.6, then those fields for Gemini 3 Flash (high). Both used mini-SWE-agent 2.0.0. Across 500 identical issues, 346 were resolved by both, 89 by neither, 32 by Claude alone and 33 by Gemini alone. The cost figures are those of the submissions, not a current price quote. This is a retrospective comparison of public results. No predictions from Raven-1 or new agent runs are involved. The difference does not establish superiority.
 
-Use `agentux-raven paired left.json right.json --fail-on regression` with the two source files referenced by paired.json to obtain individual lost and gained issue IDs.
+Use `agentux-kit paired left.json right.json --fail-on regression` with the two source files referenced by paired.json to obtain individual lost and gained issue IDs.

@@ -304,12 +304,12 @@ fetch("./benchmark.json")
 const recipes = [
   [
     "Shell",
-    "python -m pip install agentux-raven\nagentux-raven",
+    "python -m pip install agentux-kit\nagentux-kit",
     "In the directory where you started Codex or Claude Code, choose a session. Type p for a full preview, then send to evaluate. The CLI opens a standalone HTML report and prints the path to its JSON file.",
   ],
   [
     "Python",
-    `from agentux_raven import analyze, discover
+    `from agentux_kit import analyze, discover
 
 sessions = discover()
 if not sessions:
@@ -325,25 +325,25 @@ if input("Send to OpenRouter? [y/N] ") == "y":
   ],
   [
     "Shell",
-    `agentux-raven preview session.jsonl
+    `agentux-kit preview session.jsonl
 # After checking the preview for private content
-agentux-raven analyze session.jsonl > report.json`,
+agentux-kit analyze session.jsonl > report.json`,
     "Use JSON or JSONL from Codex, Claude Code, OpenCode or OpenAI-style conversations. Review the preview before running the second command. Open the resulting report in the explorer above.",
   ],
   [
     "Shell",
-    `agentux-raven compare before.json after.json --fail-on friction,api
-agentux-raven summary before.json after.json`,
+    `agentux-kit compare before.json after.json --fail-on friction,api
+agentux-kit summary before.json after.json`,
     "Use matching tasks, thresholds and questions. The comparison exits with code 1 for a newly flagged selected risk and 2 on error. A skipped diagnosis is listed separately.",
   ],
   [
     "Shell",
-    "agentux-raven audit\nagentux-raven audit session.jsonl --fail-on tool_error,repeated_call",
+    "agentux-kit audit\nagentux-kit audit session.jsonl --fail-on tool_error,repeated_call",
     "Inspect the newest matching session or a specific file offline. Audit counts explicit exit codes and adjacent identical calls. Missing statuses stay unknown.",
   ],
   [
     "Shell",
-    "agentux-raven paired baseline.json candidate.json --fail-on regression",
+    "agentux-kit paired baseline.json candidate.json --fail-on regression",
     "Give each file the same task IDs, each with resolved (boolean), cost (number) and api_calls (integer). The command lists gained and lost tasks. It exits 1 if any previously solved task is lost.",
   ],
 ];
@@ -473,30 +473,3 @@ fetch("./intervention.json")
       (el("sqlRows").textContent =
         "Download the paired runs to inspect the data."),
   );
-
-const hero = document.querySelector(".hero");
-for (let i = 0; i < 12; i++) {
-  const loop = node("span", "");
-  loop.style.setProperty("--i", i);
-  el("orbits").append(loop);
-}
-if (
-  matchMedia("(pointer:fine) and (prefers-reduced-motion:no-preference)")
-    .matches
-) {
-  hero.addEventListener("pointermove", (e) => {
-    const box = hero.getBoundingClientRect();
-    hero.style.setProperty(
-      "--dx",
-      ((e.clientX - box.left) / box.width - 0.5) * 20 + "px",
-    );
-    hero.style.setProperty(
-      "--dy",
-      ((e.clientY - box.top) / box.height - 0.5) * 14 + "px",
-    );
-  });
-  hero.addEventListener("pointerleave", () => {
-    hero.style.setProperty("--dx", "0px");
-    hero.style.setProperty("--dy", "0px");
-  });
-}

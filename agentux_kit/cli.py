@@ -12,7 +12,7 @@ from .local import interactive
 
 
 def main():
-    parser = argparse.ArgumentParser(prog="agentux-raven")
+    parser = argparse.ArgumentParser(prog="agentux-kit")
     parser.add_argument(
         "action",
         nargs="?",

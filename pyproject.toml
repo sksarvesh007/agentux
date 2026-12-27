@@ -3,9 +3,9 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "agentux-raven"
-version = "0.2.0"
-description = "Measure SDK friction from agent transcripts with Raven-1"
+name = "agentux-kit"
+version = "0.3.0"
+description = "Inspect coding sessions and compare task-level outcomes with AgentUX Kit"
 readme = "README.md"
 requires-python = ">=3.10"
 authors = [{name="Sarvesh Khodwe"}]
@@ -19,4 +19,4 @@ Repository = "https://github.com/sksarvesh007/agentux"
 select = ["E4","E7","E9","F","I","B","UP"]
 
 [project.scripts]
-agentux-raven = "agentux_raven.cli:main"
+agentux-kit = "agentux_kit.cli:main"

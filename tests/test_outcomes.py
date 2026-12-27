@@ -2,7 +2,7 @@ import json
 import unittest
 from pathlib import Path
 
-from agentux_raven import audit, paired
+from agentux_kit import audit, paired
 from benchmarks.paired import build
 
 
