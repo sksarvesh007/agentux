@@ -25,13 +25,15 @@ from pathlib import Path
 
 raw = Path("session.jsonl").read_text()
 messages = normalize(raw)  # local only
-print(messages)            # inspect for sensitive content before continuing
+print(messages)  # inspect for sensitive content before continuing
 ```
 
 Only use sessions you can share. Set OPENROUTER_API_KEY in your environment. Analysis sends the normalized transcript and questions to OpenRouter and the model provider. Secret masking is best effort. Code, private data, tool arguments and quotes may survive. Review reports before sharing them too.
 
 ```python
-report = analyze(messages, questions={"stale_example": "Did an outdated example mislead the agent?"})
+report = analyze(
+    messages, questions={"stale_example": "Did an outdated example mislead the agent?"}
+)
 print(report["findings"]["friction"])
 print(report["flags"])
 print(matrix([("Codex", "OAuth", report)]))
