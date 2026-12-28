@@ -103,7 +103,7 @@
           ><strong>Claude Code</strong>
         </div>
         <div>
-          <span class="eyebrow">File imports</span><strong>OpenCode</strong
+          <span class="eyebrow">CLI imports</span><strong>OpenCode</strong
           ><strong>OpenAI JSON</strong>
         </div>
       </div>
@@ -231,9 +231,7 @@
         <div class="console">
           <div class="bar">
             <p id="meta" aria-live="polite">Loading recorded example…</p>
-            <button id="reset">Example</button
-            ><button id="open">Open report</button
-            ><input hidden id="file" type="file" accept=".json" />
+            <button id="reset">OAuth example</button>
           </div>
           <div class="viewer">
             <div id="list" aria-label="Model signals"></div>
@@ -244,9 +242,8 @@
           </div>
         </div>
         <p class="note">
-          Open a saved AgentUX report to inspect it in this tab. Your file stays
-          on your device. Saved reports include excerpts, while the examples
-          here also include the full scripted trace.
+          To review your own session, run <code>agentux-kit</code> in your
+          project. It finds local sessions and opens your report in the browser.
         </p>
       </section>
       <section class="band">
@@ -393,7 +390,6 @@
           <div id="recipes" role="group" aria-label="Code examples">
             <button aria-pressed="true">Current project</button
             ><button aria-pressed="false">Python API</button
-            ><button aria-pressed="false">Exported file</button
             ><button aria-pressed="false">CI comparison</button
             ><button aria-pressed="false">Offline audit</button
             ><button aria-pressed="false">Paired outcomes</button>

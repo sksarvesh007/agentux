@@ -74,7 +74,7 @@ Reports include model IDs, usage, probabilities, flags and evidence linked to on
 
 ## CLI
 
-From the repository root, preview the sample, evaluate it and inspect a report in the [local browser viewer](https://sksarvesh007.github.io/agentux/#report). The viewer reads report files in the tab. It never needs your API key.
+From the repository root, preview the sample, evaluate it and compare the results. You can also [explore the recorded example](https://sksarvesh007.github.io/agentux/#report).
 
 ```sh
 agentux-kit preview examples/oauth.json
@@ -108,4 +108,4 @@ python -m http.server 8721 --bind 127.0.0.1 -d docs
 python tests/browser.py http://127.0.0.1:8721/
 ```
 
-CI runs with no model credentials. The browser tests exercise benchmark filters, responsive widths, report switching and invalid file handling.
+CI runs with no model credentials. The browser tests exercise benchmark filters, responsive widths, report switching and the offline audit example.

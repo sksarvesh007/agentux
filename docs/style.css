@@ -118,7 +118,6 @@ nav {
   gap: 8px;
 }
 .primary,
-#open,
 #filters [aria-pressed="true"],
 #recipes [aria-pressed="true"] {
   color: #fff;
@@ -131,8 +130,7 @@ nav {
   display: inline-flex;
   align-items: center;
 }
-.primary:hover,
-#open:hover {
+.primary:hover {
   background: #2a3f90;
   border-color: #2a3f90;
   color: white;

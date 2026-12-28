@@ -136,31 +136,22 @@ function show(report, name, messages) {
   }
   list.firstChild.click();
 }
-async function load(file) {
+async function load() {
   const current = ++requestId;
   try {
-    if (file?.size > 5000000) throw Error();
-    const [report, messages] = file
-      ? [JSON.parse(await file.text()), null]
-      : await Promise.all(
-          ["oauth.report.json", "oauth.json"].map(async (path) =>
-            (await fetch(path)).json(),
-          ),
-        );
+    const [report, messages] = await Promise.all(
+      ["oauth.report.json", "oauth.json"].map(async (path) =>
+        (await fetch(path)).json(),
+      ),
+    );
     if (current !== requestId) return;
-    show(report, file?.name || "oauth.json", messages);
+    show(report, "OAuth quickstart", messages);
   } catch {
     if (current !== requestId) return;
     for (const id of ["list", "detail", "trace"]) el(id).replaceChildren();
-    el("meta").textContent =
-      "Unable to read report. Use AgentUX JSON under 5 MB.";
+    el("meta").textContent = "Unable to load the example. Try again.";
   }
 }
-el("open").onclick = () => el("file").click();
-el("file").onchange = (e) => {
-  if (e.target.files.length) load(e.target.files[0]);
-  e.target.value = "";
-};
 el("reset").onclick = () => load();
 load();
 
@@ -305,7 +296,7 @@ const recipes = [
   [
     "Shell",
     "python -m pip install agentux-kit\nagentux-kit",
-    "In the directory where you started Codex or Claude Code, choose a session. Type p for a full preview, then send to evaluate. The CLI opens a standalone HTML report and prints the path to its JSON file.",
+    "In the directory where you started Codex or Claude Code, choose a session. Type p for a full preview, then send to evaluate. The CLI opens a standalone HTML report in your browser.",
   ],
   [
     "Python",
@@ -325,21 +316,14 @@ if input("Send to OpenRouter? [y/N] ") == "y":
   ],
   [
     "Shell",
-    `agentux-kit preview session.jsonl
-# After checking the preview for private content
-agentux-kit analyze session.jsonl > report.json`,
-    "Use JSON or JSONL from Codex, Claude Code, OpenCode or OpenAI-style conversations. Review the preview before running the second command. Open the resulting report in the explorer above.",
-  ],
-  [
-    "Shell",
     `agentux-kit compare before.json after.json --fail-on friction,api
 agentux-kit summary before.json after.json`,
     "Use matching tasks, thresholds and questions. The comparison exits with code 1 for a newly flagged selected risk and 2 on error. A skipped diagnosis is listed separately.",
   ],
   [
     "Shell",
-    "agentux-kit audit\nagentux-kit audit session.jsonl --fail-on tool_error,repeated_call",
-    "Inspect the newest matching session or a specific file offline. Audit counts explicit exit codes and adjacent identical calls. Missing statuses stay unknown.",
+    "agentux-kit audit\nagentux-kit audit --fail-on tool_error,repeated_call",
+    "Inspect the newest matching session offline. Audit counts explicit exit codes and adjacent identical calls. Missing statuses stay unknown.",
   ],
   [
     "Shell",
