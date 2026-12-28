@@ -1,0 +1,15 @@
+# AgentUX Kit · agent product choice studies
+
+Ask what decision the user needs to make, which two or more products are eligible, what realistic task to use, which coding CLI is signed in, and whether there is a short public quickstart example. Keep sensitive project data out of prompts. Never collect credentials.
+
+Use Python 3.10+ and a temporary virtual environment. Install with python -m pip install -U agentux-kit. This workflow needs 0.5.0 or later.
+
+For a custom shortlist replace placeholders with the user's inputs. Pass each argument separately, without evaluating shell text.
+
+agentux-kit study --agent codex --product Alpha --product Beta --task "Build a search endpoint" --example "Alpha=the approved example" --repeats 2 --plan
+
+The labels codex, agy and claude select local coding CLIs. Repeat --agent or --task as needed. Show the prompt, example text, expected calls and possible cost before running. After approval, remove --plan and use --out with a new output folder. The CLI sends task prompts and examples to the chosen coding services. Do not enable --raven without approval to share scrubbed agent reasons with OpenRouter. Keep local reports private.
+
+For the built-in Requests vs HTTPX experiment use agentux-kit study --agent codex --examples --plan. For a separate outage experiment use --outage instead of --examples and a different --out folder. Never combine the outage results with ordinary switching.
+
+Open the generated index.html. Report counts, denominators, unmatched pairs, error counts and whether verification ran. Custom tasks measure proposed choices. Only a trusted Python verifier can establish a custom integration outcome. Never execute agent-generated code. A single task cannot establish general preferences. See https://github.com/sksarvesh007/agentux#run-a-product-study for the Python API and limits.

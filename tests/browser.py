@@ -13,8 +13,32 @@ with sync_playwright() as p:
     expect(page.locator(".hero img")).to_have_count(1)
     expect(page.locator(".hero img")).to_have_attribute("src", "corvus.jpg")
     expect(page.locator(".install")).to_have_attribute(
-        "data-copy", "python -m pip install 'agentux-kit[check]>=0.4.0'"
+        "data-copy", "python -m pip install -U agentux-kit"
     )
+    expect(page.locator("#sc-bars")).to_contain_text("9/12 · 75%")
+    expect(page.locator("#sc-lift")).to_contain_text("+75 pp")
+    page.locator("#sc-arm").select_option("HTTPX")
+    expect(page.locator("#sc-bars")).to_contain_text("12/12 · 100%")
+    page.locator("#sc-agent").select_option("agy")
+    expect(page.locator("#sc-bars")).to_contain_text("6/6 · 100%")
+    page.locator("#sc-task").select_option("tags")
+    expect(page.locator("#sc-run option")).to_have_count(1)
+    page.locator("#sc-arm").select_option("__blocked")
+    expect(page.locator("#sc-run")).to_be_disabled()
+    page.locator("#sc-agent").select_option("codex")
+    expect(page.locator("#sc-details .sc-attempt")).to_have_count(2)
+    expect(page.locator("#sc-details")).to_contain_text("Simulated outage")
+    page.locator("#sc-task").select_option("")
+    expect(page.locator("#sc-counts")).to_contain_text("6/6")
+    with page.expect_download() as trial_file:
+        page.locator("#exportStudy").click()
+    import csv
+
+    with trial_file.value.path().open(newline="") as f:
+        assert len(list(csv.reader(f))) == 49
+    page.locator("#sc-arm").select_option("neutral")
+    page.locator("#sc-agent").select_option("")
+    page.locator("#sc-run").select_option(index=9)
     page.locator("#replayBug").click()
     expect(page.locator("#editedResult")).to_have_text("Missed the bug")
     page.locator('[data-edit="control"]').click()

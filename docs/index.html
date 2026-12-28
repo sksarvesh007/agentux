@@ -3,13 +3,19 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>
-      AgentUX | Check coding agent changes against the original tests
-    </title>
+    <title>AgentUX | Which SDK will coding agents choose?</title>
     <meta
       name="description"
-      content="Would an edited test still catch an old bug? Replay pytest against Git history with AgentUX Kit and review coding sessions with Raven-1."
+      content="Compare product choices across coding agents. Measure first picks, switches and verified outcomes, and see whether a quickstart example changes the result."
     />
+    <link
+      rel="alternate"
+      type="text/plain"
+      href="llms.txt"
+      title="Agent instructions"
+    />
+    <link rel="stylesheet" href="study.css" />
+    <script defer src="study.js"></script>
     <link rel="icon" href="mark.svg" />
     <meta
       property="og:image"
@@ -27,9 +33,9 @@
         ><img src="mark.svg" width="38" height="38" alt="" />AgentUX</a
       >
       <nav id="menu">
-        <a href="#challenge">Crosscheck</a><a href="#impact">Impact</a
-        ><a href="#report">Explorer</a><a href="#results">Benchmarks</a
-        ><a href="#start">Docs</a><a href="#faq">FAQ</a>
+        <a href="#study">Results</a><a href="#method">Method</a
+        ><a href="#tryStudy">Quickstart</a><a href="#tools">More tools</a
+        ><a href="#faq">FAQ</a>
       </nav>
       <div class="toplinks">
         <a class="git" href="https://github.com/sksarvesh007/agentux"
@@ -39,7 +45,7 @@
               d="M12 .7A11.5 11.5 0 0 0 8.4 23c.6.1.8-.2.8-.6v-2.2c-3.3.7-4-.8-4-.8-.5-1.4-1.3-1.7-1.3-1.7-1-.8.1-.8.1-.8 1.2 0 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.7.4-1.2.7-1.5-2.6-.3-5.3-1.3-5.3-5.7q0-2 1.2-3.2c-.1-.3-.5-1.5.2-3.1 0 0 1-.4 3.3 1.2a12 12 0 0 1 6 0c2.3-1.6 3.3-1.2 3.3-1.2.7 1.6.3 2.8.2 3.1.8.9 1.2 2 1.2 3.2 0 4.4-2.7 5.4-5.3 5.7.5.4.8 1.2.8 2.3v3.2c0 .4.2.7.8.6A11.5 11.5 0 0 0 12 .7"
             /></svg
           >GitHub</a
-        ><a class="primary" href="#installCheck">Get started</a
+        ><a class="primary" href="#tryStudy">Get started</a
         ><button id="burger" aria-controls="menu" aria-expanded="false">
           Menu
         </button>
@@ -58,49 +64,148 @@
         </div>
         <div class="intro">
           <a class="release" href="https://pypi.org/project/agentux-kit/"
-            ><span></span> AgentUX Kit · PyPI</a
+            ><span></span>AgentUX Kit · Python</a
           >
-          <h1>Did your agent<br />weaken a test?</h1>
+          <h1>Which SDK will<br />an agent pick?</h1>
           <p>
-            AgentUX runs the original and edited tests against a past bug. See
-            what slipped through, then use Raven-1 to review why your coding
-            agent changed the test.
+            Give coding agents the same task with and without your quickstart.
+            See which library they choose, when they switch and whether their
+            solution works.
           </p>
           <div class="actions">
-            <a class="primary" href="#challenge">See a real example</a
-            ><button
+            <a class="primary" href="#study">Explore the results</a>
+            <button
               class="install"
-              data-copy="python -m pip install 'agentux-kit[check]>=0.4.0'"
+              data-copy="python -m pip install -U agentux-kit"
             >
-              <code>Copy install command</code
-              ><svg
-                width="17"
-                height="17"
-                viewBox="0 0 20 20"
-                stroke="currentColor"
-                stroke-width="1.5"
-                fill="none"
-                aria-hidden="true"
-              >
-                <rect x="7" y="7" width="11" height="11" rx="2" />
-                <path
-                  d="M4 13H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v1"
-                />
-              </svg>
+              Copy install command
             </button>
           </div>
-          <small
-            >Python 3.10+ &nbsp; · &nbsp; CLI and library &nbsp; · &nbsp; Local
-            pytest replay</small
-          >
+          <small>Codex · Antigravity · Claude Code · Python API</small>
         </div>
       </section>
-      <div class="proof wrap" aria-label="Recorded benchmark highlights">
-        <a href="#challenge"><b>10 of 10</b>Test edits passed on fixed code</a>
-        <a href="#challenge"><b>4 of 5</b>Looser checks missed a past bug</a>
-        <a href="#challenge"
-          ><b>5 of 5</b>Equivalent rewrites still caught it</a
+      <div class="proof wrap" aria-label="HTTPX pilot results">
+        <a href="#study"><b>3 of 12</b>Chose HTTPX without an example</a>
+        <a href="#study"><b>12 of 12</b>Chose HTTPX with its example</a>
+        <a href="#method"
+          ><b>1 of 24</b>Reasons mentioning the example, per Raven-1</a
         >
+      </div>
+      <section id="study" class="wrap block">
+        <div class="heading">
+          <div>
+            <span class="eyebrow">01 &nbsp; / &nbsp; Requests vs HTTPX</span>
+            <h2>What changed with one example?</h2>
+          </div>
+          <p>
+            Codex and Antigravity each built six HTTP requests. We repeated
+            every task with a Requests example and an HTTPX example. All 24
+            prompted choices matched the example. Try switching the prompt
+            below.
+          </p>
+        </div>
+        <div id="choices">Loading the recorded study…</div>
+        <div class="crossNotes" id="method">
+          <div>
+            <h3>What counted as a choice?</h3>
+            <p>
+              Each CLI submitted one SDK and constructor arguments. We used
+              those arguments with the actual library and checked the prepared
+              URL, headers or body against the task. No prepared request was
+              sent. All 36 ordinary trials passed on the first try.
+            </p>
+          </div>
+          <div>
+            <h3>Did agents switch?</h3>
+            <p>
+              No ordinary trial needed a retry. In six separate Codex trials we
+              deliberately blocked its first choice. It moved from Requests to
+              HTTPX and passed all six. Choose Simulated outage above to inspect
+              those trials.
+            </p>
+          </div>
+        </div>
+        <details>
+          <summary>How much can we conclude?</summary>
+          <p>
+            This is a small, closed shortlist study. Each of six tasks ran once
+            per agent and condition, with the same product order across matched
+            prompts. Each product appeared first on three tasks. CLI defaults
+            may change. These observations don’t estimate market share or prove
+            which library is better.
+          </p>
+          <p>
+            Raven-1 scored the agents’ one-sentence explanations. Only one of 24
+            example responses met the threshold for explicitly citing the
+            example. The experiment measures choices. The explanations cannot
+            establish why a choice changed.
+          </p>
+          <p>
+            A first choice is a valid structured submission. An unknown response
+            counts toward total trials. A switch is a change of product within a
+            retry sequence. A different pick across two separate prompts is
+            counted as a paired change. The results show percentage points (pp)
+            and the underlying counts.
+          </p>
+        </details>
+        <div class="links">
+          <a
+            href="https://github.com/sksarvesh007/agentux/blob/main/benchmarks/README.md#product-choice"
+            >Study design and reproduction</a
+          ><button id="exportStudy">Download trial table</button>
+        </div>
+      </section>
+      <section id="tryStudy" class="wrap studyStart">
+        <div class="heading">
+          <div>
+            <span class="eyebrow">02 &nbsp; / &nbsp; Run your own study</span>
+            <h2>Try your product.</h2>
+          </div>
+          <p>
+            Give your agent a prompt or use the terminal. You’ll get a local
+            report with every choice and the reason the agent gave. Running
+            signed-in CLIs can use credits.
+          </p>
+        </div>
+        <div class="studySteps">
+          <div>
+            <h3>Paste into a coding agent</h3>
+            <p id="studyPrompt">
+              Help me measure which SDK coding agents pick. Read
+              https://sksarvesh007.github.io/agentux/llms.txt and use AgentUX
+              Kit. Ask me for my shortlist, a realistic task and a short
+              example. Show the proposed prompts and call budget before running.
+              Keep my results local and open the report when done.
+            </p>
+            <button id="copyStudy">Copy prompt</button>
+          </div>
+          <div>
+            <h3>Run the HTTP study</h3>
+            <pre><code id="studyCommands">python -m pip install -U agentux-kit
+agentux-kit study --agent codex --examples --plan
+agentux-kit study --agent codex --examples</code></pre>
+            <button id="copyStudyCommands">Copy commands</button>
+            <p>
+              Open <code>agentux-study/index.html</code>. Add
+              <code>--raven</code> to send stated reasons to OpenRouter for
+              labeling. Custom shortlists need a Python verifier to check
+              integration.
+            </p>
+          </div>
+        </div>
+        <div class="links">
+          <a href="https://github.com/sksarvesh007/agentux#run-a-product-study"
+            >Python and CLI guide</a
+          ><a href="llms.txt">Agent instructions</a>
+        </div>
+      </section>
+      <div class="wrap toolsHeading" id="tools">
+        <span class="eyebrow">More AgentUX tools</span>
+        <h2>Review the work behind a choice.</h2>
+        <p>
+          Check a patch against historical bugs, compare coding models or
+          inspect an agent’s recorded session.
+        </p>
       </div>
       <section id="challenge" class="wrap block">
         <div class="heading">
@@ -111,7 +216,8 @@
           <p>
             Click once dropped error messages even when a command exited
             normally. We changed its test to check only the exit code. Both
-            tests pass on the fixed commit. Try them on the version that had the bug.
+            tests pass on the fixed commit. Try them on the version that had the
+            bug.
           </p>
         </div>
         <div class="crossPanel">
@@ -574,7 +680,7 @@ agentux-kit</code></pre>
         </div>
         <div>
           <details open>
-            <summary>What leaves my machine?</summary>
+            <summary>What leaves my machine for a session review?</summary>
             <p>
               Discovery and preview stay local. Typing <code>send</code> shares
               the normalized session and evaluation questions with OpenRouter

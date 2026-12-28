@@ -35,3 +35,8 @@
 | Explicit uncertainty and two repetitions | Treat collection errors or unstable failures as proof | A changed import can fail before an assertion runs. Keep successful pairings visible. |
 | Local replay alongside Raven-1 | Ask the model to infer unobserved outcomes | Replay establishes behavior. Session review can suggest reasons for the edit. |
 | Interactive recorded comparisons | Another raw file import or live execution of visitor code | Readers can switch between controls and altered tests without credentials or uploads. |
+| A named shortlist with a neutral prompt | Infer adoption from library mentions or let the agent pick anything | A fixed menu lets us compare the same options across examples. It limits what we can claim about discovery. |
+| Lead with counts, matched changes and a working request | Rank SDKs by a single score | Readers can separate preference from correctness and inspect the denominator. |
+| A separate outage experiment | Pool deliberate failures with regular runs | A forced switch answers a different question from an ordinary retry. |
+| Raven-1 labels stated reasons | Have the model infer intent or decide success | Readers can inspect the original sentence and compare it with observed behavior. |
+| Keep the raven and put filters next to the evidence | Replace the hero or require a file upload | Visitors can explore a real pilot immediately. The same dashboard works offline for private studies. |

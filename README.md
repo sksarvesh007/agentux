@@ -2,9 +2,59 @@
 
 [![Checks](https://github.com/sksarvesh007/agentux/actions/workflows/ci.yml/badge.svg)](https://github.com/sksarvesh007/agentux/actions/workflows/ci.yml)
 
-Check a coding agent’s patch against the tests it started with. Review its session with Raven-1 to see where it struggled and what it claimed.
+Which SDK does a coding agent pick? Would a short example change its mind? AgentUX runs the same task with and without your example, records each choice, and checks whether the proposed integration works when you supply a verifier.
 
-[Explore a recorded run](https://sksarvesh007.github.io/agentux/#report) · [Benchmark](https://sksarvesh007.github.io/agentux/#results) · [Reproduce the results](benchmarks/) · [Decisions](DECISIONS.md)
+[Explore 42 trials](https://sksarvesh007.github.io/agentux/#study) · [Reproduce the results](benchmarks/#product-choice) · [Design decisions](DECISIONS.md)
+
+Codex and Antigravity chose HTTPX **3 times in 12** without an example and **12 times in 12** with an HTTPX example. All 36 ordinary submissions built the expected HTTP request on the first attempt, including the Requests example group. This small study measures choices between two named options. It can't establish wider adoption or tell you which SDK is better.
+
+## Run a product study
+
+Install Python 3.10+ and sign in to your coding CLI. Preview the maximum number of calls before spending credits.
+
+```sh
+python -m pip install -U agentux-kit
+agentux-kit study --agent codex --examples --plan
+agentux-kit study --agent codex --examples --out first-study
+```
+
+Open `first-study/index.html` locally. Filter by agent, task or example, inspect individual answers, and export attempts to CSV. The report and `results.json` update after each trial. Use a fresh directory for each run.
+
+Try your own shortlist and a snippet from your docs.
+
+```sh
+agentux-kit study --agent codex --product Click --product Typer \
+  --task 'Propose a Python command with a verbose switch.' \
+  --example 'Typer=typer.run(main)' --repeats 3 --out cli-study
+```
+
+Custom CLI studies measure first choices only. For verification and retries, pass a Python callback. This example checks a real encoder against a small contract.
+
+```python
+import json
+from agentux_kit import Task, cli_agent, metrics, study
+
+def verify(task, product, args):
+    if set(args) != {"sort_keys"} or type(args["sort_keys"]) is not bool:
+        return False, "Supply a boolean sort_keys argument."
+    encode = json.dumps if product == "json.dumps" else json.JSONEncoder(**args).encode
+    options = args if product == "json.dumps" else {}
+    result = encode({"z": 1, "a": 2}, **options)
+    return result == '{"a": 2, "z": 1}', "Checked alphabetical key order."
+
+runs = study(
+    [Task("sort", "Encode a dictionary with sorted keys. Supply only sort_keys.")],
+    ["json.dumps", "json.JSONEncoder"],
+    {"codex": cli_agent("codex")},
+    verify,
+    repeats=2,
+)
+print(metrics(runs))
+```
+
+Repeat `--agent` to include `agy` or `claude`. Each attempt starts a fresh CLI process with a 90-second timeout. A failed check allows one retry by default. Timeouts and invalid answers remain visible. AgentUX never runs generated source code. Validate arguments in your callback before using them.
+
+Your CLI provider receives the prompt and examples. Add `--raven` with `OPENROUTER_API_KEY` set to send stated reasons to Raven-1 for labeling. Provider fees may apply. Keep sensitive data out of prompts and inspect local reports before sharing.
 
 ## Did the fix work, or did the test change?
 

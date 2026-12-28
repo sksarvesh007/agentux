@@ -1,5 +1,33 @@
 # Reproduce the benchmark
 
+## Product choice
+
+[Explore the pilot](https://sksarvesh007.github.io/agentux/#study) or inspect the [recorded attempts](../docs/study.json) and [tasks, snippets and request checks](../agentux_kit/http_study.py).
+
+Run from an installed copy with signed-in CLIs. Omit `--raven` to skip OpenRouter labeling. Add `--plan` for call limits. We did not measure dollar cost.
+
+```sh
+agentux-kit study --agent codex --examples --raven --out codex
+agentux-kit study --agent agy --examples --raven --out agy
+agentux-kit study --agent codex --outage --raven --out outage
+```
+
+We used Codex 0.179.0 and Antigravity 1.6.4 with their default models, Requests 2.34.2 and HTTPX 0.29.0. The CLIs did not report exact model IDs. Claude timed out during a readiness check and has no observations. Seed 17 shuffles execution order. Each of six tasks rotates the two options and keeps their order fixed across examples. Model responses can vary between runs.
+
+| Prompt addition | Requests first | HTTPX first | Correct request on first try |
+| --- | ---: | ---: | ---: |
+| None | 9/12 | 3/12 | 12/12 |
+| Requests snippet | 12/12 | 0/12 | 12/12 |
+| HTTPX snippet | 0/12 | 12/12 | 12/12 |
+
+- First share divides first picks by all trials in that group, including unresolved trials. Paired changes use only valid choices on both sides for the same task, agent, repetition and option order. HTTPX gained 9 and lost 0 of 12 pairs (+75 percentage points). Requests gained 3 and lost 0 (+25 points).
+- We passed allowed arguments into the chosen library and checked the prepared request locally. No network request went to the example endpoint. A pass says nothing about authentication, deployment or production reliability.
+- No ordinary trial needed a retry. In six separate Codex trials we deliberately rejected the first choice. All six switched from Requests to HTTPX and passed on retry. Artificial rejections count separately from SDK failures. We cannot estimate natural fallback behavior from this pilot.
+- Across 42 trials and 48 attempts we labeled 44 distinct stated reasons with Raven-1, reusing identical answers. Only 1 of 24 example-group reasons explicitly mentioned the example at the 0.70 threshold. Labels can overlap and describe the explanation the agent gave. They cannot establish motivation.
+- One observation per agent, task and condition gives descriptive counts for this shortlist. Tasks share a domain and agents repeat across tasks. Avoid generalizing these differences to other products, models or market share.
+
+## Source integrations
+
 Run in a fresh Python 3.12 environment from the project root. Source checkouts must be clean. The runner verifies commit IDs before importing code. Only run sources you trust.
 
 ```sh

@@ -1242,3 +1242,68 @@ button:disabled {
     font-size: 12px;
   }
 }
+#study {
+  padding: 60px 0;
+}
+#study .heading,
+#tryStudy .heading {
+  align-items: center;
+}
+#study .heading h2 {
+  max-width: 580px;
+}
+#method h3 {
+  margin-top: 0;
+}
+#tryStudy {
+  padding-bottom: 70px;
+}
+.studySteps {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+.studySteps > div {
+  min-width: 0;
+  padding: clamp(20px, 3vw, 38px);
+  background: #f2f5fb;
+  border-radius: 20px;
+}
+.studySteps h3 {
+  margin: 0 0 20px;
+  font-size: 24px;
+  letter-spacing: -0.045em;
+}
+.studySteps button {
+  margin: 16px 0;
+}
+.studySteps pre {
+  margin: 0;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.studySteps > div + div {
+  background: #162246;
+  color: white;
+}
+.studySteps > div + div button {
+  color: var(--text);
+}
+.studySteps > div + div p {
+  color: #dee7ff;
+  font-size: 14px;
+}
+.toolsHeading {
+  border-top: 1px solid var(--line);
+  padding: 54px 0 40px;
+}
+.toolsHeading p {
+  margin-top: 18px;
+  font-size: 18px;
+}
+@media (max-width: 800px) {
+  .studySteps {
+    grid-template-columns: 1fr;
+  }
+}

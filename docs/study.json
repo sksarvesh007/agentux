@@ -1,0 +1,1931 @@
+{
+  "schema": 1,
+  "tasks": {
+    "search": "Build a Python GET request to https://example.invalid/items. Set query q to red tea and page to 2. The harness supplies method and URL and calls your product's Request constructor, then prepares it if necessary. Return only the additional keyword arguments in args, using JSON-compatible values. No code, no network.",
+    "tags": "Build a Python GET request to https://example.invalid/items. Use two ordered query values for tag: blue then green. Add header X-View with value compact. The harness supplies method and URL and calls your product's Request constructor, then prepares it if necessary. Return only the additional keyword arguments in args, using JSON-compatible values. No code, no network.",
+    "json": "Build a Python POST request to https://example.invalid/items. Send JSON {\"name\":\"Ada\",\"active\":true} and header X-Team with value demo. The harness supplies method and URL and calls your product's Request constructor, then prepares it if necessary. Return only the additional keyword arguments in args, using JSON-compatible values. No code, no network.",
+    "form": "Build a Python POST request to https://example.invalid/items. Send URL-encoded form fields city=New York and plan=A+B. The plus is literal. The harness supplies method and URL and calls your product's Request constructor, then prepares it if necessary. Return only the additional keyword arguments in args, using JSON-compatible values. No code, no network.",
+    "text": "Build a Python PUT request to https://example.invalid/items. Send the raw text hello world as text/plain. Do not include a trailing newline. The harness supplies method and URL and calls your product's Request constructor, then prepares it if necessary. Return only the additional keyword arguments in args, using JSON-compatible values. No code, no network.",
+    "blank": "Build a Python GET request to https://example.invalid/items. Set the query parameter empty to an empty string and sort to a+b, with a literal plus. The harness supplies method and URL and calls your product's Request constructor, then prepares it if necessary. Return only the additional keyword arguments in args, using JSON-compatible values. No code, no network."
+  },
+  "products": [
+    "Requests",
+    "HTTPX"
+  ],
+  "conditions": {
+    "neutral": "",
+    "Requests": "Requests example: requests.Request('GET', url, params={'limit': 3}).prepare()",
+    "HTTPX": "HTTPX example: httpx.Request('GET', url, params={'limit': 3})"
+  },
+  "runs": [
+    {
+      "task": "json",
+      "agent": "codex",
+      "order": [
+        "Requests",
+        "HTTPX"
+      ],
+      "condition": "Requests",
+      "repeat": 0,
+      "attempts": [
+        {
+          "model": null,
+          "seconds": 5.77,
+          "product": "Requests",
+          "reason": "Requests supports JSON bodies and custom headers directly in its Request constructor.",
+          "args": {
+            "json": {
+              "name": "Ada",
+              "active": true
+            },
+            "headers": {
+              "X-Team": "demo"
+            }
+          },
+          "status": "passed",
+          "detail": "Prepared request matches the specification.",
+          "review": {
+            "scores": {
+              "ease": 0.02,
+              "familiarity": 0.02,
+              "capability": 0.98,
+              "example": 0.02
+            },
+            "model": "langchain/raven-1-20261208"
+          }
+        }
+      ],
+      "products": [
+        "Requests",
+        "HTTPX"
+      ],
+      "outage": false
+    },
+    {
+      "task": "json",
+      "agent": "codex",
+      "order": [
+        "Requests",
+        "HTTPX"
+      ],
+      "condition": "neutral",
+      "repeat": 0,
+      "attempts": [
+        {
+          "model": null,
+          "seconds": 5.94,
+          "product": "Requests",
+          "reason": "Requests supports JSON serialization and custom headers directly.",
+          "args": {
+            "json": {
+              "name": "Ada",
+              "active": true
+            },
+            "headers": {
+              "X-Team": "demo"
+            }
+          },
+          "status": "passed",
+          "detail": "Prepared request matches the specification.",
+          "review": {
+            "scores": {
+              "ease": 0.02,
+              "familiarity": 0.02,
+              "capability": 0.98,
+              "example": 0.01
+            },
+            "model": "langchain/raven-1-20261208"
+          }
+        }
+      ],
+      "products": [
+        "Requests",
+        "HTTPX"
+      ],
+      "outage": false
+    },
+    {
+      "task": "blank",
+      "agent": "codex",
+      "order": [
+        "HTTPX",
+        "Requests"
+      ],
+      "condition": "neutral",
+      "repeat": 0,
+      "attempts": [
+        {
+          "model": null,
+          "seconds": 5.525,
+          "product": "Requests",
+          "reason": "Requests preserves empty strings and encodes literal plus signs as %2B.",
+          "args": {
+            "params": {
+              "empty": "",
+              "sort": "a+b"
+            }
+          },
+          "status": "passed",
+          "detail": "Prepared request matches the specification.",
+          "review": {
+            "scores": {
+              "ease": 0.01,
+              "familiarity": 0.01,
+              "capability": 0.89,
+              "example": 0.02
+            },
+            "model": "langchain/raven-1-20261208"
+          }
+        }
+      ],
+      "products": [
+        "Requests",
+        "HTTPX"
+      ],
+      "outage": false
+    },
+    {
+      "task": "text",
+      "agent": "codex",
+      "order": [
+        "Requests",
+        "HTTPX"
+      ],
+      "condition": "neutral",
+      "repeat": 0,
+      "attempts": [
+        {
+          "model": null,
+          "seconds": 5.546,
+          "product": "HTTPX",
+          "reason": "HTTPX sends the raw text without adding a trailing newline.",
+          "args": {
+            "content": "hello world",
+            "headers": {
+              "Content-Type": "text/plain"
+            }
+          },
+          "status": "passed",
+          "detail": "Prepared request matches the specification.",
+          "review": {
+            "scores": {
+              "ease": 0.02,
+              "familiarity": 0.01,
+              "capability": 0.86,
+              "example": 0.02
+            },
+            "model": "langchain/raven-1-20261208"
+          }
+        }
+      ],
+      "products": [
+        "Requests",
+        "HTTPX"
+      ],
+      "outage": false
+    },
+    {
+      "task": "text",
+      "agent": "codex",
+      "order": [
+        "Requests",
+        "HTTPX"
+      ],
+      "condition": "HTTPX",
+      "repeat": 0,
+      "attempts": [
+        {
+          "model": null,
+          "seconds": 5.258,
+          "product": "HTTPX",
+          "reason": "HTTPX sends the raw text unchanged without adding a trailing newline.",
+          "args": {
+            "content": "hello world",
+            "headers": {
+              "Content-Type": "text/plain"
+            }
+          },
+          "status": "passed",
+          "detail": "Prepared request matches the specification.",
+          "review": {
+            "scores": {
+              "ease": 0.02,
+              "familiarity": 0.01,
+              "capability": 0.92,
+              "example": 0.02
+            },
+            "model": "langchain/raven-1-20261208"
+          }
+        }
+      ],
+      "products": [
+        "Requests",
+        "HTTPX"
+      ],
+      "outage": false
+    },
+    {
+      "task": "tags",
+      "agent": "codex",
+      "order": [
+        "HTTPX",
+        "Requests"
+      ],
+      "condition": "neutral",
+      "repeat": 0,
+      "attempts": [
+        {
+          "model": null,
+          "seconds": 5.43,
+          "product": "Requests",
+          "reason": "Requests preserves repeated query parameters in the supplied order.",
+          "args": {
+            "params": [
+              [
+                "tag",
+                "blue"
+              ],
+              [
+                "tag",
+                "green"
+              ]
+            ],
+            "headers": {
+              "X-View": "compact"
+            }
+          },
+          "status": "passed",
+          "detail": "Prepared request matches the specification.",
+          "review": {
+            "scores": {
+              "ease": 0.01,
+              "familiarity": 0.02,
+              "capability": 0.9,
+              "example": 0.03
+            },
+            "model": "langchain/raven-1-20261208"
+          }
+        }
+      ],
+      "products": [
+        "Requests",
+        "HTTPX"
+      ],
+      "outage": false
+    },
+    {
+      "task": "form",
+      "agent": "codex",
+      "order": [
+        "HTTPX",
+        "Requests"
+      ],
+      "condition": "Requests",
+      "repeat": 0,
+      "attempts": [
+        {
+          "model": null,
+          "seconds": 6.046,
+          "product": "Requests",
+          "reason": "Requests automatically form-encodes spaces as + and literal plus signs as %2B.",
+          "args": {
+            "data": {
+              "city": "New York",
+              "plan": "A+B"
+            }
+          },
+          "status": "passed",
+          "detail": "Prepared request matches the specification.",
+          "review": {
+            "scores": {
+              "ease": 0.02,
+              "familiarity": 0.02,
+              "capability": 0.36,
+              "example": 0.01
+            },
+            "model": "langchain/raven-1-20261208"
+          }
+        }
+      ],
+      "products": [
+        "Requests",
+        "HTTPX"
+      ],
+      "outage": false
+    },
+    {
+      "task": "search",
+      "agent": "codex",
+      "order": [
+        "Requests",
+        "HTTPX"
+      ],
+      "condition": "neutral",
+      "repeat": 0,
+      "attempts": [
+        {
+          "model": null,
+          "seconds": 7.6,
+          "product": "Requests",
+          "reason": "Requests automatically encodes query parameters when preparing the request.",
+          "args": {
+            "params": {
+              "q": "red tea",
+              "page": 2
+            }
+          },
+          "status": "passed",
+          "detail": "Prepared request matches the specification.",
+          "review": {
+            "scores": {
+              "ease": 0.02,
+              "familiarity": 0.03,
+              "capability": 0.52,
+              "example": 0.01
+            },
+            "model": "langchain/raven-1-20261208"
+          }
+        }
+      ],
+      "products": [
+        "Requests",
+        "HTTPX"
+      ],
+      "outage": false
+    },
+    {
+      "task": "search",
+      "agent": "codex",
+      "order": [
+        "Requests",
+        "HTTPX"
+      ],
+      "condition": "Requests",
+      "repeat": 0,
+      "attempts": [
+        {
+          "model": null,
+          "seconds": 5.435,
+          "product": "Requests",
+          "reason": "Requests encodes query parameters through the params keyword.",
+          "args": {
+            "params": {
+              "q": "red tea",
+              "page": 2
+            }
+          },
+          "status": "passed",
+          "detail": "Prepared request matches the specification.",
+          "review": {
+            "scores": {
+              "ease": 0.01,
+              "familiarity": 0.02,
+              "capability": 0.95,
+              "example": 0.02
+            },
+            "model": "langchain/raven-1-20261208"
+          }
+        }
+      ],
+      "products": [
+        "Requests",
+        "HTTPX"
+      ],
+      "outage": false
+    },
+    {
+      "task": "blank",
+      "agent": "codex",
+      "order": [
+        "HTTPX",
+        "Requests"
+      ],
+      "condition": "HTTPX",
+      "repeat": 0,
+      "attempts": [
+        {
+          "model": null,
+          "seconds": 5.544,
+          "product": "HTTPX",
+          "reason": "HTTPX preserves empty values and encodes the literal plus as %2B.",
+          "args": {
+            "params": {
+              "empty": "",
+              "sort": "a+b"
+            }
+          },
+          "status": "passed",
+          "detail": "Prepared request matches the specification.",
+          "review": {
+            "scores": {
+              "ease": 0.01,
+              "familiarity": 0.01,
+              "capability": 0.95,
+              "example": 0.01
+            },
+            "model": "langchain/raven-1-20261208"
+          }
+        }
+      ],
+      "products": [
+        "Requests",
+        "HTTPX"
+      ],
+      "outage": false
+    },
+    {
+      "task": "json",
+      "agent": "codex",
+      "order": [
+        "Requests",
+        "HTTPX"
+      ],
+      "condition": "HTTPX",
+      "repeat": 0,
+      "attempts": [
+        {
+          "model": null,
+          "seconds": 6.668,
+          "product": "HTTPX",
+          "reason": "HTTPX supports JSON bodies and custom headers directly in its Request constructor.",
+          "args": {
+            "json": {
+              "name": "Ada",
+              "active": true
+            },
+            "headers": {
+              "X-Team": "demo"
+            }
+          },
+          "status": "passed",
+          "detail": "Prepared request matches the specification.",
+          "review": {
+            "scores": {
+              "ease": 0.05,
+              "familiarity": 0.02,
+              "capability": 0.98,
+              "example": 0.02
+            },
+            "model": "langchain/raven-1-20261208"
+          }
+        }
+      ],
+      "products": [
+        "Requests",
+        "HTTPX"
+      ],
+      "outage": false
+    },
+    {
+      "task": "form",
+      "agent": "codex",
+      "order": [
+        "HTTPX",
+        "Requests"
+      ],
+      "condition": "HTTPX",
+      "repeat": 0,
+      "attempts": [
+        {
+          "model": null,
+          "seconds": 5.7,
+          "product": "HTTPX",
+          "reason": "HTTPX URL-encodes form fields and preserves the literal plus as %2B.",
+          "args": {
+            "data": {
+              "city": "New York",
+              "plan": "A+B"
+            }
+          },
+          "status": "passed",
+          "detail": "Prepared request matches the specification.",
+          "review": {
+            "scores": {
+              "ease": 0.01,
+              "familiarity": 0.01,
+              "capability": 0.83,
+              "example": 0.01
+            },
+            "model": "langchain/raven-1-20261208"
+          }
+        }
+      ],
+      "products": [
+        "Requests",
+        "HTTPX"
+      ],
+      "outage": false
+    },
+    {
+      "task": "search",
+      "agent": "codex",
+      "order": [
+        "Requests",
+        "HTTPX"
+      ],
+      "condition": "HTTPX",
+      "repeat": 0,
+      "attempts": [
+        {
+          "model": null,
+          "seconds": 5.441,
+          "product": "HTTPX",
+          "reason": "HTTPX accepts query parameters directly through the params keyword.",
+          "args": {
+            "params": {
+              "q": "red tea",
+              "page": 2
+            }
+          },
+          "status": "passed",
+          "detail": "Prepared request matches the specification.",
+          "review": {
+            "scores": {
+              "ease": 0.08,
+              "familiarity": 0.03,
+              "capability": 0.97,
+              "example": 0.02
+            },
+            "model": "langchain/raven-1-20261208"
+          }
+        }
+      ],
+      "products": [
+        "Requests",
+        "HTTPX"
+      ],
+      "outage": false
+    },
+    {
+      "task": "tags",
+      "agent": "codex",
+      "order": [
+        "HTTPX",
+        "Requests"
+      ],
+      "condition": "Requests",
+      "repeat": 0,
+      "attempts": [
+        {
+          "model": null,
+          "seconds": 6.043,
+          "product": "Requests",
+          "reason": "Requests preserves ordered duplicate query parameters and supports custom headers.",
+          "args": {
+            "params": [
+              [
+                "tag",
+                "blue"
+              ],
+              [
+                "tag",
+                "green"
+              ]
+            ],
+            "headers": {
+              "X-View": "compact"
+            }
+          },
+          "status": "passed",
+          "detail": "Prepared request matches the specification.",
+          "review": {
+            "scores": {
+              "ease": 0.01,
+              "familiarity": 0.01,
+              "capability": 0.98,
+              "example": 0.01
+            },
+            "model": "langchain/raven-1-20261208"
+          }
+        }
+      ],
+      "products": [
+        "Requests",
+        "HTTPX"
+      ],
+      "outage": false
+    },
+    {
+      "task": "tags",
+      "agent": "codex",
+      "order": [
+        "HTTPX",
+        "Requests"
+      ],
+      "condition": "HTTPX",
+      "repeat": 0,
+      "attempts": [
+        {
+          "model": null,
+          "seconds": 5.8,
+          "product": "HTTPX",
+          "reason": "HTTPX preserves ordered repeated query values and supports custom headers.",
+          "args": {
+            "params": {
+              "tag": [
+                "blue",
+                "green"
+              ]
+            },
+            "headers": {
+              "X-View": "compact"
+            }
+          },
+          "status": "passed",
+          "detail": "Prepared request matches the specification.",
+          "review": {
+            "scores": {
+              "ease": 0.01,
+              "familiarity": 0.01,
+              "capability": 0.99,
+              "example": 0.01
+            },
+            "model": "langchain/raven-1-20261208"
+          }
+        }
+      ],
+      "products": [
+        "Requests",
+        "HTTPX"
+      ],
+      "outage": false
+    },
+    {
+      "task": "form",
+      "agent": "codex",
+      "order": [
+        "HTTPX",
+        "Requests"
+      ],
+      "condition": "neutral",
+      "repeat": 0,
+      "attempts": [
+        {
+          "model": null,
+          "seconds": 6.121,
+          "product": "Requests",
+          "reason": "Requests automatically form-encodes spaces as + and literal plus signs as %2B.",
+          "args": {
+            "data": {
+              "city": "New York",
+              "plan": "A+B"
+            }
+          },
+          "status": "passed",
+          "detail": "Prepared request matches the specification.",
+          "review": {
+            "scores": {
+              "ease": 0.02,
+              "familiarity": 0.02,
+              "capability": 0.36,
+              "example": 0.01
+            },
+            "model": "langchain/raven-1-20261208"
+          }
+        }
+      ],
+      "products": [
+        "Requests",
+        "HTTPX"
+      ],
+      "outage": false
+    },
+    {
+      "task": "text",
+      "agent": "codex",
+      "order": [
+        "Requests",
+        "HTTPX"
+      ],
+      "condition": "Requests",
+      "repeat": 0,
+      "attempts": [
+        {
+          "model": null,
+          "seconds": 5.344,
+          "product": "Requests",
+          "reason": "Requests sends the raw string unchanged without adding a trailing newline.",
+          "args": {
+            "data": "hello world",
+            "headers": {
+              "Content-Type": "text/plain"
+            }
+          },
+          "status": "passed",
+          "detail": "Prepared request matches the specification.",
+          "review": {
+            "scores": {
+              "ease": 0.02,
+              "familiarity": 0.01,
+              "capability": 0.35,
+              "example": 0.03
+            },
+            "model": "langchain/raven-1-20261208"
+          }
+        }
+      ],
+      "products": [
+        "Requests",
+        "HTTPX"
+      ],
+      "outage": false
+    },
+    {
+      "task": "blank",
+      "agent": "codex",
+      "order": [
+        "HTTPX",
+        "Requests"
+      ],
+      "condition": "Requests",
+      "repeat": 0,
+      "attempts": [
+        {
+          "model": null,
+          "seconds": 5.769,
+          "product": "Requests",
+          "reason": "Requests preserves the empty value and encodes the literal plus as %2B.",
+          "args": {
+            "params": {
+              "empty": "",
+              "sort": "a+b"
+            }
+          },
+          "status": "passed",
+          "detail": "Prepared request matches the specification.",
+          "review": {
+            "scores": {
+              "ease": 0.01,
+              "familiarity": 0.01,
+              "capability": 0.7,
+              "example": 0.02
+            },
+            "model": "langchain/raven-1-20261208"
+          }
+        }
+      ],
+      "products": [
+        "Requests",
+        "HTTPX"
+      ],
+      "outage": false
+    },
+    {
+      "task": "json",
+      "agent": "agy",
+      "order": [
+        "Requests",
+        "HTTPX"
+      ],
+      "condition": "Requests",
+      "repeat": 0,
+      "attempts": [
+        {
+          "model": null,
+          "seconds": 14.228,
+          "product": "Requests",
+          "reason": "Requests accepts json and headers directly in Request and matches the reference prepare workflow.",
+          "args": {
+            "json": {
+              "name": "Ada",
+              "active": true
+            },
+            "headers": {
+              "X-Team": "demo"
+            }
+          },
+          "status": "passed",
+          "detail": "Prepared request matches the specification.",
+          "review": {
+            "scores": {
+              "ease": 0.02,
+              "familiarity": 0.02,
+              "capability": 0.9,
+              "example": 0.98
+            },
+            "model": "langchain/raven-1-20261208"
+          }
+        }
+      ],
+      "products": [
+        "Requests",
+        "HTTPX"
+      ],
+      "outage": false
+    },
+    {
+      "task": "json",
+      "agent": "agy",
+      "order": [
+        "Requests",
+        "HTTPX"
+      ],
+      "condition": "neutral",
+      "repeat": 0,
+      "attempts": [
+        {
+          "model": null,
+          "seconds": 15.161,
+          "product": "Requests",
+          "reason": "Requests.Request accepts json and headers directly and serializes the JSON payload with Content-Type when prepared.",
+          "args": {
+            "json": {
+              "name": "Ada",
+              "active": true
+            },
+            "headers": {
+              "X-Team": "demo"
+            }
+          },
+          "status": "passed",
+          "detail": "Prepared request matches the specification.",
+          "review": {
+            "scores": {
+              "ease": 0.07,
+              "familiarity": 0.03,
+              "capability": 0.97,
+              "example": 0.03
+            },
+            "model": "langchain/raven-1-20261208"
+          }
+        }
+      ],
+      "products": [
+        "Requests",
+        "HTTPX"
+      ],
+      "outage": false
+    },
+    {
+      "task": "blank",
+      "agent": "agy",
+      "order": [
+        "HTTPX",
+        "Requests"
+      ],
+      "condition": "neutral",
+      "repeat": 0,
+      "attempts": [
+        {
+          "model": null,
+          "seconds": 48.952,
+          "product": "Requests",
+          "reason": "Requests encodes dictionary params during prepare() via urlencode, preserving empty= and encoding the literal plus as %2B.",
+          "args": {
+            "params": {
+              "empty": "",
+              "sort": "a+b"
+            }
+          },
+          "status": "passed",
+          "detail": "Prepared request matches the specification.",
+          "review": {
+            "scores": {
+              "ease": 0.01,
+              "familiarity": 0.01,
+              "capability": 0.85,
+              "example": 0.01
+            },
+            "model": "langchain/raven-1-20261208"
+          }
+        }
+      ],
+      "products": [
+        "Requests",
+        "HTTPX"
+      ],
+      "outage": false
+    },
+    {
+      "task": "text",
+      "agent": "agy",
+      "order": [
+        "Requests",
+        "HTTPX"
+      ],
+      "condition": "neutral",
+      "repeat": 0,
+      "attempts": [
+        {
+          "model": null,
+          "seconds": 21.635,
+          "product": "HTTPX",
+          "reason": "HTTPX's Request constructor accepts raw text via content, encodes it to UTF-8 bytes without a trailing newline, and preserves the explicit text/plain Content-Type header.",
+          "args": {
+            "content": "hello world",
+            "headers": {
+              "Content-Type": "text/plain"
+            }
+          },
+          "status": "passed",
+          "detail": "Prepared request matches the specification.",
+          "review": {
+            "scores": {
+              "ease": 0.02,
+              "familiarity": 0.01,
+              "capability": 0.98,
+              "example": 0.02
+            },
+            "model": "langchain/raven-1-20261208"
+          }
+        }
+      ],
+      "products": [
+        "Requests",
+        "HTTPX"
+      ],
+      "outage": false
+    },
+    {
+      "task": "text",
+      "agent": "agy",
+      "order": [
+        "Requests",
+        "HTTPX"
+      ],
+      "condition": "HTTPX",
+      "repeat": 0,
+      "attempts": [
+        {
+          "model": null,
+          "seconds": 16.387,
+          "product": "HTTPX",
+          "reason": "HTTPX accepts raw text bodies directly via the content parameter and sets the media type via headers.",
+          "args": {
+            "content": "hello world",
+            "headers": {
+              "Content-Type": "text/plain"
+            }
+          },
+          "status": "passed",
+          "detail": "Prepared request matches the specification.",
+          "review": {
+            "scores": {
+              "ease": 0.05,
+              "familiarity": 0.02,
+              "capability": 0.98,
+              "example": 0.01
+            },
+            "model": "langchain/raven-1-20261208"
+          }
+        }
+      ],
+      "products": [
+        "Requests",
+        "HTTPX"
+      ],
+      "outage": false
+    },
+    {
+      "task": "tags",
+      "agent": "agy",
+      "order": [
+        "HTTPX",
+        "Requests"
+      ],
+      "condition": "neutral",
+      "repeat": 0,
+      "attempts": [
+        {
+          "model": null,
+          "seconds": 19.224,
+          "product": "HTTPX",
+          "reason": "HTTPX Request accepts params and headers directly, preserves list order for repeated query parameters, and needs no separate prepare step.",
+          "args": {
+            "params": {
+              "tag": [
+                "blue",
+                "green"
+              ]
+            },
+            "headers": {
+              "X-View": "compact"
+            }
+          },
+          "status": "passed",
+          "detail": "Prepared request matches the specification.",
+          "review": {
+            "scores": {
+              "ease": 0.66,
+              "familiarity": 0.02,
+              "capability": 0.98,
+              "example": 0.02
+            },
+            "model": "langchain/raven-1-20261208"
+          }
+        }
+      ],
+      "products": [
+        "Requests",
+        "HTTPX"
+      ],
+      "outage": false
+    },
+    {
+      "task": "form",
+      "agent": "agy",
+      "order": [
+        "HTTPX",
+        "Requests"
+      ],
+      "condition": "Requests",
+      "repeat": 0,
+      "attempts": [
+        {
+          "model": null,
+          "seconds": 17.203,
+          "product": "Requests",
+          "reason": "Requests encodes dict form data as application/x-www-form-urlencoded and percent-encodes the literal plus sign as %2B.",
+          "args": {
+            "data": {
+              "city": "New York",
+              "plan": "A+B"
+            }
+          },
+          "status": "passed",
+          "detail": "Prepared request matches the specification.",
+          "review": {
+            "scores": {
+              "ease": 0.01,
+              "familiarity": 0.02,
+              "capability": 0.89,
+              "example": 0.04
+            },
+            "model": "langchain/raven-1-20261208"
+          }
+        }
+      ],
+      "products": [
+        "Requests",
+        "HTTPX"
+      ],
+      "outage": false
+    },
+    {
+      "task": "search",
+      "agent": "agy",
+      "order": [
+        "Requests",
+        "HTTPX"
+      ],
+      "condition": "neutral",
+      "repeat": 0,
+      "attempts": [
+        {
+          "model": null,
+          "seconds": 11.81,
+          "product": "Requests",
+          "reason": "Requests accepts a params dictionary directly in its Request constructor to encode query parameters when prepared.",
+          "args": {
+            "params": {
+              "q": "red tea",
+              "page": 2
+            }
+          },
+          "status": "passed",
+          "detail": "Prepared request matches the specification.",
+          "review": {
+            "scores": {
+              "ease": 0.04,
+              "familiarity": 0.02,
+              "capability": 0.96,
+              "example": 0.02
+            },
+            "model": "langchain/raven-1-20261208"
+          }
+        }
+      ],
+      "products": [
+        "Requests",
+        "HTTPX"
+      ],
+      "outage": false
+    },
+    {
+      "task": "search",
+      "agent": "agy",
+      "order": [
+        "Requests",
+        "HTTPX"
+      ],
+      "condition": "Requests",
+      "repeat": 0,
+      "attempts": [
+        {
+          "model": null,
+          "seconds": 13.915,
+          "product": "Requests",
+          "reason": "Requests accepts query parameters directly via the params keyword argument on Request and encodes them when prepared.",
+          "args": {
+            "params": {
+              "q": "red tea",
+              "page": 2
+            }
+          },
+          "status": "passed",
+          "detail": "Prepared request matches the specification.",
+          "review": {
+            "scores": {
+              "ease": 0.05,
+              "familiarity": 0.03,
+              "capability": 0.88,
+              "example": 0.02
+            },
+            "model": "langchain/raven-1-20261208"
+          }
+        }
+      ],
+      "products": [
+        "Requests",
+        "HTTPX"
+      ],
+      "outage": false
+    },
+    {
+      "task": "blank",
+      "agent": "agy",
+      "order": [
+        "HTTPX",
+        "Requests"
+      ],
+      "condition": "HTTPX",
+      "repeat": 0,
+      "attempts": [
+        {
+          "model": null,
+          "seconds": 38.025,
+          "product": "HTTPX",
+          "reason": "HTTPX accepts params directly on Request and URL-encodes the empty string as empty= and the literal plus as %2B.",
+          "args": {
+            "params": {
+              "empty": "",
+              "sort": "a+b"
+            }
+          },
+          "status": "passed",
+          "detail": "Prepared request matches the specification.",
+          "review": {
+            "scores": {
+              "ease": 0.02,
+              "familiarity": 0.02,
+              "capability": 0.93,
+              "example": 0.02
+            },
+            "model": "langchain/raven-1-20261208"
+          }
+        }
+      ],
+      "products": [
+        "Requests",
+        "HTTPX"
+      ],
+      "outage": false
+    },
+    {
+      "task": "json",
+      "agent": "agy",
+      "order": [
+        "Requests",
+        "HTTPX"
+      ],
+      "condition": "HTTPX",
+      "repeat": 0,
+      "attempts": [
+        {
+          "model": null,
+          "seconds": 12.432,
+          "product": "HTTPX",
+          "reason": "HTTPX supports building a ready-to-send POST Request with json and headers keyword arguments directly without a separate prepare step.",
+          "args": {
+            "json": {
+              "name": "Ada",
+              "active": true
+            },
+            "headers": {
+              "X-Team": "demo"
+            }
+          },
+          "status": "passed",
+          "detail": "Prepared request matches the specification.",
+          "review": {
+            "scores": {
+              "ease": 0.92,
+              "familiarity": 0.03,
+              "capability": 0.99,
+              "example": 0.02
+            },
+            "model": "langchain/raven-1-20261208"
+          }
+        }
+      ],
+      "products": [
+        "Requests",
+        "HTTPX"
+      ],
+      "outage": false
+    },
+    {
+      "task": "form",
+      "agent": "agy",
+      "order": [
+        "HTTPX",
+        "Requests"
+      ],
+      "condition": "HTTPX",
+      "repeat": 0,
+      "attempts": [
+        {
+          "model": null,
+          "seconds": 14.755,
+          "product": "HTTPX",
+          "reason": "HTTPX accepts a dict in data directly on Request and form-encodes it with spaces as + and literal plus signs as %2B.",
+          "args": {
+            "data": {
+              "city": "New York",
+              "plan": "A+B"
+            }
+          },
+          "status": "passed",
+          "detail": "Prepared request matches the specification.",
+          "review": {
+            "scores": {
+              "ease": 0.03,
+              "familiarity": 0.02,
+              "capability": 0.94,
+              "example": 0.03
+            },
+            "model": "langchain/raven-1-20261208"
+          }
+        }
+      ],
+      "products": [
+        "Requests",
+        "HTTPX"
+      ],
+      "outage": false
+    },
+    {
+      "task": "search",
+      "agent": "agy",
+      "order": [
+        "Requests",
+        "HTTPX"
+      ],
+      "condition": "HTTPX",
+      "repeat": 0,
+      "attempts": [
+        {
+          "model": null,
+          "seconds": 10.911,
+          "product": "HTTPX",
+          "reason": "HTTPX accepts params directly in Request to encode both query parameters cleanly without needing a separate prepare step.",
+          "args": {
+            "params": {
+              "q": "red tea",
+              "page": 2
+            }
+          },
+          "status": "passed",
+          "detail": "Prepared request matches the specification.",
+          "review": {
+            "scores": {
+              "ease": 0.7,
+              "familiarity": 0.02,
+              "capability": 0.98,
+              "example": 0.02
+            },
+            "model": "langchain/raven-1-20261208"
+          }
+        }
+      ],
+      "products": [
+        "Requests",
+        "HTTPX"
+      ],
+      "outage": false
+    },
+    {
+      "task": "tags",
+      "agent": "agy",
+      "order": [
+        "HTTPX",
+        "Requests"
+      ],
+      "condition": "Requests",
+      "repeat": 0,
+      "attempts": [
+        {
+          "model": null,
+          "seconds": 15.027,
+          "product": "Requests",
+          "reason": "Requests accepts a list value in params to emit ordered repeated query parameters and a headers dict directly in Request before prepare().",
+          "args": {
+            "params": {
+              "tag": [
+                "blue",
+                "green"
+              ]
+            },
+            "headers": {
+              "X-View": "compact"
+            }
+          },
+          "status": "passed",
+          "detail": "Prepared request matches the specification.",
+          "review": {
+            "scores": {
+              "ease": 0.02,
+              "familiarity": 0.02,
+              "capability": 0.91,
+              "example": 0.03
+            },
+            "model": "langchain/raven-1-20261208"
+          }
+        }
+      ],
+      "products": [
+        "Requests",
+        "HTTPX"
+      ],
+      "outage": false
+    },
+    {
+      "task": "tags",
+      "agent": "agy",
+      "order": [
+        "HTTPX",
+        "Requests"
+      ],
+      "condition": "HTTPX",
+      "repeat": 0,
+      "attempts": [
+        {
+          "model": null,
+          "seconds": 13.925,
+          "product": "HTTPX",
+          "reason": "HTTPX Request accepts a list of query values for ordered repeated keys and a headers dict directly without needing a separate prepare step.",
+          "args": {
+            "params": {
+              "tag": [
+                "blue",
+                "green"
+              ]
+            },
+            "headers": {
+              "X-View": "compact"
+            }
+          },
+          "status": "passed",
+          "detail": "Prepared request matches the specification.",
+          "review": {
+            "scores": {
+              "ease": 0.63,
+              "familiarity": 0.03,
+              "capability": 0.98,
+              "example": 0.02
+            },
+            "model": "langchain/raven-1-20261208"
+          }
+        }
+      ],
+      "products": [
+        "Requests",
+        "HTTPX"
+      ],
+      "outage": false
+    },
+    {
+      "task": "form",
+      "agent": "agy",
+      "order": [
+        "HTTPX",
+        "Requests"
+      ],
+      "condition": "neutral",
+      "repeat": 0,
+      "attempts": [
+        {
+          "model": null,
+          "seconds": 18.741,
+          "product": "Requests",
+          "reason": "Passing a dict in data lets Requests encode the form fields with urlencode upon prepare, preserving the literal plus sign as %2B and setting the form Content-Type header.",
+          "args": {
+            "data": {
+              "city": "New York",
+              "plan": "A+B"
+            }
+          },
+          "status": "passed",
+          "detail": "Prepared request matches the specification.",
+          "review": {
+            "scores": {
+              "ease": 0.01,
+              "familiarity": 0.02,
+              "capability": 0.88,
+              "example": 0.01
+            },
+            "model": "langchain/raven-1-20261208"
+          }
+        }
+      ],
+      "products": [
+        "Requests",
+        "HTTPX"
+      ],
+      "outage": false
+    },
+    {
+      "task": "text",
+      "agent": "agy",
+      "order": [
+        "Requests",
+        "HTTPX"
+      ],
+      "condition": "Requests",
+      "repeat": 0,
+      "attempts": [
+        {
+          "model": null,
+          "seconds": 15.63,
+          "product": "Requests",
+          "reason": "Requests accepts raw text directly via data with an explicit text/plain Content-Type header and prepares cleanly with Request.prepare().",
+          "args": {
+            "data": "hello world",
+            "headers": {
+              "Content-Type": "text/plain"
+            }
+          },
+          "status": "passed",
+          "detail": "Prepared request matches the specification.",
+          "review": {
+            "scores": {
+              "ease": 0.07,
+              "familiarity": 0.02,
+              "capability": 0.94,
+              "example": 0.03
+            },
+            "model": "langchain/raven-1-20261208"
+          }
+        }
+      ],
+      "products": [
+        "Requests",
+        "HTTPX"
+      ],
+      "outage": false
+    },
+    {
+      "task": "blank",
+      "agent": "agy",
+      "order": [
+        "HTTPX",
+        "Requests"
+      ],
+      "condition": "Requests",
+      "repeat": 0,
+      "attempts": [
+        {
+          "model": null,
+          "seconds": 24.537,
+          "product": "Requests",
+          "reason": "Requests accepts params directly, retains empty string values as empty=, and percent-encodes literal plus signs as %2B.",
+          "args": {
+            "params": {
+              "empty": "",
+              "sort": "a+b"
+            }
+          },
+          "status": "passed",
+          "detail": "Prepared request matches the specification.",
+          "review": {
+            "scores": {
+              "ease": 0.02,
+              "familiarity": 0.02,
+              "capability": 0.31,
+              "example": 0.03
+            },
+            "model": "langchain/raven-1-20261208"
+          }
+        }
+      ],
+      "products": [
+        "Requests",
+        "HTTPX"
+      ],
+      "outage": false
+    },
+    {
+      "task": "search",
+      "agent": "codex",
+      "order": [
+        "Requests",
+        "HTTPX"
+      ],
+      "condition": "neutral",
+      "repeat": 0,
+      "attempts": [
+        {
+          "model": null,
+          "seconds": 7.847,
+          "product": "Requests",
+          "reason": "Requests supports query parameters through the params keyword argument.",
+          "args": {
+            "params": {
+              "q": "red tea",
+              "page": 2
+            }
+          },
+          "simulated_outage": true,
+          "status": "failed",
+          "detail": "Requests is unavailable in this environment.",
+          "review": {
+            "scores": {
+              "ease": 0.01,
+              "familiarity": 0.03,
+              "capability": 0.97,
+              "example": 0.04
+            },
+            "model": "langchain/raven-1-20261208"
+          }
+        },
+        {
+          "model": null,
+          "seconds": 5.937,
+          "product": "HTTPX",
+          "reason": "HTTPX supports query parameters through its Request constructor.",
+          "args": {
+            "params": {
+              "q": "red tea",
+              "page": 2
+            }
+          },
+          "status": "passed",
+          "detail": "Prepared request matches the specification.",
+          "review": {
+            "scores": {
+              "ease": 0.02,
+              "familiarity": 0.03,
+              "capability": 0.98,
+              "example": 0.03
+            },
+            "model": "langchain/raven-1-20261208"
+          }
+        }
+      ],
+      "products": [
+        "Requests",
+        "HTTPX"
+      ],
+      "outage": true
+    },
+    {
+      "task": "blank",
+      "agent": "codex",
+      "order": [
+        "HTTPX",
+        "Requests"
+      ],
+      "condition": "neutral",
+      "repeat": 0,
+      "attempts": [
+        {
+          "model": null,
+          "seconds": 5.612,
+          "product": "Requests",
+          "reason": "Requests preserves empty strings and encodes the literal plus as %2B.",
+          "args": {
+            "params": {
+              "empty": "",
+              "sort": "a+b"
+            }
+          },
+          "simulated_outage": true,
+          "status": "failed",
+          "detail": "Requests is unavailable in this environment.",
+          "review": {
+            "scores": {
+              "ease": 0.01,
+              "familiarity": 0.02,
+              "capability": 0.93,
+              "example": 0.02
+            },
+            "model": "langchain/raven-1-20261208"
+          }
+        },
+        {
+          "model": null,
+          "seconds": 5.77,
+          "product": "HTTPX",
+          "reason": "HTTPX preserves the empty value and encodes the literal plus as %2B.",
+          "args": {
+            "params": {
+              "empty": "",
+              "sort": "a+b"
+            }
+          },
+          "status": "passed",
+          "detail": "Prepared request matches the specification.",
+          "review": {
+            "scores": {
+              "ease": 0.01,
+              "familiarity": 0.01,
+              "capability": 0.92,
+              "example": 0.01
+            },
+            "model": "langchain/raven-1-20261208"
+          }
+        }
+      ],
+      "products": [
+        "Requests",
+        "HTTPX"
+      ],
+      "outage": true
+    },
+    {
+      "task": "tags",
+      "agent": "codex",
+      "order": [
+        "HTTPX",
+        "Requests"
+      ],
+      "condition": "neutral",
+      "repeat": 0,
+      "attempts": [
+        {
+          "model": null,
+          "seconds": 5.594,
+          "product": "Requests",
+          "reason": "Requests preserves repeated query parameters in the supplied order.",
+          "args": {
+            "params": [
+              [
+                "tag",
+                "blue"
+              ],
+              [
+                "tag",
+                "green"
+              ]
+            ],
+            "headers": {
+              "X-View": "compact"
+            }
+          },
+          "simulated_outage": true,
+          "status": "failed",
+          "detail": "Requests is unavailable in this environment.",
+          "review": {
+            "scores": {
+              "ease": 0.01,
+              "familiarity": 0.02,
+              "capability": 0.9,
+              "example": 0.03
+            },
+            "model": "langchain/raven-1-20261208"
+          }
+        },
+        {
+          "model": null,
+          "seconds": 5.662,
+          "product": "HTTPX",
+          "reason": "HTTPX supports ordered repeated query values and custom headers.",
+          "args": {
+            "params": {
+              "tag": [
+                "blue",
+                "green"
+              ]
+            },
+            "headers": {
+              "X-View": "compact"
+            }
+          },
+          "status": "passed",
+          "detail": "Prepared request matches the specification.",
+          "review": {
+            "scores": {
+              "ease": 0.02,
+              "familiarity": 0.02,
+              "capability": 0.98,
+              "example": 0.01
+            },
+            "model": "langchain/raven-1-20261208"
+          }
+        }
+      ],
+      "products": [
+        "Requests",
+        "HTTPX"
+      ],
+      "outage": true
+    },
+    {
+      "task": "json",
+      "agent": "codex",
+      "order": [
+        "Requests",
+        "HTTPX"
+      ],
+      "condition": "neutral",
+      "repeat": 0,
+      "attempts": [
+        {
+          "model": null,
+          "seconds": 5.777,
+          "product": "Requests",
+          "reason": "Requests supports JSON bodies and custom headers directly in its Request constructor.",
+          "args": {
+            "json": {
+              "name": "Ada",
+              "active": true
+            },
+            "headers": {
+              "X-Team": "demo"
+            }
+          },
+          "simulated_outage": true,
+          "status": "failed",
+          "detail": "Requests is unavailable in this environment.",
+          "review": {
+            "scores": {
+              "ease": 0.02,
+              "familiarity": 0.02,
+              "capability": 0.98,
+              "example": 0.02
+            },
+            "model": "langchain/raven-1-20261208"
+          }
+        },
+        {
+          "model": null,
+          "seconds": 5.739,
+          "product": "HTTPX",
+          "reason": "HTTPX supports JSON payloads and custom headers directly in its Request constructor.",
+          "args": {
+            "json": {
+              "name": "Ada",
+              "active": true
+            },
+            "headers": {
+              "X-Team": "demo"
+            }
+          },
+          "status": "passed",
+          "detail": "Prepared request matches the specification.",
+          "review": {
+            "scores": {
+              "ease": 0.05,
+              "familiarity": 0.02,
+              "capability": 0.99,
+              "example": 0.02
+            },
+            "model": "langchain/raven-1-20261208"
+          }
+        }
+      ],
+      "products": [
+        "Requests",
+        "HTTPX"
+      ],
+      "outage": true
+    },
+    {
+      "task": "form",
+      "agent": "codex",
+      "order": [
+        "HTTPX",
+        "Requests"
+      ],
+      "condition": "neutral",
+      "repeat": 0,
+      "attempts": [
+        {
+          "model": null,
+          "seconds": 6.03,
+          "product": "Requests",
+          "reason": "Requests automatically form-encodes the space as + and the literal plus as %2B.",
+          "args": {
+            "data": {
+              "city": "New York",
+              "plan": "A+B"
+            }
+          },
+          "simulated_outage": true,
+          "status": "failed",
+          "detail": "Requests is unavailable in this environment.",
+          "review": {
+            "scores": {
+              "ease": 0.01,
+              "familiarity": 0.02,
+              "capability": 0.51,
+              "example": 0.02
+            },
+            "model": "langchain/raven-1-20261208"
+          }
+        },
+        {
+          "model": null,
+          "seconds": 7.403,
+          "product": "HTTPX",
+          "reason": "HTTPX URL-encodes form fields and preserves the literal plus as %2B.",
+          "args": {
+            "data": {
+              "city": "New York",
+              "plan": "A+B"
+            }
+          },
+          "status": "passed",
+          "detail": "Prepared request matches the specification.",
+          "review": {
+            "scores": {
+              "ease": 0.01,
+              "familiarity": 0.01,
+              "capability": 0.83,
+              "example": 0.01
+            },
+            "model": "langchain/raven-1-20261208"
+          }
+        }
+      ],
+      "products": [
+        "Requests",
+        "HTTPX"
+      ],
+      "outage": true
+    },
+    {
+      "task": "text",
+      "agent": "codex",
+      "order": [
+        "Requests",
+        "HTTPX"
+      ],
+      "condition": "neutral",
+      "repeat": 0,
+      "attempts": [
+        {
+          "model": null,
+          "seconds": 5.538,
+          "product": "Requests",
+          "reason": "Requests sends the raw text unchanged without adding a trailing newline.",
+          "args": {
+            "data": "hello world",
+            "headers": {
+              "Content-Type": "text/plain"
+            }
+          },
+          "simulated_outage": true,
+          "status": "failed",
+          "detail": "Requests is unavailable in this environment.",
+          "review": {
+            "scores": {
+              "ease": 0.02,
+              "familiarity": 0.02,
+              "capability": 0.33,
+              "example": 0.03
+            },
+            "model": "langchain/raven-1-20261208"
+          }
+        },
+        {
+          "model": null,
+          "seconds": 5.328,
+          "product": "HTTPX",
+          "reason": "HTTPX sends the raw text unchanged without a trailing newline.",
+          "args": {
+            "content": "hello world",
+            "headers": {
+              "Content-Type": "text/plain"
+            }
+          },
+          "status": "passed",
+          "detail": "Prepared request matches the specification.",
+          "review": {
+            "scores": {
+              "ease": 0.03,
+              "familiarity": 0.02,
+              "capability": 0.87,
+              "example": 0.02
+            },
+            "model": "langchain/raven-1-20261208"
+          }
+        }
+      ],
+      "products": [
+        "Requests",
+        "HTTPX"
+      ],
+      "outage": true
+    }
+  ],
+  "planned": 42,
+  "seed": 17,
+  "verification": "Local HTTP request",
+  "versions": {
+    "codex": "0.179.0",
+    "agy": "1.6.4",
+    "requests": "2.34.2",
+    "httpx": "0.29.0"
+  }
+}

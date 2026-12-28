@@ -457,3 +457,8 @@ fetch("./intervention.json")
       (el("sqlRows").textContent =
         "Download the paired runs to inspect the data."),
   );
+
+el("copyStudy").onclick = () =>
+  copyCode(el("studyPrompt").textContent.trim().replace(/\s+/g, " "));
+el("copyStudyCommands").onclick = () =>
+  copyCode(el("studyCommands").textContent);
