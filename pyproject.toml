@@ -4,12 +4,12 @@ build-backend = "hatchling.build"
 
 [project]
 name = "agentux-kit"
-version = "0.4.0"
-description = "Inspect coding sessions and compare task-level outcomes with AgentUX Kit"
+version = "0.5.0"
+description = "Measure which developer products coding agents choose, switch to and use successfully"
 readme = "README.md"
 requires-python = ">=3.10"
 authors = [{name="Sarvesh Khodwe"}]
-dependencies = ["httpx>=0.27,<1"]
+dependencies = ["httpx>=0.27,<1", "requests>=2.32,<3"]
 
 [project.optional-dependencies]
 check = ["pytest>=8,<10"]
@@ -23,3 +23,7 @@ select = ["E4","E7","E9","F","I","B","UP"]
 
 [project.scripts]
 agentux-kit = "agentux_kit.cli:main"
+
+[tool.hatch.build.targets.wheel.force-include]
+"docs/study.css" = "agentux_kit/study.css"
+"docs/study.js" = "agentux_kit/study.js"

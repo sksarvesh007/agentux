@@ -59,11 +59,15 @@ def _crosscheck(argv: list[str]) -> int:
 
 
 def main():
+    if sys.argv[1:2] == ["study"]:
+        from .study_report import run_cli
+
+        return run_cli(sys.argv[2:])
     if sys.argv[1:2] == ["crosscheck"]:
         return _crosscheck(sys.argv[2:])
     parser = argparse.ArgumentParser(
         prog="agentux-kit",
-        epilog="Use agentux-kit crosscheck --help for pytest change verification.",
+        epilog="Use agentux-kit study --help for product choices or agentux-kit crosscheck --help for pytest replay.",
     )
     parser.add_argument(
         "action",
