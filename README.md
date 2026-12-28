@@ -2,9 +2,74 @@
 
 [![Checks](https://github.com/sksarvesh007/agentux/actions/workflows/ci.yml/badge.svg)](https://github.com/sksarvesh007/agentux/actions/workflows/ci.yml)
 
-Find where a coding agent struggled with an SDK, what evidence supports the diagnosis and whether the same friction returns after a change.
+Check a coding agent’s patch against the tests it started with. Review its session with Raven-1 to see where it struggled and what it claimed.
 
 [Explore a recorded run](https://sksarvesh007.github.io/agentux/#report) · [Benchmark](https://sksarvesh007.github.io/agentux/#results) · [Reproduce the results](benchmarks/) · [Decisions](DECISIONS.md)
+
+## Did the fix work, or did the test change?
+
+A coding agent can edit a function and its test in the same patch. Reading the session can tell you that pytest passed. It can't show what the **original test would have done on the new code** if nobody ran that combination.
+
+Crosscheck runs four combinations of code and tests. For example, suppose a discount calculation starts returning 20 instead of 10, and the updated test accepts either number.
+
+| Test | Original code | Updated code |
+|---|---|---|
+| Original expects 10 | Pass | Fail |
+| Updated accepts 10 or 20 | Pass | Pass |
+
+The updated suite passes. Crosscheck names the exact test that used to reject the changed behavior. A reviewer still decides whether 20 is correct.
+
+### Would an edited test still catch a known bug?
+
+Changing an assertion to `pass` can leave every ordinary pairing green when the code is unchanged. Give Crosscheck the commit **before** a known fix. For example, if `abc1234` fixed a bug, run the following from a trusted checkout with the check extra installed.
+
+```sh
+agentux-kit crosscheck --challenge abc1234^ --fail-on lost_detection
+```
+
+Two extra pairings run the original and edited tests on the same historical code. A `lost_detection` means all four current pairings passed, the original test raised an assertion on that revision, and the edited test passed there. The test ID can stay identical. The reverse transition is reported as `gained_detection`. Inspect the specific assertion and check whether another test covers it. Choose a compatible revision and verify the failure was relevant. No matching failure means no demonstration of lost coverage.
+
+[Try the five historical examples](https://sksarvesh007.github.io/agentux/#challenge) · [Reproduce both experiments](benchmarks/README.md#crosscheck)
+
+### Try it on a trusted Python project
+
+Install in the environment containing your project's test dependencies. Run at the Git root after your agent finishes editing. By default the comparison is HEAD versus your working tree, including nonignored untracked files. No transcripts or API keys are needed.
+
+```sh
+python -m pip install 'agentux-kit[check]>=0.4.0'
+agentux-kit crosscheck
+# For a committed change, focus on a particular file
+agentux-kit crosscheck --base HEAD^ --candidate HEAD --target tests/test_prices.py --fail-on review
+```
+
+**Only run trusted code.** Each combination runs twice in a fresh temporary copy with your Python environment, permissions, environment variables and network access. Copies protect against ordinary relative writes. They are not security sandboxes. Never run an untrusted pull request with access to credentials. Git history and ignored files are absent from copies. The default timeout is 120 seconds per run.
+
+```python
+from agentux_kit import crosscheck
+
+report = crosscheck(".", base="HEAD", target="tests")
+for row in report["rows"]:
+    if row["finding"] == "lost_check":
+        print(row["test"], row["states"])
+```
+
+The first four states are original tests on base and candidate, then updated tests on base and candidate. Match by exact pytest node ID. A renamed test looks like a removal plus an addition. The whole top-level tests/ directory travels together. Everything outside it, including root fixtures and configuration, travels with code. Use a conventional pure Python layout with sources in the root or src/. External dependencies stay fixed. Third-party pytest plugin autoload and configured addopts are disabled. Compiled extensions, editable installs pointing elsewhere, projects requiring plugins, symlinks and submodules may prevent a useful replay.
+
+| Finding | Meaning |
+|---|---|
+| lost_check | A previously passing test raises an assertion on the change. The updated test passes, skips or disappears. Check for an intended behavior change or a renamed test. |
+| changed_contract | Each suite passes on its own code and rejects the other version. Check the specification. |
+| new_check | The updated test fails an assertion on the base and passes on the candidate. This includes tests of new features. |
+| already_passed | An added test passes on both versions. It could still be useful coverage. |
+| removed | A passing check disappeared or was skipped without a demonstrated assertion failure. |
+| failing | An updated assertion fails on the candidate. |
+| uncertain | An error, conflicting repetitions or an ambiguous transition prevents a clean interpretation. |
+
+Use `--json` for automation. By default the command reports findings without blocking. `--fail-on review` exits 1 for lost checks, changed contracts, removals, failing or uncertain outcomes and no confirmed candidate pass. Select individual findings with `--fail-on lost_check,changed_contract`. Collection errors, a timeout or no tests across all runs exit 2. Successful pairings remain visible after a collection error. Local diagnostics can contain test output. `--repeat 1` speeds up exploratory runs but cannot catch inconsistent repetitions.
+
+Crosscheck checks loaded top-level modules and regular packages against the snapshot to catch some accidental imports from an installed copy. Namespace packages, dynamically unloaded modules and compiled code may evade this check. Use a clean environment.
+
+Use the separate Raven-1 session review to investigate why an agent changed a test. The replay cannot identify intent, prove coverage or establish correctness. A code change that breaks an untested case can pass every combination.
 
 ## Install
 

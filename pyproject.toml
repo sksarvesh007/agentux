@@ -4,12 +4,15 @@ build-backend = "hatchling.build"
 
 [project]
 name = "agentux-kit"
-version = "0.3.0"
+version = "0.4.0"
 description = "Inspect coding sessions and compare task-level outcomes with AgentUX Kit"
 readme = "README.md"
 requires-python = ">=3.10"
 authors = [{name="Sarvesh Khodwe"}]
 dependencies = ["httpx>=0.27,<1"]
+
+[project.optional-dependencies]
+check = ["pytest>=8,<10"]
 
 [project.urls]
 Homepage = "https://sksarvesh007.github.io/agentux/"

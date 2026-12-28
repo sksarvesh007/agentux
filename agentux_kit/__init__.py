@@ -1,6 +1,7 @@
 """Raven-1 developer experience evaluation."""
 
 from .audit import audit
+from .crosscheck import crosscheck
 from .discovery import Session, discover
 from .evaluation import analyze
 from .formats import normalize, scrub
@@ -17,6 +18,7 @@ __all__ = [
     "matrix",
     "analyze",
     "compare",
+    "crosscheck",
     "summarize",
     "normalize",
     "scrub",

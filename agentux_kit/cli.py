@@ -2,17 +2,69 @@
 
 import argparse
 import json
+import sys
 from pathlib import Path
 
 import httpx
 
 from . import analyze, audit, compare, normalize, paired, summarize
+from .crosscheck import LABELS, crosscheck, explain
 from .discovery import discover
 from .local import interactive
 
 
+def _crosscheck(argv: list[str]) -> int:
+    parser = argparse.ArgumentParser(
+        prog="agentux-kit crosscheck",
+        description="Run old and new pytest tests against both versions. Only run trusted code. Temporary copies have your user permissions.",
+    )
+    parser.add_argument(
+        "--challenge",
+        help="Git revision with a historical bug. Try both test versions on it.",
+    )
+    parser.add_argument("--base", default="HEAD", help="Original Git revision")
+    parser.add_argument("--candidate", help="Updated revision (default: working tree)")
+    parser.add_argument(
+        "--target", default="tests", help="Directory or test file under tests/"
+    )
+    parser.add_argument("--repeat", type=int, default=2, help="Runs per pairing")
+    parser.add_argument(
+        "--timeout", type=float, default=120, help="Seconds per pytest invocation"
+    )
+    parser.add_argument("--json", action="store_true", help="Machine-readable result")
+    parser.add_argument(
+        "--fail-on", help="Comma-separated findings, or 'review' for all review flags"
+    )
+    args = parser.parse_args(argv)
+    selected = {s.strip() for s in args.fail_on.split(",")} if args.fail_on else set()
+    if selected - (set(LABELS) | {"review"}):
+        parser.error("Unknown finding. Choose review or " + ", ".join(LABELS))
+    try:
+        report = crosscheck(
+            base=args.base,
+            challenge=args.challenge,
+            candidate=args.candidate,
+            target=args.target,
+            repeat=args.repeat,
+            timeout=args.timeout,
+        )
+    except (OSError, ValueError) as exc:
+        parser.error(str(exc))
+    print(json.dumps(report, indent=2) if args.json else explain(report))
+    if report["errors"]:
+        return 2
+    if "review" in selected and report["flags"]:
+        return 1
+    return int(bool(selected & (report["counts"].keys() | set(report["flags"]))))
+
+
 def main():
-    parser = argparse.ArgumentParser(prog="agentux-kit")
+    if sys.argv[1:2] == ["crosscheck"]:
+        return _crosscheck(sys.argv[2:])
+    parser = argparse.ArgumentParser(
+        prog="agentux-kit",
+        epilog="Use agentux-kit crosscheck --help for pytest change verification.",
+    )
     parser.add_argument(
         "action",
         nargs="?",
