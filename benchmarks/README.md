@@ -46,3 +46,38 @@ Optional live replay uses OPENROUTER_API_KEY. Run `python -m benchmarks.interven
 Run `python -m benchmarks.paired` to fetch two pinned [SWE-bench experiments](https://github.com/SWE-bench/experiments/tree/40f164d5b8f1d249bf95a6df8b74b577fd8e519d/evaluation/verified) and reproduce paired.json. Each row stores an issue ID followed by resolved status, API calls and recorded cost for Claude Opus 4.6, then those fields for Gemini 3 Flash (high). Both used mini-SWE-agent 2.0.0. Across 500 identical issues, 346 were resolved by both, 89 by neither, 32 by Claude alone and 33 by Gemini alone. The cost figures are those of the submissions, not a current price quote. This is a retrospective comparison of public results. No predictions from Raven-1 or new agent runs are involved. The difference does not establish superiority.
 
 Use `agentux-kit paired left.json right.json --fail-on regression` with the two source files referenced by paired.json to obtain individual lost and gained issue IDs.
+
+## Crosscheck
+
+The two experiments use **real historical Python code with deliberately constructed comparisons**. No human or agent submitted the edits as proposed fixes. The samples were selected by hand for runnable test files. They are too small and too selected to measure general precision, prevalence or model quality.
+
+Start at the AgentUX repository root in a fresh environment. Run only repositories you trust. Pytest has the permissions of the current user. The published run used Python 3.13.6, pytest 8.4.2 and two runs per pairing. The clone needs history including the parents of all commits listed in benchmarks/crosscheck.py. Use a full checkout if shallow history is insufficient.
+
+```sh
+python -m pip install -e '.[check]' pytest==8.4.2 click==8.2.1 jinja2==3.1.6
+repos=$(mktemp -d)
+git clone --depth 160 --branch 8.2.1 https://github.com/pallets/click "$repos/click"
+git clone --depth 160 --branch 3.1.6 https://github.com/pallets/jinja "$repos/jinja"
+python -m benchmarks.crosscheck "$repos"
+python -m benchmarks.challenge "$repos"
+python -m unittest tests.test_replays
+```
+
+### Rollbacks
+
+We selected six Click and six Jinja patches. Each changed code and one test file. For each patch we ran the original change, reversed the entire patch and separately reversed just the tests. The reports in docs/crosscheck.json cover **one selected test file per change**. Each report records test IDs, all four states, run count and revisions. A missing target has no collected tests. We treat an error or inconsistent observation as inconclusive.
+
+| Observation, counted by change | Forward | Reverse both | Reverse tests only |
+|---|---:|---:|---:|
+| Updated file passed | 12 | 12 | 11 |
+| Original assertion failed on changed code | 1 | 9 | 0 |
+| Lost check | 0 | 8 | 0 |
+| Both versions rejected the opposite behavior | 1 | 1 | 0 |
+
+The simple baseline of rerunning the original tests already exposes all nine assertion changes. Including runtime errors brings that baseline to 11 full rollbacks. Crosscheck distinguishes changed expectations from disappearing failures. All eight lost checks in this experiment involved removed test IDs. The broad review policy also flags removals in the absence of demonstrated failures. It asks for review on all 12 controls and four forward changes. It is unsuitable as an automatic regression verdict.
+
+### Historical challenges
+
+We selected five tests that had demonstrated an assertion change. In each fixed checkout we loosened an assertion, then independently made a control edit that reversed the comparison operands. Neither variant deletes a test or changes production code. The exact edits are in benchmarks/challenge.py. The four ordinary pairings pass for every targeted case. Two extra pairings run the original and edited tests against the parent of the historical fix. All six states for the targeted tests are saved in docs/challenge.json. The unit of comparison is the edit, even if the test has multiple parameter values.
+
+Four of five looser variants lost at least one historical failure. All five controls retained the original failures. Sorting the lists in the Jinja compiler test still rejected the historical version because the test also checks variable order inside each list element. Repetitions can differ on other systems. A script that ran exactly these historical pairings could obtain the same observations. Replaying a past bug can only tell us about that bug.

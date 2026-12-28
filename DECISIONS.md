@@ -30,3 +30,8 @@
 | Single annotation per benchmark group | Pool all runs into a global accuracy | Public outcomes, live classifier responses and a partial retry pilot measure different quantities. |
 | AgentUX Kit, agentux-kit and agentux_kit | Model-specific name or an unrelated new product name | The short PyPI name belongs to someone else. A model-independent package keeps the existing brand and repository address. |
 | Restore split hero with a credited real raven | Opposing generated racing figures | Keep the install command beside the photograph and retain the interactive research tools below. |
+| Historical challenge with a supplied Git revision | Infer a test weakened from text or silently run arbitrary history | The user chooses a trusted bug. The edited test has to miss a failure the original assertion caught. |
+| Four pairings plus two optional historical pairings | Check only the final suite or rerun the original suite | Original tests alone matched the nine assertion changes. Crossing both versions reveals changed expectations and lets us check which failures disappeared. |
+| Explicit uncertainty and two repetitions | Treat collection errors or unstable failures as proof | A changed import can fail before an assertion runs. Keep successful pairings visible. |
+| Local replay alongside Raven-1 | Ask the model to infer unobserved outcomes | Replay establishes behavior. Session review can suggest reasons for the edit. |
+| Interactive recorded comparisons | Another raw file import or live execution of visitor code | Readers can switch between controls and altered tests without credentials or uploads. |

@@ -12,7 +12,25 @@ with sync_playwright() as p:
     page.goto(sys.argv[1])
     expect(page.locator(".hero img")).to_have_count(1)
     expect(page.locator(".hero img")).to_have_attribute("src", "corvus.jpg")
-    expect(page.locator(".install")).to_contain_text("pip install agentux-kit")
+    expect(page.locator(".install")).to_have_attribute(
+        "data-copy", "python -m pip install 'agentux-kit[check]>=0.4.0'"
+    )
+    page.locator("#replayBug").click()
+    expect(page.locator("#editedResult")).to_have_text("Missed the bug")
+    page.locator('[data-edit="control"]').click()
+    expect(page.locator("#editedResult")).to_have_text("Caught the bug")
+    page.locator('[data-edit="weaker"]').click()
+    page.locator("#bug").select_option(index=4)
+    expect(page.locator("#editedResult")).to_have_text("Caught the bug")
+    expect(page.locator("#change option")).to_have_count(12)
+    expect(page.locator("#crossTable td").nth(1)).to_have_text("Assertion failed")
+    page.locator('[data-trial="control"]').click()
+    expect(page.locator("#crossTable td").nth(1)).to_have_text("Passed")
+    page.locator('[data-trial="forward"]').click()
+    expect(page.locator("#crossTable td").nth(2)).to_have_text("Assertion failed")
+    page.locator('[data-trial="rollback"]').click()
+    page.locator("#change").select_option(index=3)
+    expect(page.locator("#crossStory")).to_contain_text("specification")
     assert page.evaluate(
         "Array.from(document.querySelectorAll('.hero img')).every(i=>i.naturalWidth>0)"
     )

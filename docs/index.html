@@ -3,10 +3,12 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>AgentUX | Find friction in coding agent sessions</title>
+    <title>
+      AgentUX | Check coding agent changes against the original tests
+    </title>
     <meta
       name="description"
-      content="Evaluate coding agent sessions with Raven-1. Inspect tool calls, find unsupported claims and compare behaviour after a fix. Available as a Python library and CLI."
+      content="Would an edited test still catch an old bug? Replay pytest against Git history with AgentUX Kit and review coding sessions with Raven-1."
     />
     <link rel="icon" href="mark.svg" />
     <meta
@@ -16,6 +18,7 @@
     <link rel="stylesheet" href="style.css" />
     <script defer src="app.js"></script>
     <script defer src="paired.js"></script>
+    <script defer src="crosscheck.js"></script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -24,7 +27,7 @@
         ><img src="mark.svg" width="38" height="38" alt="" />AgentUX</a
       >
       <nav id="menu">
-        <a href="#paired">Compare</a><a href="#impact">Impact</a
+        <a href="#challenge">Crosscheck</a><a href="#impact">Impact</a
         ><a href="#report">Explorer</a><a href="#results">Benchmarks</a
         ><a href="#start">Docs</a><a href="#faq">FAQ</a>
       </nav>
@@ -36,7 +39,7 @@
               d="M12 .7A11.5 11.5 0 0 0 8.4 23c.6.1.8-.2.8-.6v-2.2c-3.3.7-4-.8-4-.8-.5-1.4-1.3-1.7-1.3-1.7-1-.8.1-.8.1-.8 1.2 0 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.7.4-1.2.7-1.5-2.6-.3-5.3-1.3-5.3-5.7q0-2 1.2-3.2c-.1-.3-.5-1.5.2-3.1 0 0 1-.4 3.3 1.2a12 12 0 0 1 6 0c2.3-1.6 3.3-1.2 3.3-1.2.7 1.6.3 2.8.2 3.1.8.9 1.2 2 1.2 3.2 0 4.4-2.7 5.4-5.3 5.7.5.4.8 1.2.8 2.3v3.2c0 .4.2.7.8.6A11.5 11.5 0 0 0 12 .7"
             /></svg
           >GitHub</a
-        ><a class="primary" href="#start">Get started</a
+        ><a class="primary" href="#installCheck">Get started</a
         ><button id="burger" aria-controls="menu" aria-expanded="false">
           Menu
         </button>
@@ -57,19 +60,19 @@
           <a class="release" href="https://pypi.org/project/agentux-kit/"
             ><span></span> AgentUX Kit · PyPI</a
           >
-          <h1>
-            See where<br />
-            agents get stuck.
-          </h1>
+          <h1>Did your agent<br />weaken a test?</h1>
           <p>
-            Turn coding sessions into evidence. AgentUX finds
-            repeated mistakes, failed tool calls and claims the logs don’t
-            support.
+            AgentUX runs the original and edited tests against a past bug. See
+            what slipped through, then use Raven-1 to review why your coding
+            agent changed the test.
           </p>
           <div class="actions">
-            <a class="primary" href="#report">Explore a run</a
-            ><button class="install" data-copy="pip install agentux-kit">
-              <code>pip install agentux-kit</code
+            <a class="primary" href="#challenge">See a real example</a
+            ><button
+              class="install"
+              data-copy="python -m pip install 'agentux-kit[check]>=0.4.0'"
+            >
+              <code>Copy install command</code
               ><svg
                 width="17"
                 height="17"
@@ -87,16 +90,175 @@
             </button>
           </div>
           <small
-            >Python 3.10+ &nbsp; · &nbsp; CLI and library &nbsp; · &nbsp;
-            OpenRouter API</small
+            >Python 3.10+ &nbsp; · &nbsp; CLI and library &nbsp; · &nbsp; Local
+            pytest replay</small
           >
         </div>
       </section>
       <div class="proof wrap" aria-label="Recorded benchmark highlights">
-        <a href="#impact"><b>6 of 6</b>Unsupported claims flagged</a>
-        <a href="#results"><b>70 of 72</b>Labels matched on 18 scripted runs</a>
-        <a href="#results"><b>33</b>Raven-1 calls across three libraries</a>
+        <a href="#challenge"><b>10 of 10</b>Test edits passed on fixed code</a>
+        <a href="#challenge"><b>4 of 5</b>Looser checks missed a past bug</a>
+        <a href="#challenge"
+          ><b>5 of 5</b>Equivalent rewrites still caught it</a
+        >
       </div>
+      <section id="challenge" class="wrap block">
+        <div class="heading">
+          <div>
+            <span class="eyebrow">Try a recorded experiment</span>
+            <h2>Would this test still catch the bug?</h2>
+          </div>
+          <p>
+            Click once dropped error messages even when a command exited
+            normally. We changed its test to check only the exit code. Both
+            tests pass on the fixed commit. Try them on the version that had the bug.
+          </p>
+        </div>
+        <div class="crossPanel">
+          <div class="crossControls">
+            <label>Historical bug<select id="bug"></select></label>
+            <div id="variants" role="group" aria-label="Test edit">
+              <button aria-pressed="true" data-edit="weaker">
+                Looser check
+              </button>
+              <button aria-pressed="false" data-edit="control">
+                Equivalent rewrite
+              </button>
+            </div>
+          </div>
+          <div id="assertions">
+            <div>
+              Original test<code id="original"></code
+              ><b id="originalResult"></b>
+            </div>
+            <div>
+              Edited test<code id="edited"></code><b id="editedResult"></b>
+            </div>
+          </div>
+          <div class="links">
+            <button class="primary" id="replayBug" disabled>
+              Replay the bug
+            </button>
+            <a id="bugSource">View the fix on GitHub</a>
+          </div>
+          <p id="bugResult" aria-live="polite">Loading recorded outcomes…</p>
+        </div>
+        <p class="note">
+          We edited five tests in Click and Jinja twice each. All ten edits
+          passed on fixed code. Four looser checks let a historical bug through.
+          All five equivalent rewrites kept catching the bug. These are
+          hand-picked examples with synthetic edits. They measure what changed
+          in each test, not the accuracy of a model.
+        </p>
+        <div class="crossTry" id="installCheck">
+          <h3>Try it in a trusted Python project</h3>
+          <p>
+            After your agent edits a test, run these commands at the Git root
+            with your test dependencies installed. Replace FIX with the commit
+            that fixed a bug. The caret selects its parent. AgentUX runs pytest
+            in temporary copies with your permissions. Use only trusted
+            revisions.
+          </p>
+          <pre><code>python -m pip install 'agentux-kit[check]>=0.4.0'
+agentux-kit crosscheck --challenge FIX^</code></pre>
+          <button id="copyCheck">Copy template</button>
+          <a
+            href="https://github.com/sksarvesh007/agentux#did-the-fix-work-or-did-the-test-change"
+            >Setup and limitations</a
+          >
+        </div>
+      </section>
+      <section id="crosscheck" class="wrap block">
+        <div class="heading">
+          <div>
+            <span class="eyebrow">Crosscheck · Python / pytest</span>
+            <h2>What did the old tests catch?</h2>
+          </div>
+          <p>
+            Click fixed a bug that could swallow an error message. We rolled
+            back the fix and its test. The suite still passed. Switch to the
+            tests-only rollback to see why a missing test alone tells you so
+            little.
+          </p>
+        </div>
+        <div class="crossPanel">
+          <div class="crossControls">
+            <label>Public change<select id="change"></select></label>
+            <div role="group" aria-label="Experiment" id="experiments">
+              <button data-trial="rollback" aria-pressed="true">
+                Undo both
+              </button>
+              <button data-trial="control" aria-pressed="false">
+                Undo tests only
+              </button>
+              <button data-trial="forward" aria-pressed="false">
+                Apply fix
+              </button>
+            </div>
+          </div>
+          <div id="crossData" aria-live="polite">
+            <div id="crossSummary">Loading the recorded test results…</div>
+            <label>Inspect a test<select id="checkName"></select></label>
+            <table id="crossTable">
+              <thead>
+                <tr>
+                  <th scope="col">Test version</th>
+                  <th scope="col">Original code</th>
+                  <th scope="col">Changed code</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Original</th>
+                  <td></td>
+                  <td></td>
+                </tr>
+                <tr>
+                  <th scope="row">Updated</th>
+                  <td></td>
+                  <td></td>
+                </tr>
+              </tbody>
+            </table>
+            <p id="crossStory"></p>
+          </div>
+          <div class="links">
+            <a id="changeSource">Read the original patch</a
+            ><a
+              href="https://github.com/sksarvesh007/agentux/blob/main/benchmarks/README.md#crosscheck"
+              >Reproduce this experiment</a
+            >
+          </div>
+        </div>
+        <div class="crossNotes">
+          <div>
+            <h3>What the experiment showed</h3>
+            <p>
+              We selected 12 historical Click and Jinja changes and ran one test
+              file per change. All 12 full rollbacks passed their own tests. In
+              eight, an original assertion failed and its test disappeared. In
+              one, the tests switched expectations. Three had no such assertion
+              failure.
+            </p>
+          </div>
+          <div>
+            <h3>What a script could catch</h3>
+            <p>
+              Running the original tests on the rollback also catches those
+              nine. The fourth combination shows whether the new tests reject
+              the original behavior. In the 12 tests-only rollbacks, zero
+              original assertions broke. These are controlled replays, not an
+              accuracy estimate for agent patches.
+            </p>
+          </div>
+        </div>
+        <p class="note">
+          If you don’t have a historical bug to try, run
+          <code>agentux-kit crosscheck</code> to compare HEAD with your working
+          tree. It runs both versions of the selected tests against each version
+          of the code.
+        </p>
+      </section>
       <div class="sources wrap">
         <div>
           <span class="eyebrow">Auto-discovery</span><strong>Codex</strong
@@ -377,12 +539,12 @@
         <div class="heading">
           <div>
             <span class="eyebrow">03 &nbsp; / &nbsp; Quickstart</span>
-            <h2>Run it locally.</h2>
+            <h2>Review a session.</h2>
           </div>
           <p>
             Install from
-            <a href="https://pypi.org/project/agentux-kit/">PyPI</a> with
-            Python 3.10 or newer. Set <code>OPENROUTER_API_KEY</code> in your
+            <a href="https://pypi.org/project/agentux-kit/">PyPI</a> with Python
+            3.10 or newer. Set <code>OPENROUTER_API_KEY</code> in your
             environment for analysis. Discovery and comparison work offline.
           </p>
         </div>

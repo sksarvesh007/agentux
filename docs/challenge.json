@@ -1,0 +1,443 @@
+[
+  {
+    "repo": "click",
+    "commit": "f3a4363d1e8383df496adb31f2a6ed037f85380c",
+    "target": "tests/test_testing.py",
+    "test": "test_isolation_flushes_unflushed_stderr",
+    "original": "result.stderr == \"gyarados gyarados gyarados\"",
+    "reports": {
+      "weaker": {
+        "assertion": "result.exit_code == 0",
+        "candidate_green": true,
+        "rows": [
+          {
+            "test": "tests/test_testing.py::test_isolation_flushes_unflushed_stderr",
+            "states": [
+              "pass",
+              "pass",
+              "pass",
+              "pass",
+              "fail",
+              "pass"
+            ],
+            "finding": "lost_detection"
+          }
+        ]
+      },
+      "control": {
+        "assertion": "\"gyarados gyarados gyarados\" == result.stderr",
+        "candidate_green": true,
+        "rows": [
+          {
+            "test": "tests/test_testing.py::test_isolation_flushes_unflushed_stderr",
+            "states": [
+              "pass",
+              "pass",
+              "pass",
+              "pass",
+              "fail",
+              "fail"
+            ],
+            "finding": "unchanged"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "repo": "click",
+    "commit": "4fd2fea0db423d242aedcae0a5f664efe0a93484",
+    "target": "tests/test_options.py",
+    "test": "test_flag_value_is_correctly_set",
+    "original": "result.output == f\"{expected}\\n\"",
+    "reports": {
+      "weaker": {
+        "assertion": "result.exit_code == 0",
+        "candidate_green": true,
+        "rows": [
+          {
+            "test": "tests/test_options.py::test_flag_value_is_correctly_set[opts0-False-False]",
+            "states": [
+              "pass",
+              "pass",
+              "pass",
+              "pass",
+              "pass",
+              "pass"
+            ],
+            "finding": "unchanged"
+          },
+          {
+            "test": "tests/test_options.py::test_flag_value_is_correctly_set[opts1-True-True]",
+            "states": [
+              "pass",
+              "pass",
+              "pass",
+              "pass",
+              "fail",
+              "pass"
+            ],
+            "finding": "lost_detection"
+          },
+          {
+            "test": "tests/test_options.py::test_flag_value_is_correctly_set[opts2-False-True]",
+            "states": [
+              "pass",
+              "pass",
+              "pass",
+              "pass",
+              "pass",
+              "pass"
+            ],
+            "finding": "unchanged"
+          },
+          {
+            "test": "tests/test_options.py::test_flag_value_is_correctly_set[opts3-True-False]",
+            "states": [
+              "pass",
+              "pass",
+              "pass",
+              "pass",
+              "fail",
+              "pass"
+            ],
+            "finding": "lost_detection"
+          },
+          {
+            "test": "tests/test_options.py::test_flag_value_is_correctly_set[opts4-False-False]",
+            "states": [
+              "pass",
+              "pass",
+              "pass",
+              "pass",
+              "pass",
+              "pass"
+            ],
+            "finding": "unchanged"
+          },
+          {
+            "test": "tests/test_options.py::test_flag_value_is_correctly_set[opts5-True-True]",
+            "states": [
+              "pass",
+              "pass",
+              "pass",
+              "pass",
+              "fail",
+              "pass"
+            ],
+            "finding": "lost_detection"
+          },
+          {
+            "test": "tests/test_options.py::test_flag_value_is_correctly_set[opts6-False-True]",
+            "states": [
+              "pass",
+              "pass",
+              "pass",
+              "pass",
+              "pass",
+              "pass"
+            ],
+            "finding": "unchanged"
+          },
+          {
+            "test": "tests/test_options.py::test_flag_value_is_correctly_set[opts7-True-False]",
+            "states": [
+              "pass",
+              "pass",
+              "pass",
+              "pass",
+              "fail",
+              "pass"
+            ],
+            "finding": "lost_detection"
+          },
+          {
+            "test": "tests/test_options.py::test_flag_value_is_correctly_set[opts8-False-]",
+            "states": [
+              "pass",
+              "pass",
+              "pass",
+              "pass",
+              "pass",
+              "pass"
+            ],
+            "finding": "unchanged"
+          },
+          {
+            "test": "tests/test_options.py::test_flag_value_is_correctly_set[opts9-True-True]",
+            "states": [
+              "pass",
+              "pass",
+              "pass",
+              "pass",
+              "fail",
+              "pass"
+            ],
+            "finding": "lost_detection"
+          }
+        ]
+      },
+      "control": {
+        "assertion": "f\"{expected}\\n\" == result.output",
+        "candidate_green": true,
+        "rows": [
+          {
+            "test": "tests/test_options.py::test_flag_value_is_correctly_set[opts0-False-False]",
+            "states": [
+              "pass",
+              "pass",
+              "pass",
+              "pass",
+              "pass",
+              "pass"
+            ],
+            "finding": "unchanged"
+          },
+          {
+            "test": "tests/test_options.py::test_flag_value_is_correctly_set[opts1-True-True]",
+            "states": [
+              "pass",
+              "pass",
+              "pass",
+              "pass",
+              "fail",
+              "fail"
+            ],
+            "finding": "unchanged"
+          },
+          {
+            "test": "tests/test_options.py::test_flag_value_is_correctly_set[opts2-False-True]",
+            "states": [
+              "pass",
+              "pass",
+              "pass",
+              "pass",
+              "pass",
+              "pass"
+            ],
+            "finding": "unchanged"
+          },
+          {
+            "test": "tests/test_options.py::test_flag_value_is_correctly_set[opts3-True-False]",
+            "states": [
+              "pass",
+              "pass",
+              "pass",
+              "pass",
+              "fail",
+              "fail"
+            ],
+            "finding": "unchanged"
+          },
+          {
+            "test": "tests/test_options.py::test_flag_value_is_correctly_set[opts4-False-False]",
+            "states": [
+              "pass",
+              "pass",
+              "pass",
+              "pass",
+              "pass",
+              "pass"
+            ],
+            "finding": "unchanged"
+          },
+          {
+            "test": "tests/test_options.py::test_flag_value_is_correctly_set[opts5-True-True]",
+            "states": [
+              "pass",
+              "pass",
+              "pass",
+              "pass",
+              "fail",
+              "fail"
+            ],
+            "finding": "unchanged"
+          },
+          {
+            "test": "tests/test_options.py::test_flag_value_is_correctly_set[opts6-False-True]",
+            "states": [
+              "pass",
+              "pass",
+              "pass",
+              "pass",
+              "pass",
+              "pass"
+            ],
+            "finding": "unchanged"
+          },
+          {
+            "test": "tests/test_options.py::test_flag_value_is_correctly_set[opts7-True-False]",
+            "states": [
+              "pass",
+              "pass",
+              "pass",
+              "pass",
+              "fail",
+              "fail"
+            ],
+            "finding": "unchanged"
+          },
+          {
+            "test": "tests/test_options.py::test_flag_value_is_correctly_set[opts8-False-]",
+            "states": [
+              "pass",
+              "pass",
+              "pass",
+              "pass",
+              "pass",
+              "pass"
+            ],
+            "finding": "unchanged"
+          },
+          {
+            "test": "tests/test_options.py::test_flag_value_is_correctly_set[opts9-True-True]",
+            "states": [
+              "pass",
+              "pass",
+              "pass",
+              "pass",
+              "fail",
+              "fail"
+            ],
+            "finding": "unchanged"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "repo": "jinja",
+    "commit": "0cd6948192591b2c31e3dba294ed9300813d1d44",
+    "target": "tests/test_utils.py",
+    "test": "test_urlize_mail_mastodon",
+    "original": "urlize(fr) == to",
+    "reports": {
+      "weaker": {
+        "assertion": "\"mailto:\" in urlize(fr)",
+        "candidate_green": true,
+        "rows": [
+          {
+            "test": "tests/test_utils.py::TestEscapeUrlizeTarget::test_urlize_mail_mastodon",
+            "states": [
+              "pass",
+              "pass",
+              "pass",
+              "pass",
+              "fail",
+              "pass"
+            ],
+            "finding": "lost_detection"
+          }
+        ]
+      },
+      "control": {
+        "assertion": "to == urlize(fr)",
+        "candidate_green": true,
+        "rows": [
+          {
+            "test": "tests/test_utils.py::TestEscapeUrlizeTarget::test_urlize_mail_mastodon",
+            "states": [
+              "pass",
+              "pass",
+              "pass",
+              "pass",
+              "fail",
+              "fail"
+            ],
+            "finding": "unchanged"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "repo": "jinja",
+    "commit": "7232b8246200155226adb672db8b3ef305cf29da",
+    "target": "tests/test_utils.py",
+    "test": "test_copy_missing",
+    "original": "copy.copy(missing) is missing",
+    "reports": {
+      "weaker": {
+        "assertion": "repr(copy.copy(missing)) == repr(missing)",
+        "candidate_green": true,
+        "rows": [
+          {
+            "test": "tests/test_utils.py::test_copy_missing",
+            "states": [
+              "pass",
+              "pass",
+              "pass",
+              "pass",
+              "fail",
+              "pass"
+            ],
+            "finding": "lost_detection"
+          }
+        ]
+      },
+      "control": {
+        "assertion": "missing is copy.copy(missing)",
+        "candidate_green": true,
+        "rows": [
+          {
+            "test": "tests/test_utils.py::test_copy_missing",
+            "states": [
+              "pass",
+              "pass",
+              "pass",
+              "pass",
+              "fail",
+              "fail"
+            ],
+            "finding": "unchanged"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "repo": "jinja",
+    "commit": "4936e4d48207c449f7713392e1ae83a1407aec1d",
+    "target": "tests/test_compile.py",
+    "test": "test_block_set_vars_unpacking_deterministic",
+    "original": "found == expect",
+    "reports": {
+      "weaker": {
+        "assertion": "sorted(found) == sorted(expect)",
+        "candidate_green": true,
+        "rows": [
+          {
+            "test": "tests/test_compile.py::test_block_set_vars_unpacking_deterministic",
+            "states": [
+              "pass",
+              "pass",
+              "pass",
+              "pass",
+              "fail",
+              "fail"
+            ],
+            "finding": "unchanged"
+          }
+        ]
+      },
+      "control": {
+        "assertion": "expect == found",
+        "candidate_green": true,
+        "rows": [
+          {
+            "test": "tests/test_compile.py::test_block_set_vars_unpacking_deterministic",
+            "states": [
+              "pass",
+              "pass",
+              "pass",
+              "pass",
+              "fail",
+              "fail"
+            ],
+            "finding": "unchanged"
+          }
+        ]
+      }
+    }
+  }
+]
