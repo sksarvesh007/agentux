@@ -34,6 +34,7 @@ Custom CLI studies measure first choices only. For verification and retries, pas
 import json
 from agentux_kit import Task, cli_agent, metrics, study
 
+
 def verify(task, product, args):
     if set(args) != {"sort_keys"} or type(args["sort_keys"]) is not bool:
         return False, "Supply a boolean sort_keys argument."
@@ -41,6 +42,7 @@ def verify(task, product, args):
     options = args if product == "json.dumps" else {}
     result = encode({"z": 1, "a": 2}, **options)
     return result == '{"a": 2, "z": 1}', "Checked alphabetical key order."
+
 
 runs = study(
     [Task("sort", "Encode a dictionary with sorted keys. Supply only sort_keys.")],
