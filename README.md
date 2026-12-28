@@ -2,11 +2,7 @@
 
 [![Checks](https://github.com/sksarvesh007/agentux/actions/workflows/ci.yml/badge.svg)](https://github.com/sksarvesh007/agentux/actions/workflows/ci.yml)
 
-AgentUX Kit reviews Codex and Claude Code sessions. If the agent says a command worked, check the recorded result and see whether it recovered from an earlier failure.
-
-[Copy a prompt for your coding agent](https://sksarvesh007.github.io/agentux/#prompt) · [Agent instructions](https://sksarvesh007.github.io/agentux/llms.txt) · [Try three examples](https://sksarvesh007.github.io/agentux/#demo)
-
-Run an offline audit to count failures and consecutive repeated calls. For a review of the agent’s final answer, use the interactive Raven-1 report with OpenRouter. Neither mode runs your tests.
+Find where a coding agent struggled with an SDK, what evidence supports the diagnosis and whether the same friction returns after a change.
 
 [Explore a recorded run](https://sksarvesh007.github.io/agentux/#report) · [Benchmark](https://sksarvesh007.github.io/agentux/#results) · [Reproduce the results](benchmarks/) · [Decisions](DECISIONS.md)
 
