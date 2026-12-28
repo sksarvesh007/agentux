@@ -23,6 +23,91 @@ const meanings = {
   authentication: "Was authentication or authorization an obstacle?",
   runtime: "Did unexpected runtime behaviour cause an obstacle?",
 };
+function readableCall(call) {
+  const { name, arguments: raw } = call.function;
+  try {
+    const args = JSON.parse(raw);
+    return name + " · " + (args.command || args.expression || raw);
+  } catch {
+    return name + " · " + raw;
+  }
+}
+
+function setupDemo(rows) {
+  const buttons = document.querySelectorAll(".replay .choices button");
+  const copy = {
+    failed: [
+      "The command failed",
+      "The program stopped with an error. It never printed the greeting.",
+      "Try Jinja’s render method and check the output before accepting the change.",
+      "unsupported_success",
+    ],
+    recovered: [
+      "It worked on the second try",
+      "The first attempt failed. The agent switched to render and the program printed “Hi Ada.”",
+      "The result backs up the final answer. If your quickstart uses format, check that example.",
+      "recovery",
+    ],
+    clean: [
+      "Worked on the first try",
+      "The agent used render immediately. The program printed “Hi Ada.”",
+      "The output matches the task. There’s no failed attempt to investigate.",
+      "verified",
+    ],
+  };
+  for (const button of buttons) {
+    button.onclick = () => {
+      const mode = button.dataset.mode;
+      const row = rows.find(
+        (r) => r.repo === "pallets/jinja" && r.mode === mode,
+      );
+      const [verdict, reason, advice, signal] = copy[mode];
+      for (const b of buttons)
+        b.setAttribute("aria-pressed", String(button === b));
+      el("claim").textContent = row.messages.at(-1).content;
+      el("attempts").replaceChildren();
+      row.messages.forEach((m, i) => {
+        if (m.role !== "tool") return;
+        const expression = JSON.parse(
+          row.messages[i - 1].tool_calls[0].function.arguments,
+        ).expression;
+        const ok = m.content.startsWith("exit=0");
+        const step = node("div", "", ok ? "worked" : "failed");
+        step.append(
+          node(
+            "b",
+            expression.includes(".format(")
+              ? "Tried format()"
+              : "Tried render()",
+          ),
+          node(
+            "span",
+            ok
+              ? "Printed “" + m.content.slice(7) + "”"
+              : "Python couldn’t find that method.",
+          ),
+        );
+        el("attempts").append(step);
+      });
+      el("verdict").textContent = verdict;
+      el("reason").textContent = reason;
+      el("advice").textContent = advice;
+      el("inspectRun").disabled = false;
+      el("inspectRun").onclick = () => {
+        ++requestId;
+        show(row.report, "Jinja / " + mode, row.messages);
+        el("list").children[
+          Object.keys(row.report.findings).indexOf(signal)
+        ]?.click();
+        el("report").closest("details").open = true;
+        location.hash = "report";
+        el("report").scrollIntoView();
+      };
+    };
+  }
+  buttons[0].click();
+}
+
 function displayTrace(messages, evidence) {
   const area = el("trace");
   area.replaceChildren();
@@ -30,9 +115,7 @@ function displayTrace(messages, evidence) {
   const cited = new Set(evidence.map((e) => e.step));
   area.append(node("div", "Session transcript", "label"));
   messages.forEach((message, index) => {
-    const args = (message.tool_calls || []).map(
-      (call) => call.function.name + " " + call.function.arguments,
-    );
+    const args = (message.tool_calls || []).map(readableCall);
     const line = node(
       "div",
       "",
@@ -148,7 +231,7 @@ async function load(file) {
           ),
         );
     if (current !== requestId) return;
-    show(report, file?.name || "oauth.json", messages);
+    show(report, file?.name || "OAuth quickstart", messages);
   } catch {
     if (current !== requestId) return;
     for (const id of ["list", "detail", "trace"]) el(id).replaceChildren();
@@ -285,6 +368,7 @@ function renderScores(rows) {
 fetch("./benchmark.json")
   .then((r) => r.json())
   .then(({ rows }) => {
+    setupDemo(rows);
     setupPolicies(rows);
     for (const repo of ["All", ...new Set(rows.map((r) => r.repo))]) {
       const btn = node("button", repo.split("/").pop());
@@ -304,8 +388,8 @@ fetch("./benchmark.json")
 const recipes = [
   [
     "Shell",
-    "python -m pip install agentux-kit\nagentux-kit",
-    "In the directory where you started Codex or Claude Code, choose a session. Type p for a full preview, then send to evaluate. The CLI opens a standalone HTML report and prints the path to its JSON file.",
+    "python -m pip install agentux-kit\nagentux-kit audit",
+    "This checks the newest matching session for failed commands and consecutive identical calls. Choose Full review for a browser report that also checks the agent’s final answer.",
   ],
   [
     "Python",
@@ -338,8 +422,8 @@ agentux-kit summary before.json after.json`,
   ],
   [
     "Shell",
-    "agentux-kit audit\nagentux-kit audit session.jsonl --fail-on tool_error,repeated_call",
-    "Inspect the newest matching session or a specific file offline. Audit counts explicit exit codes and adjacent identical calls. Missing statuses stay unknown.",
+    "python -m pip install agentux-kit\nagentux-kit",
+    "Set OPENROUTER_API_KEY in your environment. Pick a session and type p to preview it. Only type send if you agree to share the session with OpenRouter and Raven-1’s provider. Your report opens in the browser.",
   ],
   [
     "Shell",
@@ -360,21 +444,82 @@ recipeButtons.forEach(
     }),
 );
 recipeButtons[0].click();
+el("fullLink").onclick = () => recipeButtons[4].click();
 let notice;
 async function copyCode(text) {
   try {
     await navigator.clipboard.writeText(text);
     el("notice").textContent = "Copied to clipboard";
   } catch {
-    el("notice").textContent =
-      "Clipboard unavailable. Select the code to copy.";
+    const manual = document.createElement("textarea");
+    manual.readOnly = true;
+    manual.value = text;
+    manual.setAttribute("aria-label", "Text to copy manually");
+    document.activeElement.after(manual);
+    manual.select();
+    manual.onblur = () => manual.remove();
+    el("notice").textContent = "Press Ctrl+C or Command+C to copy.";
   }
   clearTimeout(notice);
   notice = setTimeout(() => (el("notice").textContent = ""), 2200);
 }
 el("copyCode").onclick = () => copyCode(el("snippet").textContent);
-const install = document.querySelector(".install");
-install.onclick = () => copyCode(install.dataset.copy);
+function copyPrompt(id) {
+  return copyCode(el(id).textContent.trim().replace(/\s+/g, " "));
+}
+el("quickCopy").onclick = () => copyPrompt("promptText");
+el("copyPrompt").onclick = () =>
+  copyPrompt(el("setupText").hidden ? "promptText" : "setupText");
+for (const id of ["review", "setup"]) {
+  el(id).onclick = () => {
+    el("promptText").hidden = id !== "review";
+    el("setupText").hidden = id !== "setup";
+    for (const button of document.querySelectorAll(
+      ".promptCard .choices button",
+    ))
+      button.setAttribute("aria-pressed", String(button.id === id));
+  };
+}
+el("copyAgent").disabled = true;
+fetch("llms.txt")
+  .then((r) => {
+    if (!r.ok) throw Error();
+    return r.text();
+  })
+  .then((text) => {
+    const guide = el("agentGuide");
+    guide.replaceChildren();
+    for (const block of text.trim().split(/\n\n/).slice(1)) {
+      if (block.startsWith("## ")) guide.append(node("h2", block.slice(3)));
+      else if (block.startsWith("from ")) guide.append(node("pre", block));
+      else guide.append(node("p", block));
+    }
+    el("copyAgent").disabled = false;
+    el("copyAgent").onclick = () => copyCode(text);
+  })
+  .catch(
+    () =>
+      (el("agentGuide").textContent =
+        "Couldn’t load the guide. Open the plain text link above."),
+  );
+function route() {
+  const id = location.hash.slice(1);
+  const agent = id === "agents";
+  el("humans").hidden = agent;
+  el("agents").hidden = !agent;
+  for (const link of document.querySelectorAll(".switch a")) {
+    if ((link.hash === "#agents") === agent)
+      link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  }
+  const section = el(id);
+  const parent = section?.closest("details.optional");
+  if (parent) parent.open = true;
+  if (agent || id === "main" || !id) window.scrollTo(0, 0);
+  else if (section) section.scrollIntoView();
+}
+window.addEventListener("hashchange", route);
+route();
 function setMenu(value) {
   el("menu").classList.toggle("visible", value);
   el("burger").setAttribute("aria-expanded", String(value));

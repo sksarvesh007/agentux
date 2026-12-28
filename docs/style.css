@@ -1077,3 +1077,261 @@ button:disabled {
     padding-inline: 9px;
   }
 }
+[hidden] {
+  display: none !important;
+}
+.switch {
+  display: flex;
+  gap: 3px;
+  padding: 4px;
+  border-radius: 30px;
+  background: #f0f1f5;
+  font-size: 14px;
+}
+.switch a {
+  padding: 7px 14px;
+  border-radius: 28px;
+}
+.switch [aria-current] {
+  background: white;
+  box-shadow: 0 1px 5px #20234222;
+}
+#demo {
+  border-top: 1px solid var(--line);
+  padding-top: 56px;
+}
+.replay {
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  overflow: hidden;
+  background: var(--light);
+}
+.choices {
+  display: flex;
+  gap: 6px;
+  padding: 15px 24px;
+}
+.choices button {
+  background: transparent;
+  border-color: transparent;
+}
+.choices [aria-pressed="true"] {
+  background: white;
+  border-color: var(--line);
+  box-shadow: 0 2px 6px #2425370c;
+}
+.split,
+#prompt,
+.options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.history,
+.decision,
+.promptCard {
+  padding: clamp(22px, 3vw, 46px);
+}
+.history {
+  background: white;
+}
+.split h3 {
+  margin: 10px 0 30px;
+  font-size: clamp(24px, 2.4vw, 34px);
+  letter-spacing: -0.045em;
+}
+.decision {
+  background: #142655;
+  color: white;
+}
+.decision p,
+.decision .eyebrow {
+  color: #ecf0ff;
+  margin-bottom: 16px;
+}
+#inspectRun {
+  color: var(--text);
+  margin-top: 8px;
+}
+#attempts > div {
+  margin-top: 12px;
+  border-left: 3px solid #138258;
+  padding-left: 15px;
+}
+#attempts .failed {
+  border-color: #d95328;
+}
+#attempts span {
+  display: block;
+  color: var(--muted);
+}
+#prompt {
+  gap: 6%;
+  align-items: center;
+  padding-top: 64px;
+}
+#prompt h2 {
+  max-width: 470px;
+  margin-bottom: 20px;
+}
+.promptCard {
+  border-radius: 20px;
+  background: #eff4ff;
+}
+.promptCard p {
+  color: var(--text);
+  margin-bottom: 22px;
+  font-size: 17px;
+}
+.options {
+  gap: 12px;
+}
+.options article {
+  padding: 26px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+.options article:last-child {
+  background: #eff4ff;
+  border-color: #d3dffa;
+}
+.options h3 {
+  margin: 0;
+  font-size: 21px;
+}
+.options a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.options p {
+  color: var(--text);
+  font-weight: 600;
+  margin: 16px 0 4px;
+}
+.options span {
+  color: var(--muted);
+}
+#evidence {
+  padding-bottom: 42px;
+}
+#evidence p {
+  margin-top: 20px;
+  max-width: 740px;
+  font-size: 18px;
+}
+.optional > summary {
+  padding: 25px 0;
+}
+.optional > .block {
+  padding: 30px 0 60px;
+}
+.optional p {
+  padding-bottom: 0;
+}
+.optional[open] > summary {
+  color: var(--blue);
+}
+details[open] details:not([open]) summary:after {
+  content: "+";
+}
+#agents {
+  padding: 60px 0;
+}
+#agentGuide {
+  max-width: 800px;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+#agentGuide h2 {
+  font-size: 32px;
+  margin: 38px 0 18px;
+}
+#agentGuide p {
+  white-space: pre-line;
+  margin: 14px 0;
+}
+#agentGuide pre {
+  padding: 22px;
+  border-radius: 12px;
+  white-space: pre-wrap;
+  background: #101a30;
+  color: white;
+  font: 14px/1.65 monospace;
+}
+.promptCard .choices {
+  padding: 0;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+.promptCard .choices button {
+  padding: 10px;
+}
+#promptText,
+#setupText {
+  overflow-wrap: anywhere;
+}
+#evidence h2 {
+  max-width: 900px;
+}
+textarea {
+  max-width: 100%;
+  height: 120px;
+}
+@media (max-width: 1050px) {
+  header nav {
+    gap: 15px;
+  }
+  .git {
+    display: none;
+  }
+}
+@media (max-width: 800px) {
+  .split,
+  #prompt,
+  .options {
+    grid-template-columns: 1fr;
+  }
+  #prompt {
+    gap: 24px;
+  }
+  #demo {
+    padding-top: 36px;
+  }
+  .choices {
+    padding: 10px;
+    justify-content: center;
+  }
+  .choices button {
+    flex: 1;
+    padding: 12px 6px;
+  }
+  .switch a {
+    padding: 7px 9px;
+    font-size: 13px;
+  }
+  header .brand {
+    font-size: 20px;
+  }
+  header .brand img {
+    width: 26px;
+    height: 26px;
+  }
+}
+@media (max-width: 420px) {
+  header .brand img {
+    display: none;
+  }
+  header .toplinks {
+    gap: 5px;
+  }
+  #burger {
+    font-size: 12px;
+    padding: 9px 6px;
+  }
+  .switch a {
+    padding: 7px;
+  }
+}
+#fullLink {
+  color: var(--blue);
+  text-decoration: underline;
+}

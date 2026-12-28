@@ -30,3 +30,13 @@
 | Single annotation per benchmark group | Pool all runs into a global accuracy | Public outcomes, live classifier responses and a partial retry pilot measure different quantities. |
 | AgentUX Kit, agentux-kit and agentux_kit | Model-specific name or an unrelated new product name | The short PyPI name belongs to someone else. A model-independent package keeps the existing brand and repository address. |
 | Restore split hero with a credited real raven | Opposing generated racing figures | Keep the install command beside the photograph and retain the interactive research tools below. |
+
+## Human and agent views
+
+| Choice | Alternatives considered | Why |
+|---|---|---|
+| One homepage with a Humans / Agents switch and a separate plain-text guide | Separate domain or user-agent detection | Visitors can switch explicitly. Tools can read the guide without executing scripts. |
+| A copyable review prompt and a separate project setup prompt | Install command as the only starting point | People can ask for a review in the same chat. Changing the project requires choosing the setup prompt. |
+| Three Jinja sessions with identical final answers | Leading with a benchmark or the raw report viewer | The visible difference between an error, a recovery and a clean run explains the review. |
+| Local audit first and a named full review option | Automatically submitting the latest session | The newest session might be the wrong one. People can check the selected session before sharing content. |
+| Expandable reports and benchmarks with direct links | Showing every dataset and experiment on the landing page | Keep the evidence accessible without requiring a reader to interpret files. |

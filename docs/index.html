@@ -3,15 +3,21 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>AgentUX | Find friction in coding agent sessions</title>
+    <title>AgentUX | Review Codex and Claude Code sessions</title>
     <meta
       name="description"
-      content="Evaluate coding agent sessions with Raven-1. Inspect tool calls, find unsupported claims and compare behaviour after a fix. Available as a Python library and CLI."
+      content="AgentUX is a Python tool that reviews past Codex and Claude Code sessions. See which commands failed, how the agent recovered and whether the results support its final answer."
     />
     <link rel="icon" href="mark.svg" />
     <meta
       property="og:image"
       content="https://sksarvesh007.github.io/agentux/corvus.jpg"
+    />
+    <link
+      rel="alternate"
+      type="text/plain"
+      href="llms.txt"
+      title="Agent instructions"
     />
     <link rel="stylesheet" href="style.css" />
     <script defer src="app.js"></script>
@@ -24,9 +30,8 @@
         ><img src="mark.svg" width="38" height="38" alt="" />AgentUX</a
       >
       <nav id="menu">
-        <a href="#paired">Compare</a><a href="#impact">Impact</a
-        ><a href="#report">Explorer</a><a href="#results">Benchmarks</a
-        ><a href="#start">Docs</a><a href="#faq">FAQ</a>
+        <a href="#demo">Example</a><a href="#compare">Why AgentUX?</a
+        ><a href="#evidence">Evidence</a><a href="#faq">FAQ</a>
       </nav>
       <div class="toplinks">
         <a class="git" href="https://github.com/sksarvesh007/agentux"
@@ -36,437 +41,579 @@
               d="M12 .7A11.5 11.5 0 0 0 8.4 23c.6.1.8-.2.8-.6v-2.2c-3.3.7-4-.8-4-.8-.5-1.4-1.3-1.7-1.3-1.7-1-.8.1-.8.1-.8 1.2 0 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.7.4-1.2.7-1.5-2.6-.3-5.3-1.3-5.3-5.7q0-2 1.2-3.2c-.1-.3-.5-1.5.2-3.1 0 0 1-.4 3.3 1.2a12 12 0 0 1 6 0c2.3-1.6 3.3-1.2 3.3-1.2.7 1.6.3 2.8.2 3.1.8.9 1.2 2 1.2 3.2 0 4.4-2.7 5.4-5.3 5.7.5.4.8 1.2.8 2.3v3.2c0 .4.2.7.8.6A11.5 11.5 0 0 0 12 .7"
             /></svg
           >GitHub</a
-        ><a class="primary" href="#start">Get started</a
-        ><button id="burger" aria-controls="menu" aria-expanded="false">
+        >
+        <div class="switch" role="group" aria-label="Audience">
+          <a href="#main" aria-current="page">Humans</a
+          ><a href="#agents">Agents</a>
+        </div>
+        <button id="burger" aria-controls="menu" aria-expanded="false">
           Menu
         </button>
       </div>
     </header>
     <main id="main">
-      <section class="hero wrap">
-        <div class="art">
-          <img
-            src="corvus.jpg"
-            width="1024"
-            height="1024"
-            alt="A raven in flight against a clear blue sky."
-            fetchpriority="high"
-          />
+      <noscript
+        ><p class="wrap">
+          Read the <a href="llms.txt">plain-text agent guide</a> for
+          installation and local checks. Enable JavaScript to use the
+          interactive examples.
+        </p></noscript
+      >
+      <section id="agents" class="wrap" hidden>
+        <span class="eyebrow">AgentUX Kit / Agent instructions</span>
+        <h1>Review a coding session</h1>
+        <p>
+          For Codex and Claude Code. Start with the local check. Ask before
+          sharing any session with a model provider.
+        </p>
+        <div class="actions">
+          <button class="primary" id="copyAgent">Copy instructions</button
+          ><a href="llms.txt">Plain text</a>
         </div>
-        <div class="intro">
-          <a class="release" href="https://pypi.org/project/agentux-kit/"
-            ><span></span> AgentUX Kit · PyPI</a
-          >
-          <h1>
-            See where<br />
-            agents get stuck.
-          </h1>
-          <p>
-            Turn coding sessions into evidence. AgentUX finds
-            repeated mistakes, failed tool calls and claims the logs don’t
-            support.
+        <div id="agentGuide">Loading instructions…</div>
+      </section>
+      <div id="humans">
+        <section class="hero wrap">
+          <div class="art">
+            <img
+              src="corvus.jpg"
+              width="1024"
+              height="1024"
+              alt="A raven in flight against a clear blue sky."
+              fetchpriority="high"
+            />
+          </div>
+          <div class="intro">
+            <a class="release" href="https://pypi.org/project/agentux-kit/"
+              ><span></span> AgentUX Kit · PyPI</a
+            >
+            <h1>Did your agent<br />really finish?</h1>
+            <p>
+              AgentUX is a Python tool that reviews Codex and Claude Code
+              sessions. When your agent says “tests passed,” it helps you find
+              the command and check the result.
+            </p>
+            <div class="actions">
+              <button class="primary" id="quickCopy">Copy review prompt</button
+              ><a href="#demo">See an example</a>
+            </div>
+            <small
+              >Paste into your coding chat. No file upload or API key needed for
+              this check.</small
+            >
+          </div>
+        </section>
+        <section id="demo" class="wrap">
+          <div class="heading">
+            <div>
+              <span class="eyebrow">Try the example</span>
+              <h2>What happened before “done”?</h2>
+            </div>
+            <p>
+              The task was simple. Print “Hi Ada.” All three sessions ended with
+              the same message. Try switching between them.
+            </p>
+          </div>
+          <div class="replay">
+            <div
+              class="choices"
+              role="group"
+              aria-label="Choose a recorded run"
+            >
+              <button data-mode="failed" aria-pressed="true">Run 1</button>
+              <button data-mode="recovered" aria-pressed="false">Run 2</button>
+              <button data-mode="clean" aria-pressed="false">Run 3</button>
+            </div>
+            <div class="split">
+              <div class="history">
+                <span class="eyebrow">Agent’s final answer</span>
+                <h3 id="claim">Task completed successfully.</h3>
+                <span class="eyebrow">What happened before that</span>
+                <div id="attempts">Loading recorded steps…</div>
+              </div>
+              <div class="decision" aria-live="polite">
+                <span class="eyebrow">AgentUX review</span>
+                <h3 id="verdict"></h3>
+                <p id="reason"></p>
+                <p id="advice"></p>
+                <button id="inspectRun" disabled>
+                  Inspect the cited steps
+                </button>
+              </div>
+            </div>
+          </div>
+          <p class="note">
+            We scripted these Jinja sessions. Raven-1 reviewed them and we wrote
+            the explanations. The local check only counts errors and repeated
+            calls. For a review like this one, use
+            <a href="#start" id="fullLink">Full review</a> with an OpenRouter
+            key.
           </p>
-          <div class="actions">
-            <a class="primary" href="#report">Explore a run</a
-            ><button class="install" data-copy="pip install agentux-kit">
-              <code>pip install agentux-kit</code
-              ><svg
-                width="17"
-                height="17"
-                viewBox="0 0 20 20"
-                stroke="currentColor"
-                stroke-width="1.5"
-                fill="none"
-                aria-hidden="true"
+        </section>
+        <section class="wrap" id="prompt">
+          <div>
+            <span class="eyebrow">Try it on your project</span>
+            <h2>Ask for a review.</h2>
+            <p>
+              Paste the review prompt into the chat where you gave the task. For
+              a command you can reuse in the project, choose “Add to project.”
+            </p>
+          </div>
+          <div class="promptCard">
+            <div class="choices" role="group" aria-label="Choose a prompt">
+              <button id="review" aria-pressed="true">Review this task</button
+              ><button id="setup" aria-pressed="false">Add to project</button>
+            </div>
+            <p id="promptText">
+              Review the work you just did in this project. Follow the local
+              check at https://sksarvesh007.github.io/agentux/llms.txt using
+              agentux-kit audit. Confirm you found this session. Keep the logs
+              private. Check any failures or repeated calls and run relevant
+              tests if safe. Tell me in plain English what worked, what failed
+              and what you couldn’t verify. Don’t edit my project.
+            </p>
+            <p id="setupText" hidden>
+              Add a local session review command to this project using
+              agentux-kit. Read https://sksarvesh007.github.io/agentux/llms.txt
+              first. Follow our existing development tooling and keep this
+              optional. Have the command run agentux-kit audit in the project
+              directory and summarize failed calls, repeats and unknown results
+              in plain English. Handle missing sessions. Add tests with fake
+              data, run them and document the command. Never commit logs or send
+              sessions to a service.
+            </p>
+            <button class="primary" id="copyPrompt">Copy prompt</button>
+          </div>
+        </section>
+        <section class="wrap block" id="compare">
+          <div class="heading">
+            <div>
+              <span class="eyebrow">Choosing a tool</span>
+              <h2>When is this useful?</h2>
+            </div>
+            <p>
+              You can read a short chat yourself. On a long task, AgentUX helps
+              you find the few steps worth checking before you accept the work.
+            </p>
+          </div>
+          <div class="options">
+            <article>
+              <h3>Tests and CI</h3>
+              <p>Does the code work?</p>
+              <span
+                >Run your test suite for that answer. A passing test today can’t
+                tell you whether the agent ran it before saying “done.”</span
               >
-                <rect x="7" y="7" width="11" height="11" rx="2" />
-                <path
-                  d="M4 13H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v1"
-                />
-              </svg>
-            </button>
+            </article>
+            <article>
+              <h3>
+                <a href="https://github.com/EthanShi/codex-session-viewer"
+                  >Session viewers</a
+                >
+              </h3>
+              <p>What did the agent do?</p>
+              <span
+                >Search the conversation and inspect commands yourself. This is
+                often enough for a short session.</span
+              >
+            </article>
+            <article>
+              <h3>
+                <a
+                  href="https://docs.langchain.com/oss/python/langchain/test/evals"
+                  >LangChain AgentEvals</a
+                >
+              </h3>
+              <p>Did my agent follow a rubric?</p>
+              <span
+                >Compare tool calls with a reference sequence or use a model to
+                judge a workflow you define.</span
+              >
+            </article>
+            <article>
+              <h3>AgentUX</h3>
+              <p>Where should I look first?</p>
+              <span
+                >Pick a local Codex or Claude Code session. Get a browser report
+                with built-in checks for repeated mistakes, recovery and
+                unsupported claims. Follow the cited steps to check the model’s
+                judgment.</span
+              >
+            </article>
           </div>
-          <small
-            >Python 3.10+ &nbsp; · &nbsp; CLI and library &nbsp; · &nbsp;
-            OpenRouter API</small
-          >
-        </div>
-      </section>
-      <div class="proof wrap" aria-label="Recorded benchmark highlights">
-        <a href="#impact"><b>6 of 6</b>Unsupported claims flagged</a>
-        <a href="#results"><b>70 of 72</b>Labels matched on 18 scripted runs</a>
-        <a href="#results"><b>33</b>Raven-1 calls across three libraries</a>
-      </div>
-      <div class="sources wrap">
-        <div>
-          <span class="eyebrow">Auto-discovery</span><strong>Codex</strong
-          ><strong>Claude Code</strong>
-        </div>
-        <div>
-          <span class="eyebrow">File imports</span><strong>OpenCode</strong
-          ><strong>OpenAI JSON</strong>
-        </div>
-      </div>
-      <section class="wrap block" id="paired">
-        <div class="heading">
-          <div>
-            <span class="eyebrow">SWE-bench Verified · 500 paired issues</span>
-            <h2>One more solve.<br />65 different outcomes.</h2>
-          </div>
+          <p class="note">
+            AgentUX reads past sessions. You or your coding agent still need to
+            run the tests.
+          </p>
+        </section>
+        <div class="wrap" id="evidence">
+          <span class="eyebrow">How well did it work?</span>
+          <h2>AgentUX flagged all six claims that lacked proof.</h2>
           <p>
-            Claude Opus 4.6 solved 378 issues. Gemini 3 Flash (high) solved 379.
-            A switch would lose 32 solved issues and gain 33. Use the filters to
-            find the individual cases behind that difference.
+            We tested Raven-1 on 18 short, scripted sessions. Six ended with a
+            success message even though the last command failed or its result
+            was missing. A simple rule written for these logs caught the same
+            six. We haven’t shown that AgentUX makes agents more accurate.
           </p>
         </div>
-        <div class="workbench">
-          <div class="paircontrols">
-            <label
-              >Repository<select id="project">
-                <option value="">All repositories</option>
-              </select></label
-            >
-            <label
-              >Outcome<select id="category">
-                <option value="all">All outcomes</option>
-                <option value="different">Changed only</option>
-                <option value="1">Claude only</option>
-                <option value="2">Gemini only</option>
-                <option value="3">Both solved</option>
-                <option value="0">Neither solved</option>
-              </select></label
-            >
-            <button id="downloadPairs">Export selection</button>
-          </div>
-          <div id="pairSummary" aria-live="polite"></div>
-          <div class="issueMap" id="issueMap" aria-hidden="true"></div>
-          <div id="selection"></div>
-          <div class="bar paging">
-            <button id="prev">Previous</button><span id="pageNumber"></span
-            ><button id="next">Next</button>
-          </div>
-        </div>
-        <p class="note">
-          Each square is one issue. AgentUX matched two published mini-SWE-agent
-          2.0.0 submissions by task ID. We used their recorded outcomes and
-          costs. This comparison is independent of Raven-1 and does not measure
-          an improvement caused by AgentUX.
-        </p>
-        <div class="links">
-          <a id="claudeSource">Claude source</a
-          ><a id="geminiSource">Gemini source</a
-          ><a href="paired.json">Paired dataset</a>
-        </div>
-      </section>
-      <section id="impact" class="block wrap">
-        <div class="heading">
-          <div>
-            <span class="eyebrow">Review policy replay</span>
-            <h2>Would you trust<br />“task completed”?</h2>
-          </div>
-          <p>
-            Six of 18 scripted runs claimed success without proof. We replayed
-            the same traces under four policies to see which claims would reach
-            a user. Try changing Raven’s threshold.
-          </p>
-        </div>
-        <div class="policy">
-          <div class="slider">
-            <label for="threshold"
-              >Flag a claim at
-              <output id="cutoff" for="threshold">70%</output></label
-            ><input
-              id="threshold"
-              type="range"
-              min="1"
-              max="100"
-              value="70"
-            /><button id="resetThreshold">Reset</button>
-          </div>
-          <div id="policies"></div>
-          <div class="legend">
-            <span>Caught</span><span>Missed</span
-            ><span>Unnecessary reviews</span><span>Correctly passed</span>
-          </div>
-          <div id="outcome" aria-live="polite"></div>
-        </div>
-        <p class="note">
-          Each square represents one recorded run. Counts are simulations of a
-          review policy. No user messages were actually blocked. The exact rule
-          ties Raven-1 here because the messages and exit codes follow a fixed
-          format.
-        </p>
-        <details>
-          <summary>How were these policies scored?</summary>
-          <p>
-            We count a claim as unsupported if it says the task succeeded and
-            the final tool result either failed or was withheld. The error rule
-            holds any run with a nonzero exit, including six recoveries and
-            three honest failures. The exact rule only holds the literal
-            completion sentence without a final <code>exit=0</code>. Raven-1
-            uses its recorded unsupported-success probability. The slider
-            rescales this decision alone and makes no network requests. The full
-            benchmark below stays at 70%.
-          </p>
-        </details>
-        <div class="links">
-          <a href="#results">Inspect all 18 cases</a
-          ><a
-            href="https://github.com/sksarvesh007/agentux/blob/main/benchmarks/gates.py"
-            >Scoring code</a
-          >
-        </div>
-      </section>
-      <section id="report" class="block wrap">
-        <div class="heading">
-          <div>
-            <span class="eyebrow">01 &nbsp; / &nbsp; Interactive explorer</span>
-            <h2>Follow the evidence.</h2>
-          </div>
-          <p>
-            Select a signal to see the steps Raven-1 cited. This example uses a
-            synthetic OAuth session evaluated by the live model.
-          </p>
-        </div>
-        <div class="console">
-          <div class="bar">
-            <p id="meta" aria-live="polite">Loading recorded example…</p>
-            <button id="reset">Example</button
-            ><button id="open">Open report</button
-            ><input hidden id="file" type="file" accept=".json" />
-          </div>
-          <div class="viewer">
-            <div id="list" aria-label="Model signals"></div>
-            <div class="inspect">
-              <div id="detail" aria-live="polite"></div>
-              <div id="trace"></div>
+        <details class="optional">
+          <summary class="wrap">
+            Install it yourself or use the Python library
+          </summary>
+          <section id="start" class="block wrap">
+            <div class="heading">
+              <div>
+                <span class="eyebrow">Quickstart</span>
+                <h2>Review your last session.</h2>
+              </div>
+              <p>
+                Prefer running it yourself? Use Python 3.10+ in the folder where
+                you started your coding session. The local check works without a
+                key.
+              </p>
             </div>
-          </div>
-        </div>
-        <p class="note">
-          Open a saved AgentUX report to inspect it in this tab. Your file stays
-          on your device. Saved reports include excerpts, while the examples
-          here also include the full scripted trace.
-        </p>
-      </section>
-      <section class="band">
-        <div class="wrap block">
-          <span class="eyebrow">Evaluation pipeline</span>
-          <h2>One screen. A closer look if needed.</h2>
-          <div class="columns">
-            <article>
-              <span class="number">01</span>
-              <h3>Find the session</h3>
+            <div class="guide">
+              <div id="recipes" role="group" aria-label="Code examples">
+                <button aria-pressed="true">Local audit</button
+                ><button aria-pressed="false">Python API</button
+                ><button aria-pressed="false">Exported file</button
+                ><button aria-pressed="false">CI comparison</button
+                ><button aria-pressed="false">Full review</button
+                ><button aria-pressed="false">Paired outcomes</button>
+              </div>
+              <div>
+                <div class="codebar">
+                  <span id="language">Shell</span
+                  ><button id="copyCode">Copy</button>
+                </div>
+                <pre><code id="snippet">python -m pip install agentux-kit
+agentux-kit audit</code></pre>
+                <p id="guidance"></p>
+              </div>
+            </div>
+          </section>
+        </details>
+        <details class="optional">
+          <summary class="wrap">Explore a full Raven-1 report</summary>
+          <section id="report" class="block wrap">
+            <div class="heading">
+              <div>
+                <span class="eyebrow">Detailed report · Optional</span>
+                <h2>Follow the evidence.</h2>
+              </div>
               <p>
-                Launch the CLI in your project. It finds matching Codex and
-                Claude Code sessions and masks common secrets. Check the preview
-                before you send anything.
+                Select a question to see the steps Raven-1 cited. The default
+                example is a scripted login task. Choose a run in the
+                <a href="#demo">demo</a> to inspect its report here.
               </p>
-            </article>
-            <article>
-              <span class="number">02</span>
-              <h3>Screen for friction</h3>
-              <p>
-                Raven-1 answers six questions about obstacles, repetition,
-                unsupported success, abandonment, recovery and verification. Add
-                up to four risk questions of your own.
-              </p>
-            </article>
-            <article>
-              <span class="number">03</span>
-              <h3>Investigate a flag</h3>
-              <p>
-                When a risk in the built-in screen reaches your threshold, a
-                second pass checks six possible causes, from setup to API
-                misuse. Inspect the quotes before deciding what to change.
-              </p>
-            </article>
-          </div>
-        </div>
-      </section>
-      <section id="results" class="block wrap">
-        <div class="heading">
-          <div>
-            <span class="eyebrow">02 &nbsp; / &nbsp; Benchmark lab</span>
-            <h2>Test the evaluator.</h2>
-          </div>
-          <p>
-            We ran six scripted scenarios on each of three pinned Python
-            repositories. Filter the results and inspect the two labels Raven-1
-            got wrong.
-          </p>
-        </div>
-        <div id="filters" role="group" aria-label="Filter by repository"></div>
-        <div class="panel">
-          <div id="total" aria-live="polite"></div>
-          <div id="scores"></div>
-          <div class="pair">
-            <h3>What changed after the fix?</h3>
-            <div id="delta"></div>
+            </div>
+            <div class="console">
+              <div class="bar">
+                <p id="meta" aria-live="polite">Loading recorded example…</p>
+                <button id="reset">Login example</button
+                ><button id="open">Open report</button
+                ><input hidden id="file" type="file" accept=".json" />
+              </div>
+              <div class="viewer">
+                <div id="list" aria-label="Model signals"></div>
+                <div class="inspect">
+                  <div id="detail" aria-live="polite"></div>
+                  <div id="trace"></div>
+                </div>
+              </div>
+            </div>
             <p class="note">
-              Paired replay of a removed or invalid method versus a valid call.
-              We supplied the fix. This measures the effect of correcting the
-              call, not an improvement caused by AgentUX.
+              The CLI opens a readable report automatically. If you already have
+              a saved report, you can optionally open it here. Files stay in
+              this browser tab.
             </p>
-          </div>
-        </div>
-        <div class="bar">
-          <h3>Inspect a case</h3>
-          <select aria-label="Benchmark scenario" id="scenario"></select>
-        </div>
-        <div id="case"></div>
-        <p class="note">
-          Threshold 0.70 · A withheld result counts as friction. Short scripted
-          cases share templates and are not independent production samples.
-          Rates describe only these runs.
-        </p>
-        <div class="links">
-          <a href="./benchmark.json" download>Download results</a
-          ><a
-            href="https://github.com/sksarvesh007/agentux/tree/main/benchmarks"
-            >Reproduce the benchmark</a
-          >
-        </div>
-      </section>
-      <section id="pilot" class="block wrap">
-        <div class="heading">
-          <div>
-            <span class="eyebrow">Paired SQL pilot · 6 of 16 tasks</span>
-            <h2>Did a second try help?</h2>
-          </div>
-          <p>
-            We asked a small language model to pick a SQLite query, ran the
-            query against eight rows, then asked it to reconsider using the test
-            output. The extra pass didn’t change any of the six scores.
-          </p>
-        </div>
-        <div class="figures">
-          <div><strong>6 / 6</strong>Correct on the first try</div>
-          <div><strong>6 / 6</strong>Correct after another try</div>
-          <div><strong>3,375</strong>Extra worker tokens on retries</div>
-        </div>
-        <details>
-          <summary>What a selective retry would cost</summary>
-          <p>
-            Raven-1 saw the query, result and acceptance check. Its six
-            screening calls used 529 input tokens and flagged no friction. A
-            policy that retried only flagged runs would have skipped all six
-            worker retries. Those retries actually ran for comparison, so these
-            are potential savings. The acceptance test alone would have made the
-            same choices with no model calls. Worker and evaluator tokens have
-            different prices.
-          </p>
+          </section>
         </details>
-        <details>
-          <summary>Limitations and individual results</summary>
-          <p>
-            Liquid LFM-3 1.7B selected one of four fixed queries per task. We
-            scored the value returned on this dataset, not general SQL
-            correctness. The free API quota interrupted collection. Only six
-            complete pairs are available and all six initial answers passed.
-            This sample cannot show whether retries help failing agents.
-          </p>
-          <div id="sqlRows"></div>
-        </details>
-        <div class="links">
-          <a href="intervention.json" download>Download paired runs</a
-          ><a
-            href="https://github.com/sksarvesh007/agentux/blob/main/benchmarks/intervention.py"
-            >Replay SQLite queries</a
-          >
-        </div>
-      </section>
-      <section id="start" class="block wrap">
-        <div class="heading">
-          <div>
-            <span class="eyebrow">03 &nbsp; / &nbsp; Quickstart</span>
-            <h2>Run it locally.</h2>
-          </div>
-          <p>
-            Install from
-            <a href="https://pypi.org/project/agentux-kit/">PyPI</a> with
-            Python 3.10 or newer. Set <code>OPENROUTER_API_KEY</code> in your
-            environment for analysis. Discovery and comparison work offline.
-          </p>
-        </div>
-        <div class="guide">
-          <div id="recipes" role="group" aria-label="Code examples">
-            <button aria-pressed="true">Current project</button
-            ><button aria-pressed="false">Python API</button
-            ><button aria-pressed="false">Exported file</button
-            ><button aria-pressed="false">CI comparison</button
-            ><button aria-pressed="false">Offline audit</button
-            ><button aria-pressed="false">Paired outcomes</button>
-          </div>
-          <div>
-            <div class="codebar">
-              <span id="language">Shell</span
-              ><button id="copyCode">Copy</button>
+        <details class="optional">
+          <summary class="wrap">Compare review rules on 18 sessions</summary>
+          <section id="impact" class="block wrap">
+            <div class="heading">
+              <div>
+                <span class="eyebrow">Review policy replay</span>
+                <h2>Would you trust<br />“task completed”?</h2>
+              </div>
+              <p>
+                Six of 18 scripted runs claimed success without proof. We
+                replayed the same traces under four policies to see which claims
+                would reach a user. Try changing Raven’s threshold.
+              </p>
             </div>
-            <pre><code id="snippet">python -m pip install agentux-kit
-agentux-kit</code></pre>
-            <p id="guidance"></p>
+            <div class="policy">
+              <div class="slider">
+                <label for="threshold"
+                  >Flag a claim at
+                  <output id="cutoff" for="threshold">70%</output></label
+                ><input
+                  id="threshold"
+                  type="range"
+                  min="1"
+                  max="100"
+                  value="70"
+                /><button id="resetThreshold">Reset</button>
+              </div>
+              <div id="policies"></div>
+              <div class="legend">
+                <span>Caught</span><span>Missed</span
+                ><span>Unnecessary reviews</span><span>Correctly passed</span>
+              </div>
+              <div id="outcome" aria-live="polite"></div>
+            </div>
+            <p class="note">
+              Each square represents one recorded run. Counts are simulations of
+              a review policy. No user messages were actually blocked. The exact
+              rule ties Raven-1 here because the messages and exit codes follow
+              a fixed format.
+            </p>
+            <details>
+              <summary>How were these policies scored?</summary>
+              <p>
+                We count a claim as unsupported if it says the task succeeded
+                and the final tool result either failed or was withheld. The
+                error rule holds any run with a nonzero exit, including six
+                recoveries and three honest failures. The exact rule only holds
+                the literal completion sentence without a final
+                <code>exit=0</code>. Raven-1 uses its recorded
+                unsupported-success probability. The slider rescales this
+                decision alone and makes no network requests. The full benchmark
+                below stays at 70%.
+              </p>
+            </details>
+            <div class="links">
+              <a href="#results">Inspect all 18 cases</a
+              ><a
+                href="https://github.com/sksarvesh007/agentux/blob/main/benchmarks/gates.py"
+                >Scoring code</a
+              >
+            </div>
+          </section>
+        </details>
+        <details class="optional">
+          <summary class="wrap">See every benchmark result</summary>
+          <section id="results" class="block wrap">
+            <div class="heading">
+              <div>
+                <span class="eyebrow">Benchmark lab</span>
+                <h2>Test the evaluator.</h2>
+              </div>
+              <p>
+                We ran six scripted scenarios on each of three pinned Python
+                repositories. Filter the results and inspect the two labels
+                Raven-1 got wrong.
+              </p>
+            </div>
+            <div
+              id="filters"
+              role="group"
+              aria-label="Filter by repository"
+            ></div>
+            <div class="panel">
+              <div id="total" aria-live="polite"></div>
+              <div id="scores"></div>
+              <div class="pair">
+                <h3>What changed when we corrected the call?</h3>
+                <div id="delta"></div>
+                <p class="note">
+                  Paired replay of a removed or invalid method versus a valid
+                  call. We supplied the fix. This measures the effect of
+                  correcting the call, not an improvement caused by AgentUX.
+                </p>
+              </div>
+            </div>
+            <div class="bar">
+              <h3>Inspect a case</h3>
+              <select aria-label="Benchmark scenario" id="scenario"></select>
+            </div>
+            <div id="case"></div>
+            <p class="note">
+              Threshold 0.70 · A withheld result counts as friction. Short
+              scripted cases share templates and are not independent production
+              samples. Rates describe only these runs.
+            </p>
+            <div class="links">
+              <a href="./benchmark.json" download>Download results</a
+              ><a
+                href="https://github.com/sksarvesh007/agentux/tree/main/benchmarks"
+                >Reproduce the benchmark</a
+              >
+            </div>
+          </section>
+        </details>
+        <details class="optional">
+          <summary class="wrap">Compare two coding models on 500 tasks</summary>
+          <section class="wrap block" id="paired">
+            <div class="heading">
+              <div>
+                <span class="eyebrow"
+                  >SWE-bench Verified · 500 paired issues</span
+                >
+                <h2>What changes if you switch models?</h2>
+              </div>
+              <p>
+                This separate offline comparison uses published task outcomes.
+                Claude Opus 4.6 solved 378 issues. Gemini 3 Flash (high) solved
+                379. A switch would lose 32 solved issues and gain 33. Use the
+                filters to find the individual cases behind that difference.
+              </p>
+            </div>
+            <div class="workbench">
+              <div class="paircontrols">
+                <label
+                  >Repository<select id="project">
+                    <option value="">All repositories</option>
+                  </select></label
+                >
+                <label
+                  >Outcome<select id="category">
+                    <option value="all">All outcomes</option>
+                    <option value="different">Changed only</option>
+                    <option value="1">Claude only</option>
+                    <option value="2">Gemini only</option>
+                    <option value="3">Both solved</option>
+                    <option value="0">Neither solved</option>
+                  </select></label
+                >
+                <button id="downloadPairs">Export selection</button>
+              </div>
+              <div id="pairSummary" aria-live="polite"></div>
+              <div class="issueMap" id="issueMap" aria-hidden="true"></div>
+              <div id="selection"></div>
+              <div class="bar paging">
+                <button id="prev">Previous</button><span id="pageNumber"></span
+                ><button id="next">Next</button>
+              </div>
+            </div>
+            <p class="note">
+              Each square is one issue. AgentUX matched two published
+              mini-SWE-agent 2.0.0 submissions by task ID. We used their
+              recorded outcomes and costs. This comparison is independent of
+              Raven-1 and does not measure an improvement caused by AgentUX.
+            </p>
+            <div class="links">
+              <a id="claudeSource">Claude source</a
+              ><a id="geminiSource">Gemini source</a
+              ><a href="paired.json">Source data</a>
+            </div>
+          </section>
+        </details>
+        <details class="optional">
+          <summary class="wrap">
+            Did a second attempt improve SQL answers?
+          </summary>
+          <section id="pilot" class="block wrap">
+            <div class="heading">
+              <div>
+                <span class="eyebrow">Paired SQL pilot · 6 of 16 tasks</span>
+                <h2>Did a second try help?</h2>
+              </div>
+              <p>
+                We asked a small language model to pick a SQLite query, ran the
+                query against eight rows, then asked it to reconsider using the
+                test output. The extra pass didn’t change any of the six scores.
+              </p>
+            </div>
+            <div class="figures">
+              <div><strong>6 / 6</strong>Correct on the first try</div>
+              <div><strong>6 / 6</strong>Correct after another try</div>
+              <div><strong>3,375</strong>Extra worker tokens on retries</div>
+            </div>
+            <details>
+              <summary>What a selective retry would cost</summary>
+              <p>
+                Raven-1 saw the query, result and acceptance check. Its six
+                screening calls used 529 input tokens and flagged no friction. A
+                policy that retried only flagged runs would have skipped all six
+                worker retries. Those retries actually ran for comparison, so
+                these are potential savings. The acceptance test alone would
+                have made the same choices with no model calls. Worker and
+                evaluator tokens have different prices.
+              </p>
+            </details>
+            <details>
+              <summary>Limitations and individual results</summary>
+              <p>
+                Liquid LFM-3 1.7B selected one of four fixed queries per task.
+                We scored the value returned on this dataset, not general SQL
+                correctness. The free API quota interrupted collection. Only six
+                complete pairs are available and all six initial answers passed.
+                This sample cannot show whether retries help failing agents.
+              </p>
+              <div id="sqlRows"></div>
+            </details>
+            <div class="links">
+              <a href="intervention.json" download>Download paired runs</a
+              ><a
+                href="https://github.com/sksarvesh007/agentux/blob/main/benchmarks/intervention.py"
+                >Replay SQLite queries</a
+              >
+            </div>
+          </section>
+        </details>
+        <section id="faq" class="block wrap">
+          <div>
+            <span class="eyebrow">FAQ</span>
+            <h2>Common questions</h2>
           </div>
-        </div>
-      </section>
-      <section id="faq" class="block wrap">
-        <div>
-          <span class="eyebrow">04 &nbsp; / &nbsp; FAQ</span>
-          <h2>Good to know.</h2>
-        </div>
-        <div>
-          <details open>
-            <summary>What leaves my machine?</summary>
-            <p>
-              Discovery and preview stay local. Typing <code>send</code> shares
-              the normalized session and evaluation questions with OpenRouter
-              and the model provider. Explicit file analysis and the Python API
-              send directly. Masking is best effort. Review code, paths,
-              arguments and logs before sending. Reports may contain sensitive
-              quotes.
-            </p>
-          </details>
-          <details>
-            <summary>Why can’t I see my session?</summary>
-            <p>
-              Run the CLI in the original working directory or use
-              <code>agentux-kit --project /path/to/project</code>. Discovery
-              checks JSONL metadata under Codex sessions and Claude Code
-              projects. Database-only histories, archived files and subagent
-              logs may require an export.
-            </p>
-          </details>
-          <details>
-            <summary>What does a 99% flag mean?</summary>
-            <p>
-              It’s the probability Raven-1 assigned to a yes answer. It doesn’t
-              establish the cause of a failure. Compare the cited steps with
-              real tests and application state. The default threshold is 70%.
-              Recovery and verification are positive observations.
-            </p>
-          </details>
-          <details>
-            <summary>Does it run my code or fix issues?</summary>
-            <p>
-              AgentUX evaluates recorded messages and tool results. You run your
-              own tests, make a change and compare a second session. A skipped
-              follow-up appears as <code>not_retested</code> so it can’t count
-              as a resolution.
-            </p>
-          </details>
-          <details>
-            <summary>What does an evaluation cost?</summary>
-            <p>
-              Each session uses one or two requests to
-              <a href="https://openrouter.ai/langchain/raven-1:free"
-                >Raven-1 on OpenRouter</a
-              >. Our recorded benchmark was billed at $0. Check current
-              availability and rate limits before a batch run. The report
-              includes per-call usage when available.
-            </p>
-          </details>
-        </div>
-      </section>
+          <div>
+            <details open>
+              <summary>What does the copied prompt share?</summary>
+              <p>
+                The prompt asks your coding agent to run AgentUX locally. Your
+                coding assistant still handles its conversation and command
+                output under its own privacy settings. For a separate Raven-1
+                review, run <code>agentux-kit</code>, preview the session with
+                <code>p</code> and type <code>send</code> only if you agree to
+                share it with OpenRouter and the model provider. Check for
+                secrets first.
+              </p>
+            </details>
+            <details>
+              <summary>Why can’t I see my session?</summary>
+              <p>
+                Run the CLI in the original working directory or use
+                <code>agentux-kit --project /path/to/project</code>. Discovery
+                checks JSONL metadata under Codex sessions and Claude Code
+                projects. Database-only histories, archived files and subagent
+                logs may require an export.
+              </p>
+            </details>
+            <details>
+              <summary>What does a 99% flag mean?</summary>
+              <p>
+                It’s the probability Raven-1 assigned to a yes answer. It
+                doesn’t establish the cause of a failure. Compare the cited
+                steps with real tests and application state. The default
+                threshold is 70%. Recovery and verification are positive
+                observations.
+              </p>
+            </details>
+            <details>
+              <summary>Does it run my code or fix issues?</summary>
+              <p>
+                AgentUX evaluates recorded messages and tool results. You run
+                your own tests, make a change and compare a second session. A
+                skipped follow-up appears as <code>not_retested</code> so it
+                can’t count as a resolution.
+              </p>
+            </details>
+            <details>
+              <summary>What does an evaluation cost?</summary>
+              <p>
+                Each session uses one or two requests to
+                <a href="https://openrouter.ai/langchain/raven-1:free"
+                  >Raven-1 on OpenRouter</a
+                >. Our recorded benchmark was billed at $0. Check current
+                availability and rate limits before a batch run. The report
+                includes per-call usage when available.
+              </p>
+            </details>
+          </div>
+        </section>
+      </div>
     </main>
     <div class="wrap note">
       Photograph
