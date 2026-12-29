@@ -6,6 +6,7 @@ build-backend = "hatchling.build"
 name = "agentux-kit"
 version = "0.5.0"
 description = "Measure which developer products coding agents choose, switch to and use successfully"
+keywords = ["coding agents", "agent evaluation", "SDK documentation", "Codex", "Claude Code", "Antigravity", "Raven-1"]
 readme = "README.md"
 requires-python = ">=3.10"
 authors = [{name="Sarvesh Khodwe"}]
@@ -15,6 +16,9 @@ dependencies = ["httpx>=0.27,<1", "requests>=2.32,<3"]
 check = ["pytest>=8,<10"]
 
 [project.urls]
+Documentation = "https://github.com/sksarvesh007/agentux#run-a-product-study"
+Issues = "https://github.com/sksarvesh007/agentux/issues"
+Changelog = "https://github.com/sksarvesh007/agentux/releases"
 Homepage = "https://sksarvesh007.github.io/agentux/"
 Repository = "https://github.com/sksarvesh007/agentux"
 

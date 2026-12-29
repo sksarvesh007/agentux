@@ -1,12 +1,22 @@
-# AgentUX Kit
+# AgentUX Kit · SDK choice experiments for AI coding agents
 
-[![Checks](https://github.com/sksarvesh007/agentux/actions/workflows/ci.yml/badge.svg)](https://github.com/sksarvesh007/agentux/actions/workflows/ci.yml)
+[![Checks](https://github.com/sksarvesh007/agentux/actions/workflows/ci.yml/badge.svg)](https://github.com/sksarvesh007/agentux/actions/workflows/ci.yml) [![PyPI](https://img.shields.io/pypi/v/agentux-kit?color=2647b7)](https://pypi.org/project/agentux-kit/)
 
-Which SDK does a coding agent pick? Would a short example change its mind? AgentUX runs the same task with and without your example, records each choice, and checks whether the proposed integration works when you supply a verifier.
+**Does a quickstart example change which SDK a coding agent picks?** AgentUX is a Python library and CLI for SDK maintainers and documentation teams. Give Codex, Claude Code or Google Antigravity the same task with and without your example. Compare first choices in a local dashboard and read the reason each agent gave.
 
-[Explore 42 trials](https://sksarvesh007.github.io/agentux/#study) · [Reproduce the results](benchmarks/#product-choice) · [Design decisions](DECISIONS.md)
+[Explore the interactive dashboard](https://sksarvesh007.github.io/agentux/#study) · [Run your own study](#run-a-product-study) · [Install from PyPI](https://pypi.org/project/agentux-kit/) · [Reproduce the pilot](https://github.com/sksarvesh007/agentux/blob/main/benchmarks/README.md#product-choice) · [Design decisions](https://github.com/sksarvesh007/agentux/blob/main/DECISIONS.md)
 
-Codex and Antigravity chose HTTPX **3 times in 12** without an example and **12 times in 12** with an HTTPX example. All 36 ordinary submissions built the expected HTTP request on the first attempt, including the Requests example group. This small study measures choices between two named options. It can't establish wider adoption or tell you which SDK is better.
+## Requests vs HTTPX in Codex and Antigravity
+
+We gave each agent six HTTP tasks and a choice between two Python libraries. We varied the code example in the prompt.
+
+| Example in the prompt | Requests chosen | HTTPX chosen |
+| --- | ---: | ---: |
+| None | 9/12 | 3/12 |
+| Requests | 12/12 | 0/12 |
+| HTTPX | 0/12 | 12/12 |
+
+All 36 submissions built the expected request locally. Raven-1 flagged an explicit reference to the example in just **1 of 24** explanations from the two example groups. The six simulated outages are reported separately. This small pilot measures choices from a fixed shortlist. It can't tell us how agents discover SDKs in the wild.
 
 ## Run a product study
 

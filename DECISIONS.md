@@ -40,3 +40,5 @@
 | A separate outage experiment | Pool deliberate failures with regular runs | A forced switch answers a different question from an ordinary retry. |
 | Raven-1 labels stated reasons | Have the model infer intent or decide success | Readers can inspect the original sentence and compare it with observed behavior. |
 | Keep the raven and put filters next to the evidence | Replace the hero or require a file upload | Visitors can explore a real pilot immediately. The same dashboard works offline for private studies. |
+| Search terms based on actual integrations | Tag popular unrelated agent frameworks | SDK maintainers can find supported CLIs and see which were evaluated. |
+| A comparison table and a share card with counts | A large README banner or a percentage without the sample size | Readers can inspect both denominators before drawing conclusions. |
