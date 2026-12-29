@@ -3,17 +3,18 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>AgentUX Kit | Which SDK will an AI coding agent pick?</title>
+    <title>AgentUX Kit | SDK choice experiments for AI coding agents</title>
     <meta
       name="description"
       content="Compare SDK choices in Codex, Claude Code and Antigravity. Run Python experiments with your docs or explore 42 recorded trials of Requests vs HTTPX."
     />
+    <link rel="sitemap" type="application/xml" href="sitemap.xml" />
     <link rel="canonical" href="https://sksarvesh007.github.io/agentux/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="AgentUX Kit" />
     <meta
       property="og:title"
-      content="AgentUX Kit | Which SDK will an AI coding agent pick?"
+      content="AgentUX Kit | SDK choice experiments for AI coding agents"
     />
     <meta
       property="og:description"
@@ -33,7 +34,7 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="twitter:title"
-      content="AgentUX Kit | Which SDK will an AI coding agent pick?"
+      content="AgentUX Kit | SDK choice experiments for AI coding agents"
     />
     <meta
       name="twitter:description"
@@ -104,13 +105,15 @@
     <main id="main">
       <section class="hero wrap">
         <div class="art">
-          <img
-            src="corvus.jpg"
-            width="1024"
-            height="1024"
-            alt="A raven in flight against a clear blue sky."
-            fetchpriority="high"
-          />
+          <picture
+            ><source type="image/webp" srcset="corvus.webp" />
+            <img
+              src="corvus.jpg"
+              width="1024"
+              height="1024"
+              alt="A raven in flight against a clear blue sky."
+              fetchpriority="high"
+          /></picture>
         </div>
         <div class="intro">
           <a class="release" href="https://pypi.org/project/agentux-kit/"
@@ -202,6 +205,7 @@
           <a
             href="https://github.com/sksarvesh007/agentux/blob/main/benchmarks/README.md#product-choice"
             >Study design and reproduction</a
+          ><a href="requests-vs-httpx/">Requests vs HTTPX results by agent</a
           ><button id="exportStudy">Download trial table</button>
         </div>
       </section>
@@ -215,6 +219,9 @@
             Give your agent a prompt or use the terminal. You’ll get a local
             report with every choice and the reason the agent gave. Running
             signed-in CLIs can use credits.
+            <a href="sdk-documentation-guide/"
+              >Learn how to compare SDK documentation.</a
+            >
           </p>
         </div>
         <div class="studySteps">

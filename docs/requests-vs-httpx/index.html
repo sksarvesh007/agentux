@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Requests vs HTTPX in Codex and Antigravity | AgentUX</title>
+    <meta
+      name="description"
+      content="See how one code example changed Python SDK choices in 12 matched comparisons. Inspect results for each agent, the exact prompts and six simulated outages."
+    />
+    <link
+      rel="canonical"
+      href="https://sksarvesh007.github.io/agentux/requests-vs-httpx/"
+    />
+    <link rel="icon" href="../mark.svg" />
+    <link rel="stylesheet" href="../reading.css" />
+    <meta property="og:type" content="article" />
+    <meta
+      property="og:url"
+      content="https://sksarvesh007.github.io/agentux/requests-vs-httpx/"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      property="og:title"
+      content="Requests vs HTTPX in Codex and Antigravity | AgentUX"
+    />
+    <meta
+      property="og:description"
+      content="See how one code example changed Python SDK choices in 12 matched comparisons. Inspect results for each agent, the exact prompts and six simulated outages."
+    />
+    <meta
+      property="og:image"
+      content="https://sksarvesh007.github.io/agentux/preview.jpg"
+    />
+    <meta
+      property="og:image:alt"
+      content="AgentUX. HTTPX was picked 3 of 12 times without an example and 12 of 12 times with an HTTPX example."
+    />
+    <meta
+      name="twitter:title"
+      content="Requests vs HTTPX in Codex and Antigravity | AgentUX"
+    />
+    <meta
+      name="twitter:description"
+      content="See how one code example changed Python SDK choices in 12 matched comparisons. Inspect results for each agent, the exact prompts and six simulated outages."
+    />
+    <meta
+      name="twitter:image"
+      content="https://sksarvesh007.github.io/agentux/preview.jpg"
+    />
+    <meta
+      name="twitter:image:alt"
+      content="AgentUX. HTTPX was picked 3 of 12 times without an example and 12 of 12 times with an HTTPX example."
+    />
+    <script type="application/ld+json">
+      {
+        "headline": "Does one example change which Python SDK an agent picks?",
+        "description": "See how one code example changed Python SDK choices in 12 matched comparisons. Inspect results for each agent, the exact prompts and six simulated outages.",
+        "url": "https://sksarvesh007.github.io/agentux/requests-vs-httpx/",
+        "mainEntityOfPage": "https://sksarvesh007.github.io/agentux/requests-vs-httpx/",
+        "image": "https://sksarvesh007.github.io/agentux/preview.jpg",
+        "author": {
+          "@type": "Person",
+          "name": "Sarvesh Khodwe",
+          "url": "https://sksarvesh007.github.io/"
+        },
+        "inLanguage": "en",
+        "@context": "https://schema.org",
+        "@type": "TechArticle"
+      }
+    </script>
+  </head>
+  <body>
+    <header>
+      <a class="logo" href="../"
+        ><img alt="" width="38" height="38" src="../mark.svg" />AgentUX</a
+      ><a href="../#study">Dashboard</a>
+    </header>
+    <main>
+      <article>
+        <small>Study &nbsp; / &nbsp; Sarvesh Khodwe</small>
+        <h1>Does one example change which Python SDK an agent picks?</h1>
+        <p class="intro">
+          Without a code example, Codex and Antigravity chose HTTPX in 3 of 12
+          trials. With an HTTPX example, they picked it in all 12. A Requests
+          example had the same effect for Requests.
+        </p>
+        <h2>How often did each agent pick HTTPX?</h2>
+        <table>
+          <caption>
+            HTTPX picks out of six tasks per agent
+          </caption>
+          <thead>
+            <tr>
+              <th>Prompt</th>
+              <th>Codex</th>
+              <th>Antigravity</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th>Without an example</th>
+              <td>1/6</td>
+              <td>2/6</td>
+            </tr>
+            <tr>
+              <th>Requests example</th>
+              <td>0/6</td>
+              <td>0/6</td>
+            </tr>
+            <tr>
+              <th>HTTPX example</th>
+              <td>6/6</td>
+              <td>6/6</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          Requests took every remaining pick. Nine of the 12 agent and task
+          pairs changed from Requests to HTTPX when we added the HTTPX snippet.
+          Three already picked HTTPX. That’s a 75 percentage point increase in
+          this sample.
+        </p>
+        <a class="cta" href="../#study">Inspect individual answers</a>
+        <h2>What changed in the prompt?</h2>
+        <p>
+          One task asked for two query values under the same key, in order, plus
+          a custom header. The example showed a simpler request with a single
+          limit parameter. We kept the task and shortlist order fixed for each
+          pair.
+        </p>
+        <pre><code>httpx.Request('GET', url, params={'limit': 3})</code></pre>
+        <p>We also tried a Requests example for the same task.</p>
+        <pre><code>requests.Request('GET', url, params={'limit': 3}).prepare()</code></pre>
+        <p>
+          The other tasks covered search, JSON, form encoding, raw text and
+          blank values. Both libraries worked. All 36 ordinary submissions
+          produced the expected request on the first attempt. We checked the
+          prepared requests locally without sending them.
+        </p>
+        <h2>Did the agents explain their choices?</h2>
+        <p>
+          Raven-1 flagged just one explicit reference to the example across the
+          24 explanations that followed a snippet. An explanation can leave out
+          something that mattered. The paired comparison shows a change in
+          behavior, but it doesn’t reveal the agent’s reasoning.
+        </p>
+        <h2>What if the first choice is unavailable?</h2>
+        <p>
+          In six separate Codex trials we blocked the first pick. Codex picked
+          Requests first every time, then switched to HTTPX and passed all six
+          checks. We forced those retries, so they tell us little about how
+          often an agent switches on its own.
+        </p>
+        <h2>What can you conclude?</h2>
+        <p>
+          Both agents followed the example on these tasks. The study covered two
+          named options and one run per condition. It doesn’t measure market
+          share or tell you which library an agent would discover on its own.
+        </p>
+        <p>
+          <a
+            href="https://github.com/sksarvesh007/agentux/blob/main/agentux_kit/http_study.py"
+            >Read the tasks and checks</a
+          >
+          or
+          <a
+            href="https://github.com/sksarvesh007/agentux/tree/main/benchmarks#product-choice"
+            >reproduce the study</a
+          >.
+        </p>
+      </article>
+      <footer>
+        <a href="../sdk-documentation-guide/"
+          >Run a study with your own documentation</a
+        ><a href="https://github.com/sksarvesh007/agentux">GitHub</a>
+      </footer>
+    </main>
+  </body>
+</html>

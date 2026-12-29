@@ -49,3 +49,22 @@ class Metadata(unittest.TestCase):
         self.assertEqual(
             project["codeRepository"], "https://github.com/sksarvesh007/agentux"
         )
+
+    def test_sitemap_and_articles(self):
+        from xml.etree import ElementTree
+
+        root = Path("docs")
+        base = "https://sksarvesh007.github.io/agentux/"
+        home = (root / "index.html").read_text(encoding="utf8")
+        pages = {base}
+        for path in root.glob("*/index.html"):
+            slug = path.parent.name + "/"
+            pages.add(base + slug)
+            self.assertIn(f'href="{slug}"', home)
+            article = Head()
+            article.feed(path.read_text(encoding="utf8"))
+            self.assertEqual(article.tags["canonical"], base + slug)
+            self.assertEqual(article.tags["og:url"], base + slug)
+            self.assertEqual(article.schema[0]["url"], base + slug)
+        xml = ElementTree.parse(root / "sitemap.xml")
+        self.assertEqual({node.text for node in xml.findall(".//{*}loc")}, pages)

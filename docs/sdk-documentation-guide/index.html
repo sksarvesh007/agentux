@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>How to test SDK docs with coding agents | AgentUX</title>
+    <meta
+      name="description"
+      content="Compare two SDKs with Codex, Claude Code or Antigravity. Run a Python CLI study with a quickstart example and read matched results in a local dashboard."
+    />
+    <link
+      rel="canonical"
+      href="https://sksarvesh007.github.io/agentux/sdk-documentation-guide/"
+    />
+    <link rel="icon" href="../mark.svg" />
+    <link rel="stylesheet" href="../reading.css" />
+    <meta property="og:type" content="article" />
+    <meta
+      property="og:url"
+      content="https://sksarvesh007.github.io/agentux/sdk-documentation-guide/"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      property="og:title"
+      content="How to test SDK docs with coding agents | AgentUX"
+    />
+    <meta
+      property="og:description"
+      content="Compare two SDKs with Codex, Claude Code or Antigravity. Run a Python CLI study with a quickstart example and read matched results in a local dashboard."
+    />
+    <meta
+      property="og:image"
+      content="https://sksarvesh007.github.io/agentux/preview.jpg"
+    />
+    <meta
+      property="og:image:alt"
+      content="AgentUX. HTTPX was picked 3 of 12 times without an example and 12 of 12 times with an HTTPX example."
+    />
+    <meta
+      name="twitter:title"
+      content="How to test SDK docs with coding agents | AgentUX"
+    />
+    <meta
+      name="twitter:description"
+      content="Compare two SDKs with Codex, Claude Code or Antigravity. Run a Python CLI study with a quickstart example and read matched results in a local dashboard."
+    />
+    <meta
+      name="twitter:image"
+      content="https://sksarvesh007.github.io/agentux/preview.jpg"
+    />
+    <meta
+      name="twitter:image:alt"
+      content="AgentUX. HTTPX was picked 3 of 12 times without an example and 12 of 12 times with an HTTPX example."
+    />
+    <script type="application/ld+json">
+      {
+        "headline": "How to test SDK documentation with coding agents",
+        "description": "Compare two SDKs with Codex, Claude Code or Antigravity. Run a Python CLI study with a quickstart example and read matched results in a local dashboard.",
+        "url": "https://sksarvesh007.github.io/agentux/sdk-documentation-guide/",
+        "mainEntityOfPage": "https://sksarvesh007.github.io/agentux/sdk-documentation-guide/",
+        "image": "https://sksarvesh007.github.io/agentux/preview.jpg",
+        "author": {
+          "@type": "Person",
+          "name": "Sarvesh Khodwe",
+          "url": "https://sksarvesh007.github.io/"
+        },
+        "inLanguage": "en",
+        "@context": "https://schema.org",
+        "@type": "TechArticle"
+      }
+    </script>
+  </head>
+  <body>
+    <header>
+      <a class="logo" href="../"
+        ><img alt="" width="38" height="38" src="../mark.svg" />AgentUX</a
+      ><a href="../#study">Dashboard</a>
+    </header>
+    <main>
+      <article>
+        <small>Guide &nbsp; / &nbsp; Sarvesh Khodwe</small>
+        <h1>How to test SDK documentation with coding agents</h1>
+        <p class="intro">
+          Suppose you maintain a Python CLI framework. Will a short example in
+          your quickstart change whether Codex picks Click or Typer? You can run
+          the same task twice, changing only the example.
+        </p>
+        <h2>1. Start with a task your users actually do</h2>
+        <p>
+          Describe the outcome without naming a preferred library. Here we ask
+          for a verbose switch. The prompt offers two options, so the study
+          measures preference within a shortlist.
+        </p>
+        <p>
+          Install AgentUX with Python 3.10 or newer and sign in to your coding
+          CLI. Use public examples only. The CLI provider receives your tasks
+          and snippets.
+        </p>
+        <pre><code>python -m pip install -U agentux-kit</code></pre>
+        <h2>2. Preview the number of calls</h2>
+        <p>
+          This command plans three pairs of runs, each with and without a Typer
+          example. It makes no model calls while <code>--plan</code> is present.
+        </p>
+        <pre><code>agentux-kit study --agent codex \
+  --product Click --product Typer \
+  --task 'Propose a Python command with a verbose switch.' \
+  --example 'Typer=typer.run(main)' \
+  --repeats 3 --out cli-study --plan</code></pre>
+        <p>
+          Use <code>--agent claude</code> for Claude Code or
+          <code>--agent agy</code> for Antigravity. Repeat the agent flag to
+          compare multiple CLIs. Each additional agent increases the call count.
+        </p>
+        <h2>3. Run the study and read the pairs</h2>
+        <p>
+          Remove <code>--plan</code> and run the command again. Calls can use
+          paid credits. Open <code>cli-study/index.html</code> locally and
+          filter by agent. Use a new output folder for each study.
+        </p>
+        <p>
+          Look for pairs where the agent changed its choice. If two pairs move
+          to Typer and one moves away, the net change is one pick across three
+          pairs. Check unmatched trials separately. An invalid response tells
+          you nothing about which library the agent preferred.
+        </p>
+        <h2>4. Check whether the integration works</h2>
+        <p>
+          A custom CLI study records proposals. To verify behavior, supply a
+          <a href="https://github.com/sksarvesh007/agentux#run-a-product-study"
+            >Python verifier</a
+          >
+          that checks allowed arguments against your SDK. Avoid executing
+          generated code. The built-in HTTP study already verifies prepared
+          requests.
+        </p>
+        <pre><code>agentux-kit study --agent codex --examples --out http-study</code></pre>
+        <p>
+          Try different tasks before changing your docs. An example that helps
+          an agent choose a library for one command may do little for a more
+          complex task.
+        </p>
+        <a class="cta" href="../#tryStudy">Copy a prompt for your agent</a>
+      </article>
+      <footer>
+        <a href="../requests-vs-httpx/">See the Requests vs HTTPX study</a
+        ><a href="https://github.com/sksarvesh007/agentux">GitHub</a>
+      </footer>
+    </main>
+  </body>
+</html>

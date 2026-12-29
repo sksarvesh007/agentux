@@ -1,0 +1,128 @@
+@font-face {
+  font-family: DM;
+  src: url(dm-sans.woff2);
+  font-display: swap;
+}
+@font-face {
+  font-family: Space;
+  src: url(space-grotesk.woff2);
+  font-display: swap;
+}
+body {
+  margin: 0;
+  color: #151721;
+  font:
+    18px/1.67 DM,
+    sans-serif;
+}
+header,
+footer,
+.logo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+header,
+main {
+  width: min(90%, 760px);
+  margin: auto;
+}
+header,
+footer {
+  font-size: 16px;
+  padding: 22px 0;
+  flex-wrap: wrap;
+}
+header {
+  border-bottom: 1px solid #dedfe6;
+  margin-bottom: clamp(40px, 7vw, 84px);
+}
+footer {
+  border-top: 1px solid #dedfe6;
+  margin: 64px auto;
+}
+a {
+  color: #2647b7;
+  text-underline-offset: 4px;
+  font-weight: 650;
+}
+.logo {
+  font:
+    700 23px Space,
+    sans-serif;
+  color: inherit;
+  text-decoration: none;
+  letter-spacing: -1px;
+}
+small {
+  font-weight: 650;
+  color: #374eb7;
+}
+h1,
+h2 {
+  font:
+    700 clamp(38px, 6vw, 66px)/1.06 Space,
+    sans-serif;
+  letter-spacing: -0.055em;
+  margin: 18px 0;
+}
+h2 {
+  font-size: clamp(26px, 4vw, 36px);
+  margin-top: 50px;
+  letter-spacing: -0.04em;
+}
+.intro {
+  font-size: clamp(20px, 3vw, 24px);
+  line-height: 1.48;
+  color: #505463;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: right;
+  font-size: clamp(14px, 2vw, 17px);
+}
+th,
+td {
+  padding: 14px 5px;
+  border-bottom: 1px solid #dedfe6;
+}
+th:first-child,
+caption {
+  text-align: left;
+}
+caption {
+  color: #505463;
+}
+td {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  color: #2647b7;
+}
+tbody tr:last-child {
+  background: #eff4ff;
+}
+pre {
+  color: #f7fafc;
+  background: #151721;
+  border-radius: 12px;
+  padding: 20px;
+  font-size: 15px;
+  white-space: pre-wrap;
+}
+code {
+  overflow-wrap: anywhere;
+}
+.cta {
+  display: inline-block;
+  background: #2647b7;
+  color: white;
+  border-radius: 8px;
+  text-decoration: none;
+  padding: 12px 18px;
+  font-size: 16px;
+}
+a:hover {
+  text-decoration: underline;
+}

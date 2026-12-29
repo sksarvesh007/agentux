@@ -103,4 +103,17 @@ with sync_playwright() as p:
     page.locator("#menu a").nth(1).click()
     expect(page.locator("#burger")).to_have_attribute("aria-expanded", "false")
     assert not errors, errors
+    reader = browser.new_page(java_script_enabled=False)
+    for slug in ["requests-vs-httpx/", "sdk-documentation-guide/"]:
+        assert reader.goto(sys.argv[1] + slug).ok
+        expect(reader.locator("article h1")).to_be_visible()
+        for width in [320, 390, 1280]:
+            reader.set_viewport_size({"width": width, "height": 800})
+            assert reader.evaluate("document.documentElement.scrollWidth<=innerWidth")
+        if slug.startswith("requests"):
+            expect(reader.locator("tbody tr").first.locator("td")).to_have_text(
+                ["1/6", "2/6"]
+            )
+        else:
+            expect(reader.locator("article")).to_contain_text("--repeats 3")
     browser.close()

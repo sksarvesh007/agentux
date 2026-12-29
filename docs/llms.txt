@@ -13,3 +13,6 @@ The labels codex, agy and claude select local coding CLIs. Repeat --agent or --t
 For the built-in Requests vs HTTPX experiment use agentux-kit study --agent codex --examples --plan. For a separate outage experiment use --outage instead of --examples and a different --out folder. Never combine the outage results with ordinary switching.
 
 Open the generated index.html. Report counts, denominators, unmatched pairs, error counts and whether verification ran. Custom tasks measure proposed choices. Only a trusted Python verifier can establish a custom integration outcome. Never execute agent-generated code. A single task cannot establish general preferences. See https://github.com/sksarvesh007/agentux#run-a-product-study for the Python API and limits.
+
+Published study and per-agent counts at https://sksarvesh007.github.io/agentux/requests-vs-httpx/
+Custom SDK comparison walkthrough at https://sksarvesh007.github.io/agentux/sdk-documentation-guide/
